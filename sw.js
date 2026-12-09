@@ -1,0 +1,18 @@
+// むしへん かんじ たんけん service worker
+const VER='2026.12.09-1';
+const CACHE='mushihen-'+VER;
+const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',
+ './vendor/three.module.min.js','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mushihen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const req=e.request;if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  // ページ本体：ネット優先（更新をすぐ反映）、だめならキャッシュ
+  if(req.mode==='navigate'){e.respondWith(fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}
+  // フォント：使ったものを保存してオフラインでも表示
+  if(url.host.includes('fonts.googleapis.com')||url.host.includes('fonts.gstatic.com')){
+    e.respondWith(caches.open('mushihen-fonts').then(async c=>{const hit=await c.match(req);const net=fetch(req).then(r=>{c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));return}
+  // それ以外（three.js・アイコン）：キャッシュ優先
+  if(url.origin===location.origin){e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(req,c));return r})))}
+});
