@@ -64,8 +64,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <main class="wrap">
 
 <style>
-.hero{position:relative;height:min(46vh,340px);border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,light-dark(#fff8d6,#24402a),light-dark(#cfe7c3,#10241a));border:2px solid var(--line)}
-.hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.hero{position:relative;height:min(32vh,240px);border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,light-dark(#fff8d6,#24402a),light-dark(#cfe7c3,#10241a));border:2px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:2}
+.hero .bg{position:absolute;inset:0;z-index:1;pointer-events:none}.hero .bg img{position:absolute;width:64px;height:64px;object-fit:contain;opacity:.6;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.hero .cap{z-index:3}
 .hero .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .hero .cap b{font-size:15px;font-weight:900;background:var(--card);padding:4px 12px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%}
 .hero .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700}
@@ -80,8 +82,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .parent{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;margin:18px auto 0;display:block;min-height:44px}
 </style>
 <section class="scr on" id="s-home">
-  <div class="hero" id="hero"><div class="empty" id="heroEmpty">ガチャで さいしょの なかまを<br>ゲットしよう！</div><div class="cap" id="heroCap"></div></div>
-  <button class="btn start" id="goQuiz">きょうも もんだい！</button>
+  <div class="hero" id="hero"><div class="bg" id="heroBg"></div><div class="empty" id="heroEmpty">ガチャで さいしょの なかまを<br>ゲットしよう！</div><div class="cap" id="heroCap"></div></div>
+  <button class="btn start" id="goQuiz">きょうの もんだい！</button>
   <div class="modes" id="modes"><button data-mode="m">むしへん</button><button data-mode="u">さかなへん</button><button data-mode="mix">まぜる</button></div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;font-weight:900"><span>むしへん</span><span id="mCm">0</span></div>
@@ -390,9 +392,14 @@ function renderHome(){if(screen!=='home')return;renderCoins();const m=mastered()
  const ws=weekStart();const days=['月','火','水','木','金','土','日'];const done=new Set(S.log.map(l=>l.d));
  $('#week').innerHTML=days.map((d,i)=>{const x=new Date(ws);x.setDate(ws.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return`<span class="${done.has(k)?'on':''}">${d}</span>`}).join('');
  const cnt=[...done].filter(d=>new Date(d+'T00:00:00')>=ws).length;$('#wkTxt').textContent=`${cnt} / 3かい`;
- const own=SP.filter(s=>S.col[s.id]);const rank={g:3,s:2,b:1};const best=own.sort((a,b)=>rank[b.t]-rank[a.t])[0];
- if(best){$('#heroEmpty').style.display='none';$('#heroCap').innerHTML=`<b>あいぼう：${best.n}</b><span class="stars">${STAR[best.t]}</span>`;live.show($('#hero'),best,{auto:1.2,ctl:false})}
- else{$('#heroEmpty').style.display='grid';$('#heroCap').innerHTML='';live.stop()}}
+ const own=SP.filter(s=>S.col[s.id]);const rank={g:3,s:2,b:1};const rec=(S.recent||[]).filter(id=>S.col[id]);
+ const latest=rec.length?SP.find(s=>s.id===rec[rec.length-1]):[...own].sort((a,b)=>rank[b.t]-rank[a.t])[0];
+ const others=[...rec.slice(0,-1).reverse().map(id=>SP.find(s=>s.id===id)),...own.filter(s=>!rec.includes(s.id))].filter(s=>s&&s!==latest).slice(0,10);
+ if(latest){$('#heroEmpty').style.display='none';$('#heroCap').innerHTML=`<b>さいきんの なかま：${latest.n}</b><span class="stars">${STAR[latest.t]}</span>`;heroBg(others).then(()=>{if(screen==='home')live.show($('#hero'),latest,{auto:1.2,ctl:false})})}
+ else{$('#heroEmpty').style.display='grid';$('#heroCap').innerHTML='';$('#heroBg').innerHTML='';live.stop()}}
+const SLOTS=[[3,6,-12],[79,5,10],[2,52,8],[81,50,-9],[22,2,6],[60,3,-6],[18,64,-5],[64,62,12],[40,1,-3],[42,66,4]];
+async function heroBg(list){const bg=$('#heroBg');const key=list.map(s=>s.id).join();if(bg.dataset.k===key)return;bg.dataset.k=key;bg.innerHTML='';
+ for(let i=0;i<list.length;i++){try{const u=await thumb(list[i]);const im=new Image();im.src=u;im.alt='';const [x,y,r]=SLOTS[i];im.style.cssText=`left:${x}%;top:${y}%;transform:rotate(${r}deg)`;bg.appendChild(im)}catch(e){}}}
 
 /* ---------- もんだい ---------- */
 let Q=null;
@@ -481,7 +488,7 @@ async function thumb(sp){if(THUMB[sp.id])return THUMB[sp.id];const T=await three
 function renderGacha(){const cols={b:'#c77b3b',s:'#cfd6de',g:'#f2c200'};let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI,r=30+rnd()*62;const x=150+Math.cos(a+Math.PI/2)*r*(rnd()>.5?1:-1)*.9,y=150+Math.sin(a)*45-rnd()*55;balls+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="20" fill="${['#e0463b','#3b6fd8','#ffc928','#1f9d55',cols.b,cols.s][i%6]}" stroke="#244" stroke-width="2"/>`}
  $('#balls').innerHTML=balls;$('#cbtns').innerHTML=['b','s','g'].map(t=>`<button class="cbtn" data-coin="${t}" ${S.coins[t]?'':'disabled'}>${coinSVG(t)}${TIER[t]}<small>のこり ${S.coins[t]}まい</small></button>`).join('');$('#gmsg').textContent='コインを えらんで まわそう！';$('#cap1').className.baseVal='cap1';$('#handle').style.transform=''}
 let spinning=false;
-function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;save();renderCoins();
+function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id];save();renderCoins();
  beep(true);$('#handle').style.transform='rotate(360deg)';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);const c=$('#cap1');c.className.baseVal='cap1';void c.getBoundingClientRect();c.className.baseVal='cap1 drop';$('#gmsg').textContent='カプセルを タップして あけよう！';three().catch(()=>{});
  setTimeout(()=>{c.className.baseVal='cap1 drop wob';c.onclick=()=>{c.onclick=null;open(pick,isNew)}},1000)}
 function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';live.show($('#rv3d'),sp,{auto:2.5,ctl:true})}
@@ -502,7 +509,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.09-3</p>
+ <p class="mute">バージョン 2026.12.10-1</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
