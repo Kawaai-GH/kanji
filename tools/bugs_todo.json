@@ -1,17 +1,17 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko"],
   "credits": {
-    "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"}
+    "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"},
+    "hercules": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_hercules_lichyi_(Lachaume,_1985)_male_(8538222465).png", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "kabuto": {"source": "https://commons.wikimedia.org/wiki/File:Allomyrina_dichotomus.JPG", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "caucasus": {"source": "https://commons.wikimedia.org/wiki/File:Chalcosoma_caucasus_male.jpg", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "noko": {"source": "https://commons.wikimedia.org/wiki/File:Psalidoremus_(=Lucanus,_Prosopocoilus)_inclinatus_inclinatus_Motschulsky,_1857_male_(3953206743).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
-    {"id": "hercules", "name": "ヘラクレスオオカブト", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Commons: Dynastes hercules ecuatorianus MHNT.jpg（Didier Descouens, CC BY-SA 4.0, オス）", "Flickr: flickr.com/photos/coleoptera-us/8538222465 または 8538220569（Udo Schmidt, CC BY-SA 2.0, オス）"]},
     {"id": "kokuwa", "name": "コクワガタ", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Commons: Dorcus rectus.jpg（ライセンス未確認、生体写真の可能性）", "Commons: Category:Dorcus rectus を目で探す"]},
-    {"id": "noko", "name": "ノコギリクワガタ", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Flickr: flickr.com/photos/coleoptera-us/3953206743（Udo Schmidt, CC BY-SA 2.0, オス, 北朝鮮産）", "Commons: Prosopocoilus inclinatus sjh.jpg（未確認）"]},
-    {"id": "kabuto", "name": "カブトムシ", "hint": "日本のカブトムシ（オス）。赤褐色〜黒褐色、頭に先が二股に分かれた長い角、胸に小さな角。", "candidates": ["Commons: Allomyrina dichotoma Taiwan.jpg（オス・台湾産、ライセンス未確認）", "Commons: Category:Allomyrina dichotoma を目で探す"]},
     {"id": "miyama", "name": "ミヤマクワガタ", "hint": "日本のミヤマクワガタ（オス）。茶褐色で金色の細かい毛、頭の後ろに耳のような張り出し、先が二股の大あご。", "candidates": ["Commons: Lucanus maculifemoratus maculifemoratus sjh.jpg（Shawn Hanrahan, CC BY-SA 3.0, 日本の亜種）"]},
     {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons: Dorcushopeibinodulosus.JPG（未確認）", "Commons: Dorcus curvidens hopei sjh.jpg（CC BY-SA 2.5, 大陸の亜種）"]},
-    {"id": "caucasus", "name": "コーカサスオオカブト", "hint": "コーカサスオオカブト（オス）。金属光沢のある黒、長い頭角1本と胸の左右から前へ伸びる長い角2本の計3本。", "candidates": ["Commons: Scarabaeidae - Chalcosoma caucasus.JPG（未確認）"]},
     {"id": "atlas", "name": "アトラスオオカブト", "hint": "アトラスオオカブト（オス）。緑がかった金属光沢の黒、3本角（コーカサスより小型）。", "candidates": ["Commons: Chalcosoma atlas MuseumFurNaturkundeBerlin Scarabaeidae Dynastinae D185.jpg（ベルリン自然史博物館, CC BY 3.0, オス）"]},
     {"id": "gohon", "name": "ゴホンヅノカブト", "hint": "ゴホンヅノカブト（オス）。黄土色の上翅と黒い胸、頭角1本と胸の角4本の計5本。", "candidates": ["Flickr: flickr.com/photos/lennyworthington/17845581351（Len Worthington, CC BY-SA 2.0）"]},
     {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["自由ライセンスのパラワン亜種は見つからず"]},

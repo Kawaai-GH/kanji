@@ -6,12 +6,47 @@
 import argparse, numpy as np, cv2
 from PIL import Image
 ap=argparse.ArgumentParser();ap.add_argument('src');ap.add_argument('dst')
-ap.add_argument('--thr',type=int,default=228);ap.add_argument('--hole',action='append',default=[])
+ap.add_argument('--thr',type=int,default=228);ap.add_argument('--auto-holes',type=int,nargs='?',const=253,default=0,help='外とつながっていない「ほぼ真っ白」な部分も背景として消す');ap.add_argument('--hole',action='append',default=[]);ap.add_argument('--gray',type=int,default=0,help='白背景方式：この明るさ以上の灰色（影）も外とつながっていれば消す。例 100');ap.add_argument('--drop-light',type=int,default=0,help='白背景方式：中央値がこの明るさより明るいかたまり（影）を捨てる。例 110');ap.add_argument('--shadow',type=int,default=0,help='--ai と一緒に：この明るさ以上の灰色で、背景に接している部分（影）を消す。例 150');ap.add_argument('--ai',action='store_true',help='影や模様のある背景用：rembg(isnet)で切り抜く');ap.add_argument('--rot',type=int,default=0,help='反時計回りの回転角（頭を上にする）')
 o=ap.parse_args()
-a=np.asarray(Image.open(o.src).convert('RGB'));mn=a.min(2).astype(np.float32)
-cand=(mn>=o.thr).astype(np.uint8)
+src=Image.open(o.src)
+if src.mode in('RGBA','LA','P'):
+    src=src.convert('RGBA');bg=Image.new('RGBA',src.size,(255,255,255,255));bg.alpha_composite(src);src=bg
+src=src.convert('RGB').rotate(o.rot,expand=True,fillcolor=(255,255,255))
+a=np.asarray(src);mn=a.min(2).astype(np.float32)
+if o.ai:
+    from rembg import remove,new_session
+    out=remove(src,session=new_session('isnet-general-use'))
+    al=np.asarray(out)[...,3]
+    n2,lab2,st,_=cv2.connectedComponentsWithStats((al>127).astype(np.uint8),connectivity=8)
+    big=max(range(1,n2),key=lambda i:st[i,4]);keepm=np.zeros(al.shape,bool)
+    for i in range(1,n2):
+        if st[i,4]>=st[big,4]*.002:keepm|=lab2==i
+    al=np.where(cv2.dilate(keepm.astype(np.uint8),np.ones((5,5),np.uint8))>0,al,0)
+    if o.shadow:
+        hsv=cv2.cvtColor(a,cv2.COLOR_RGB2HSV);bright=(mn>=o.shadow)&(hsv[...,1]<60)
+        inside=cv2.erode((al>127).astype(np.uint8),np.ones((3,3),np.uint8))
+        dist=cv2.distanceTransform(inside,cv2.DIST_L2,5)
+        n3,lab3=cv2.connectedComponents((bright&(dist<25)).astype(np.uint8),connectivity=8)
+        bgm=(al<128)
+        for i in range(1,n3):
+            m=lab3==i
+            if cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)[bgm].any():al=np.where(m,0,al)
+    al=np.clip((al.astype(np.float32)-64)*255/128,0,255).astype(np.uint8)
+    im=Image.fromarray(np.dstack([a,al]).astype(np.uint8),'RGBA');im=im.crop(im.getbbox())
+    w,h=im.size;s_=max(w,h);pad=int(s_*.03);S=s_+2*pad
+    c=Image.new('RGBA',(S,S),(0,0,0,0));c.paste(im,((S-w)//2,(S-h)//2),im)
+    c.resize((512,512),Image.LANCZOS).save(o.dst,'WEBP',quality=86,method=6);raise SystemExit
+cand=(mn>=o.thr)
+if o.gray:  # 影：彩度の低い明るめの灰色も、外とつながっていれば背景あつかい
+    sat=cv2.cvtColor(a,cv2.COLOR_RGB2HSV)[...,1];cand|=(mn>=o.gray)&(sat<80)
+cand=cand.astype(np.uint8)
 n,lab=cv2.connectedComponents(cand,connectivity=4)
 ids=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+if o.auto_holes:
+    for i in range(1,n):
+        if i in ids:continue
+        m=lab==i
+        if m.sum()>=8 and (mn[m]>=o.auto_holes).mean()>.75:ids.add(i)
 for h in o.hole:
     x,y=map(int,h.split(','));ids.add(int(lab[y,x]))
 ids.discard(0)
@@ -19,7 +54,10 @@ fg=~np.isin(lab,list(ids))
 n2,lab2,st,_=cv2.connectedComponentsWithStats(fg.astype(np.uint8),connectivity=8)
 keep=np.zeros_like(fg)
 for i in range(1,n2):
-    if st[i,4]>=60: keep|=lab2==i
+    if st[i,4]<60:continue
+    m=lab2==i
+    if o.drop_light and np.median(mn[m])>o.drop_light:continue  # 影など明るい灰色のかたまりは捨てる
+    keep|=m
 edge=keep&~cv2.erode(keep.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
 alpha=keep.astype(np.float32);alpha[edge]=np.clip((255-mn[edge])/60,0,1)
 rgb=a.astype(np.float32);sel=(alpha>0)&(alpha<1);A=alpha[sel][:,None]
