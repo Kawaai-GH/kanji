@@ -476,7 +476,9 @@ function beetle(sp){const {THREE}=T3;const g=new THREE.Group();const V=a=>new TH
   if(m.fork){const p=c.getPointAt(.97);tube([[p.x,p.y,p.z],[p.x+.05,p.y+.18,p.z]],m.th*.45,m.th*.25,mP)}})}
  const s=sp.s||1;g.scale.setScalar(s);return g}
 /* 写真をふくらませた立体（REL に入れた虫だけ）：写真の輪郭から高さを作り、表は写真・裏は黒いお腹 */
-const REL={hirata:1};const RELC={};
+/* 写真の出典（ここに登録した虫は写真の立体で表示され、おうちの人メニューにクレジットが出る） */
+const CR={hirata:{a:'Udo Schmidt',l:'CC BY-SA 2.0',u:'flickr.com/photos/coleoptera-us/3990618600'}};
+const REL=CR;const RELC={};
 async function relief(sp){const {THREE}=T3;let C=RELC[sp.id];
  if(!C){const im=await new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=imgOf(sp)});
   const N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,N,N);const px=cx.getImageData(0,0,N,N).data;
@@ -541,8 +543,9 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.10-5</p>
- <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net。ヒラタクワガタの写真：Udo Schmidt（CC BY-SA 2.0、背景を切り抜き加工）flickr.com/photos/coleoptera-us/3990618600</p></div>`;
+ <p class="mute">バージョン 2026.12.10-6</p>
+ <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
+ <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
  $('#bk').onclick=()=>{$('#bkt').value=b64e(JSON.stringify(S));$('#bkm').textContent='コードを作りました。「コピー」でメモに保存できます。'};

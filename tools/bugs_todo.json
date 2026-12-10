@@ -1,25 +1,26 @@
 {
-  "style_reference_media_id": "MAHdRx5csZA",
-  "work_design_id": "DAHdSId0mLA",
-  "work_image_locator": "PBPl3krtzFLYQqht-LBdgY0tVhDJzhst4",
-  "done": ["hercules", "kokuwa", "noko", "hirata"],
+  "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
+  "done": ["hirata"],
   "credits": {
     "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
-    {"id": "kabuto", "name": "カブトムシ", "hint": "日本のカブトムシ（オス）。赤褐色〜黒褐色、頭に先が二股に分かれた長い角、胸に小さな角。"},
-    {"id": "miyama", "name": "ミヤマクワガタ", "hint": "日本のミヤマクワガタ（オス）。茶褐色で金色の細かい毛、頭の後ろに耳のような張り出し、先が二股の大あご。"},
-    {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。"},
-    {"id": "caucasus", "name": "コーカサスオオカブト", "hint": "コーカサスオオカブト（オス）。金属光沢のある黒、長い頭角1本と胸の左右から前へ伸びる長い角2本の計3本。"},
-    {"id": "atlas", "name": "アトラスオオカブト", "hint": "アトラスオオカブト（オス）。緑がかった金属光沢の黒、3本角（コーカサスより小型）。"},
-    {"id": "gohon", "name": "ゴホンヅノカブト", "hint": "ゴホンヅノカブト（オス）。黄土色の上翅と黒い胸、頭角1本と胸の角4本の計5本。"},
-    {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。"},
-    {"id": "mandi", "name": "マンディブラリスフタマタクワガタ", "hint": "マンディブラリスフタマタクワガタ（オス）。橙褐色の上翅に黒い縁、体と同じくらい長い大あご、先が二股。"},
-    {"id": "actaeon", "name": "アクティオンゾウカブト", "hint": "アクティオンゾウカブト（オス）。つやの少ない黒く巨大で重厚な体、太い頭角と胸の短い角2本。"},
-    {"id": "giraffa", "name": "ギラファノコギリクワガタ", "hint": "ギラファノコギリクワガタ（オス）。黒褐色、体長と同じくらい非常に長い大あご。"},
-    {"id": "niji", "name": "ニジイロクワガタ", "hint": "ニジイロクワガタ（オス）。緑・金・赤紫の虹色の金属光沢、先が上に反った大あご。"},
-    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。"},
-    {"id": "tarandus", "name": "タランドゥスオオツヤクワガタ", "hint": "タランドゥスオオツヤクワガタ（オス）。鏡のように光る真っ黒、太く内側に湾曲した大あご。"},
-    {"id": "neptune", "name": "ネプチューンオオカブト", "hint": "ネプチューンオオカブト（オス）。つやのある黒、まっすぐ前に伸びる長い胸角、その左右に短い角、下に頭角。"}
+    {"id": "hercules", "name": "ヘラクレスオオカブト", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Commons: Dynastes hercules ecuatorianus MHNT.jpg（Didier Descouens, CC BY-SA 4.0, オス）", "Flickr: flickr.com/photos/coleoptera-us/8538222465 または 8538220569（Udo Schmidt, CC BY-SA 2.0, オス）"]},
+    {"id": "kokuwa", "name": "コクワガタ", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Commons: Dorcus rectus.jpg（ライセンス未確認、生体写真の可能性）", "Commons: Category:Dorcus rectus を目で探す"]},
+    {"id": "noko", "name": "ノコギリクワガタ", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Flickr: flickr.com/photos/coleoptera-us/3953206743（Udo Schmidt, CC BY-SA 2.0, オス, 北朝鮮産）", "Commons: Prosopocoilus inclinatus sjh.jpg（未確認）"]},
+    {"id": "kabuto", "name": "カブトムシ", "hint": "日本のカブトムシ（オス）。赤褐色〜黒褐色、頭に先が二股に分かれた長い角、胸に小さな角。", "candidates": ["Commons: Allomyrina dichotoma Taiwan.jpg（オス・台湾産、ライセンス未確認）", "Commons: Category:Allomyrina dichotoma を目で探す"]},
+    {"id": "miyama", "name": "ミヤマクワガタ", "hint": "日本のミヤマクワガタ（オス）。茶褐色で金色の細かい毛、頭の後ろに耳のような張り出し、先が二股の大あご。", "candidates": ["Commons: Lucanus maculifemoratus maculifemoratus sjh.jpg（Shawn Hanrahan, CC BY-SA 3.0, 日本の亜種）"]},
+    {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons: Dorcushopeibinodulosus.JPG（未確認）", "Commons: Dorcus curvidens hopei sjh.jpg（CC BY-SA 2.5, 大陸の亜種）"]},
+    {"id": "caucasus", "name": "コーカサスオオカブト", "hint": "コーカサスオオカブト（オス）。金属光沢のある黒、長い頭角1本と胸の左右から前へ伸びる長い角2本の計3本。", "candidates": ["Commons: Scarabaeidae - Chalcosoma caucasus.JPG（未確認）"]},
+    {"id": "atlas", "name": "アトラスオオカブト", "hint": "アトラスオオカブト（オス）。緑がかった金属光沢の黒、3本角（コーカサスより小型）。", "candidates": ["Commons: Chalcosoma atlas MuseumFurNaturkundeBerlin Scarabaeidae Dynastinae D185.jpg（ベルリン自然史博物館, CC BY 3.0, オス）"]},
+    {"id": "gohon", "name": "ゴホンヅノカブト", "hint": "ゴホンヅノカブト（オス）。黄土色の上翅と黒い胸、頭角1本と胸の角4本の計5本。", "candidates": ["Flickr: flickr.com/photos/lennyworthington/17845581351（Len Worthington, CC BY-SA 2.0）"]},
+    {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["自由ライセンスのパラワン亜種は見つからず"]},
+    {"id": "mandi", "name": "マンディブラリスフタマタクワガタ", "hint": "マンディブラリスフタマタクワガタ（オス）。橙褐色の上翅に黒い縁、体と同じくらい長い大あご、先が二股。", "candidates": ["Commons: Hexarthrius mandibularis.JPG（未確認）"]},
+    {"id": "actaeon", "name": "アクティオンゾウカブト", "hint": "アクティオンゾウカブト（オス）。つやの少ない黒く巨大で重厚な体、太い頭角と胸の短い角2本。", "candidates": ["Commons: Megasoma acteon MHNT male.jpg（Didier Descouens, オス, ライセンス未確認・おそらく CC BY-SA）"]},
+    {"id": "giraffa", "name": "ギラファノコギリクワガタ", "hint": "ギラファノコギリクワガタ（オス）。黒褐色、体長と同じくらい非常に長い大あご。", "candidates": ["Flickr: flickr.com/photos/coleoptera-us/3247571651（Udo Schmidt, CC BY-SA 2.0, オスか未確認）"]},
+    {"id": "niji", "name": "ニジイロクワガタ", "hint": "ニジイロクワガタ（オス）。緑・金・赤紫の虹色の金属光沢、先が上に反った大あご。", "candidates": ["Commons: Phalacroganthus muelleri GLAM muséum Lille 2016.JPG（リール自然史博物館, CC BY-SA 4.0）"]},
+    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons: Dynastes satanas mâle GLAM muséum Lille 2016.JPG（リール自然史博物館, CC BY-SA 3.0, オス）"]},
+    {"id": "tarandus", "name": "タランドゥスオオツヤクワガタ", "hint": "タランドゥスオオツヤクワガタ（オス）。鏡のように光る真っ黒、太く内側に湾曲した大あご。", "candidates": ["Commons: Mesotopus tarandus by OpenCage.jpg（未確認）"]},
+    {"id": "neptune", "name": "ネプチューンオオカブト", "hint": "ネプチューンオオカブト（オス）。つやのある黒、まっすぐ前に伸びる長い胸角、その左右に短い角、下に頭角。", "candidates": ["Commons: Dynastes neptunus 001.jpg / 004.jpg（未確認）"]}
   ]
 }
