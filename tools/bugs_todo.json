@@ -2,11 +2,13 @@
   "style_reference_media_id": "MAHdRx5csZA",
   "work_design_id": "DAHdSId0mLA",
   "work_image_locator": "PBPl3krtzFLYQqht-LBdgY0tVhDJzhst4",
-  "done": ["hercules", "kokuwa", "noko"],
+  "done": ["hercules", "kokuwa", "noko", "hirata"],
+  "credits": {
+    "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"}
+  },
   "queue": [
     {"id": "kabuto", "name": "カブトムシ", "hint": "日本のカブトムシ（オス）。赤褐色〜黒褐色、頭に先が二股に分かれた長い角、胸に小さな角。"},
     {"id": "miyama", "name": "ミヤマクワガタ", "hint": "日本のミヤマクワガタ（オス）。茶褐色で金色の細かい毛、頭の後ろに耳のような張り出し、先が二股の大あご。"},
-    {"id": "hirata", "name": "ヒラタクワガタ", "hint": "日本のヒラタクワガタ（オス）。黒く平たい体、内歯のあるまっすぐ気味の太い大あご。"},
     {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。"},
     {"id": "caucasus", "name": "コーカサスオオカブト", "hint": "コーカサスオオカブト（オス）。金属光沢のある黒、長い頭角1本と胸の左右から前へ伸びる長い角2本の計3本。"},
     {"id": "atlas", "name": "アトラスオオカブト", "hint": "アトラスオオカブト（オス）。緑がかった金属光沢の黒、3本角（コーカサスより小型）。"},
