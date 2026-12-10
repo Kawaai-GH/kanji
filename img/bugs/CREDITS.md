@@ -7,5 +7,11 @@
 | kabuto.webp | [Allomyrina dichotomus.JPG](https://commons.wikimedia.org/wiki/File:Allomyrina_dichotomus.JPG) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | caucasus.webp | [Chalcosoma caucasus male.jpg](https://commons.wikimedia.org/wiki/File:Chalcosoma_caucasus_male.jpg) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | noko.webp | [Psalidoremus (=Lucanus, Prosopocoilus) inclinatus inclinatus Motschulsky, 1857 male (3953206743).jpg](https://commons.wikimedia.org/wiki/File:Psalidoremus_%28%3DLucanus%2C_Prosopocoilus%29_inclinatus_inclinatus_Motschulsky%2C_1857_male_%283953206743%29.jpg) | Udo Schmidt | CC BY-SA 2.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 2.0 で提供します。 |
+| atlas.webp | [Chalcosoma atlas MuseumFurNaturkundeBerlin Scarabaeidae Dynastinae D185.jpg](https://commons.wikimedia.org/wiki/File:Chalcosoma_atlas_MuseumFurNaturkundeBerlin_Scarabaeidae_Dynastinae_D185.jpg) | Museum für Naturkunde Berlin | CC BY 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY 3.0 で提供します。 |
+| gohon.webp | [Eupatorus gracilicornis male.JPG](https://commons.wikimedia.org/wiki/File:Eupatorus_gracilicornis_male.JPG) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
+| mandi.webp | [Hexarthrius mandibularis.JPG](https://commons.wikimedia.org/wiki/File:Hexarthrius_mandibularis.JPG) | keusju | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
+| actaeon.webp | [Megasoma acteon MHNT male.jpg](https://commons.wikimedia.org/wiki/File:Megasoma_acteon_MHNT_male.jpg) | Didier Descouens | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| giraffa.webp | [Prosopocoilus giraffa borobudur Mizunuma & Nagai, 1991 (3247571651).jpg](https://commons.wikimedia.org/wiki/File:Prosopocoilus_giraffa_borobudur_Mizunuma_%26_Nagai%2C_1991_%283247571651%29.jpg) | Udo Schmidt | CC BY-SA 2.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 2.0 で提供します。 |
+| niji.webp | [Phalacroganthus muelleri GLAM muséum Lille 2016.JPG](https://commons.wikimedia.org/wiki/File:Phalacroganthus_muelleri_GLAM_mus%C3%A9um_Lille_2016.JPG) | Muséum d'histoire naturelle de Lille | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 
 kokuwa.webp は Canva の AI 画像生成で作成したもの（写真に差し替え予定）。

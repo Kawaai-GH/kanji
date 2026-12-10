@@ -6,7 +6,7 @@
 import argparse, numpy as np, cv2
 from PIL import Image
 ap=argparse.ArgumentParser();ap.add_argument('src');ap.add_argument('dst')
-ap.add_argument('--thr',type=int,default=228);ap.add_argument('--auto-holes',type=int,nargs='?',const=253,default=0,help='外とつながっていない「ほぼ真っ白」な部分も背景として消す');ap.add_argument('--hole',action='append',default=[]);ap.add_argument('--gray',type=int,default=0,help='白背景方式：この明るさ以上の灰色（影）も外とつながっていれば消す。例 100');ap.add_argument('--drop-light',type=int,default=0,help='白背景方式：中央値がこの明るさより明るいかたまり（影）を捨てる。例 110');ap.add_argument('--shadow',type=int,default=0,help='--ai と一緒に：この明るさ以上の灰色で、背景に接している部分（影）を消す。例 150');ap.add_argument('--ai',action='store_true',help='影や模様のある背景用：rembg(isnet)で切り抜く');ap.add_argument('--rot',type=int,default=0,help='反時計回りの回転角（頭を上にする）')
+ap.add_argument('--thr',type=int,default=228);ap.add_argument('--auto-holes',type=int,nargs='?',const=253,default=0,help='外とつながっていない「ほぼ真っ白」な部分も背景として消す');ap.add_argument('--hole',action='append',default=[]);ap.add_argument('--min-part',type=float,default=0,help='一番大きいかたまりに対してこの割合より小さい部品（文字など）を捨てる。例 0.01');ap.add_argument('--gray',type=int,default=0,help='白背景方式：この明るさ以上の灰色（影）も外とつながっていれば消す。例 100');ap.add_argument('--drop-light',type=int,default=0,help='白背景方式：中央値がこの明るさより明るいかたまり（影）を捨てる。例 110');ap.add_argument('--shadow',type=int,default=0,help='--ai と一緒に：この明るさ以上の灰色で、背景に接している部分（影）を消す。例 150');ap.add_argument('--ai',action='store_true',help='影や模様のある背景用：rembg(isnet)で切り抜く');ap.add_argument('--rot',type=int,default=0,help='反時計回りの回転角（頭を上にする）')
 o=ap.parse_args()
 src=Image.open(o.src)
 if src.mode in('RGBA','LA','P'):
@@ -53,8 +53,9 @@ ids.discard(0)
 fg=~np.isin(lab,list(ids))
 n2,lab2,st,_=cv2.connectedComponentsWithStats(fg.astype(np.uint8),connectivity=8)
 keep=np.zeros_like(fg)
+big=max(st[1:,4]) if n2>1 else 0
 for i in range(1,n2):
-    if st[i,4]<60:continue
+    if st[i,4]<60 or st[i,4]<big*o.min_part:continue
     m=lab2==i
     if o.drop_light and np.median(mn[m])>o.drop_light:continue  # 影など明るい灰色のかたまりは捨てる
     keep|=m
