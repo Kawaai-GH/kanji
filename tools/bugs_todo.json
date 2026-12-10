@@ -1,6 +1,6 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune"],
   "credits": {
     "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"},
     "hercules": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_hercules_lichyi_(Lachaume,_1985)_male_(8538222465).png", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
@@ -12,15 +12,15 @@
     "mandi": {"source": "https://commons.wikimedia.org/wiki/File:Hexarthrius_mandibularis.JPG", "author": "keusju", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "actaeon": {"source": "https://commons.wikimedia.org/wiki/File:Megasoma_acteon_MHNT_male.jpg", "author": "Didier Descouens", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "giraffa": {"source": "https://commons.wikimedia.org/wiki/File:Prosopocoilus_giraffa_borobudur_Mizunuma_&_Nagai,_1991_(3247571651).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
-    "niji": {"source": "https://commons.wikimedia.org/wiki/File:Phalacroganthus_muelleri_GLAM_muséum_Lille_2016.JPG", "author": "Muséum d'histoire naturelle de Lille", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
+    "niji": {"source": "https://commons.wikimedia.org/wiki/File:Phalacroganthus_muelleri_GLAM_muséum_Lille_2016.JPG", "author": "Muséum d'histoire naturelle de Lille", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "tarandus": {"source": "https://commons.wikimedia.org/wiki/File:Trandus.JPG", "author": "keusju", "license": "パブリックドメイン", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "neptune": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
     {"id": "kokuwa", "name": "コクワガタ", "note": "Canva AI 画像から写真に差し替え", "candidates": ["Commons: Dorcus rectus.jpg（ライセンス未確認、生体写真の可能性）", "Commons: Category:Dorcus rectus を目で探す"]},
     {"id": "miyama", "name": "ミヤマクワガタ", "hint": "日本のミヤマクワガタ（オス）。茶褐色で金色の細かい毛、頭の後ろに耳のような張り出し、先が二股の大あご。", "candidates": ["Commons: Lucanus maculifemoratus maculifemoratus sjh.jpg（Shawn Hanrahan, CC BY-SA 3.0, 日本の亜種）"]},
     {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons: Dorcushopeibinodulosus.JPG（未確認）", "Commons: Dorcus curvidens hopei sjh.jpg（CC BY-SA 2.5, 大陸の亜種）"]},
     {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["自由ライセンスのパラワン亜種は見つからず"]},
-    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons: Dynastes satanas mâle GLAM muséum Lille 2016.JPG（リール自然史博物館, CC BY-SA 3.0, オス）"]},
-    {"id": "tarandus", "name": "タランドゥスオオツヤクワガタ", "hint": "タランドゥスオオツヤクワガタ（オス）。鏡のように光る真っ黒、太く内側に湾曲した大あご。", "candidates": ["Commons: Mesotopus tarandus by OpenCage.jpg（未確認）"]},
-    {"id": "neptune", "name": "ネプチューンオオカブト", "hint": "ネプチューンオオカブト（オス）。つやのある黒、まっすぐ前に伸びる長い胸角、その左右に短い角、下に頭角。", "candidates": ["Commons: Dynastes neptunus 001.jpg / 004.jpg（未確認）"]}
+    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons: Dynastes satanas mâle GLAM muséum Lille 2016.JPG（リール自然史博物館, CC BY-SA 3.0, オス）"]}
   ]
 }

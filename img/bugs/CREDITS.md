@@ -13,5 +13,7 @@
 | actaeon.webp | [Megasoma acteon MHNT male.jpg](https://commons.wikimedia.org/wiki/File:Megasoma_acteon_MHNT_male.jpg) | Didier Descouens | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | giraffa.webp | [Prosopocoilus giraffa borobudur Mizunuma & Nagai, 1991 (3247571651).jpg](https://commons.wikimedia.org/wiki/File:Prosopocoilus_giraffa_borobudur_Mizunuma_%26_Nagai%2C_1991_%283247571651%29.jpg) | Udo Schmidt | CC BY-SA 2.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 2.0 で提供します。 |
 | niji.webp | [Phalacroganthus muelleri GLAM muséum Lille 2016.JPG](https://commons.wikimedia.org/wiki/File:Phalacroganthus_muelleri_GLAM_mus%C3%A9um_Lille_2016.JPG) | Muséum d'histoire naturelle de Lille | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| tarandus.webp | [Trandus.JPG](https://commons.wikimedia.org/wiki/File:Trandus.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
+| neptune.webp | [Dynastes neptunus 004.jpg](https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 
 kokuwa.webp は Canva の AI 画像生成で作成したもの（写真に差し替え予定）。
