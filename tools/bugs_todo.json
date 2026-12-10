@@ -19,8 +19,8 @@
     "kokuwa": {"source": "https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG", "author": "Σ64", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
-    {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons: Dorcushopeibinodulosus.JPG（未確認）", "Commons: Dorcus curvidens hopei sjh.jpg（CC BY-SA 2.5, 大陸の亜種）"]},
-    {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["自由ライセンスのパラワン亜種は見つからず"]},
-    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons: Dynastes satanas mâle GLAM muséum Lille 2016.JPG（リール自然史博物館, CC BY-SA 3.0, オス）"]}
+    {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons の Dorcus hopei / curvidens は野外の斜め写真か、ラベル・メスと並んだ標本写真のみ（2026-12-10 確認）。真上・白背景の写真が必要"]},
+    {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["Commons にパラワン亜種（palawanicus）の自由ライセンス写真なし（2026-12-10 確認）"]},
+    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons の Dynastes satanas は横向き・生体写真のみ（2026-12-10 確認）。真上の標本写真が必要"]}
   ]
 }
