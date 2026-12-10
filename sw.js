@@ -1,5 +1,5 @@
 // むしへん かんじ たんけん service worker
-const VER='2026.12.10-3';
+const VER='2026.12.10-4';
 const CACHE='mushihen-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',
  './vendor/three.module.min.js','./img/bugs/hercules.webp','./img/bugs/kokuwa.webp','./img/bugs/noko.webp','./img/bugs/hirata.webp','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];

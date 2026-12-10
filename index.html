@@ -475,11 +475,31 @@ function beetle(sp){const {THREE}=T3;const g=new THREE.Group();const V=a=>new TH
   teeth.forEach(([t,sz])=>{const p=c.getPointAt(t);const tg=c.getTangentAt(t);const dir=new THREE.Vector3(-tg.z,0,tg.x).multiplyScalar(s).normalize();if(dir.z*s>0)dir.negate();const cone=new THREE.Mesh(new THREE.ConeGeometry(m.th*.55,sz+m.th*.6,10),mP);cone.position.copy(p).addScaledVector(dir,(sz+m.th*.6)/2);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);g.add(cone)});
   if(m.fork){const p=c.getPointAt(.97);tube([[p.x,p.y,p.z],[p.x+.05,p.y+.18,p.z]],m.th*.45,m.th*.25,mP)}})}
  const s=sp.s||1;g.scale.setScalar(s);return g}
+/* 写真をふくらませた立体（REL に入れた虫だけ）：写真の輪郭から高さを作り、表は写真・裏は黒いお腹 */
+const REL={hirata:1};const RELC={};
+async function relief(sp){const {THREE}=T3;let C=RELC[sp.id];
+ if(!C){const im=await new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=imgOf(sp)});
+  const N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,N,N);const px=cx.getImageData(0,0,N,N).data;
+  const A=new Float32Array(N*N),D=new Float32Array(N*N);for(let i=0;i<N*N;i++){A[i]=px[i*4+3]/255;D[i]=A[i]>.5?1e6:0}
+  const r2=Math.SQRT2,g=(x,y)=>x<0||y<0||x>=N||y>=N?0:D[y*N+x];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(D[i])D[i]=Math.min(D[i],g(x-1,y)+1,g(x,y-1)+1,g(x-1,y-1)+r2,g(x+1,y-1)+r2)}
+  for(let y=N-1;y>=0;y--)for(let x=N-1;x>=0;x--){const i=y*N+x;if(D[i])D[i]=Math.min(D[i],g(x+1,y)+1,g(x,y+1)+1,g(x+1,y+1)+r2,g(x-1,y+1)+r2)}
+  let R=0;for(let i=0;i<N*N;i++){D[i]=Math.max(0,D[i]-1);R=Math.max(R,D[i])}const Hb=R*.42;
+  let H=new Float32Array(N*N);for(let i=0;i<N*N;i++){const t=Math.min(1,D[i]/R);H[i]=Math.min(D[i],Hb*Math.sqrt(1-(1-t)*(1-t)))}
+  for(let k=0;k<5;k++){const B=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!D[i])continue;let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=N||yy>=N)continue;s+=H[yy*N+xx];n++}B[i]=s/n}H=B}
+  C=RELC[sp.id]={im,A,H,N}}
+ const {im,A,H,N}=C,L=4,sc=L/(N-1),g=new THREE.Group();const tex=new THREE.Texture(im);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;tex.needsUpdate=true;
+ const idx=[];for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const i=y*N+x;if(A[i]+A[i+1]+A[i+N]+A[i+N+1]>.04)idx.push(i,i+N,i+1,i+1,i+N,i+N+1)}
+ const mk=(k,mat)=>{const pos=new Float32Array(N*N*3),uv=new Float32Array(N*N*2);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;pos[i*3]=(N/2-y)*sc;pos[i*3+1]=H[i]*sc*k;pos[i*3+2]=(x-N/2)*sc;uv[i*2]=x/(N-1);uv[i*2+1]=1-y/(N-1)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);g.add(m)};
+ mk(1.35,new THREE.MeshStandardMaterial({map:tex,color:0x8a8a8a,emissiveMap:tex,emissive:0x6e6e6e,alphaTest:.5,side:THREE.DoubleSide,roughness:.5,metalness:0,envMapIntensity:.3}));
+ mk(-.5,new THREE.MeshStandardMaterial({map:tex,color:0x4a4440,emissiveMap:tex,emissive:0x3c3632,alphaTest:.5,side:THREE.DoubleSide,roughness:.6,envMapIntensity:.3}));
+ g.userData.rel=1;return g}
 const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
- async show(host,sp,o={}){let T;try{T=await three()}catch(e){return}const {THREE,OrbitControls,R}=T;if(!host.getClientRects().length)return;this.stop();this.canvasHost=host;host.appendChild(R.domElement);
+ async show(host,sp,o={}){let T;try{T=await three()}catch(e){return}const {THREE,OrbitControls,R}=T;let b;try{b=REL[sp.id]?await relief(sp):beetle(sp)}catch(e){b=beetle(sp)}if(!host.getClientRects().length)return;this.stop();this.canvasHost=host;host.appendChild(R.domElement);
   const scene=new THREE.Scene();scene.environment=T.env;scene.add(new THREE.HemisphereLight(0xffffff,0x334422,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,4);scene.add(dl);
-  const b=beetle(sp);const box=new THREE.Box3().setFromObject(b);const c=box.getCenter(new THREE.Vector3());b.position.sub(c);const piv=new THREE.Group();piv.add(b);scene.add(piv);const size=box.getSize(new THREE.Vector3()).length();
-  const cam=new THREE.PerspectiveCamera(32,1,.1,100);const dirv=new THREE.Vector3(.55,.42,.85).normalize();const place=a=>{cam.position.copy(dirv).multiplyScalar(size*1.6*Math.max(1,1/a));cam.lookAt(0,0,0)};place(1);
+  const box=new THREE.Box3().setFromObject(b);const c=box.getCenter(new THREE.Vector3());b.position.sub(c);const piv=new THREE.Group();piv.add(b);scene.add(piv);const size=box.getSize(new THREE.Vector3()).length();
+  const cam=new THREE.PerspectiveCamera(32,1,.1,100);const dirv=(b.userData.rel?new THREE.Vector3(.5,.95,.6):new THREE.Vector3(.55,.42,.85)).normalize();const place=a=>{cam.position.copy(dirv).multiplyScalar(size*(b.userData.rel?1.25:1.6)*Math.max(1,1/a));cam.lookAt(0,0,0)};place(1);
   const ctl=new OrbitControls(cam,R.domElement);ctl.enablePan=false;ctl.enableZoom=!!o.ctl;ctl.enableRotate=!!o.ctl;ctl.autoRotate=true;ctl.autoRotateSpeed=o.auto||2;ctl.enableDamping=true;ctl.minDistance=size*.6;ctl.maxDistance=size*2;
   R.domElement.style.touchAction=o.ctl?'none':'auto';
   Object.assign(this,{scene,cam,ctl});const loop=()=>{this.raf=requestAnimationFrame(loop);const w=host.clientWidth,h=host.clientHeight;if(!w)return;if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place(w/h)}ctl.update();R.render(scene,cam)};loop()},
@@ -487,7 +507,7 @@ const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
 const THUMB={};
 const IMG={hercules:1,kokuwa:1,noko:1,hirata:1};
 const imgOf=sp=>IMG[sp.id]?`img/bugs/${sp.id}.webp`:null;
-function showBug(host,sp,o={}){host.querySelectorAll('.bugcard').forEach(e=>e.remove());const u=imgOf(sp);if(!u){live.show(host,sp,o);return}
+function showBug(host,sp,o={}){host.querySelectorAll('.bugcard').forEach(e=>e.remove());const u=imgOf(sp);if(!u||REL[sp.id]){live.show(host,sp,o);return}
  live.stop();const d=document.createElement('div');d.className='bugcard '+(o.ctl?'tilt':'float');d.innerHTML=`<div class="bc-in"><img src="${u}" alt="${sp.n}" draggable="false"><i class="shine" style="--m:url(${u})"></i></div>`;host.appendChild(d);
  if(o.ctl){const inn=d.firstChild;const mv=e=>{const r=d.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));inn.style.transform=`rotateY(${(x-.5)*36}deg) rotateX(${(.5-y)*36}deg)`;inn.style.setProperty('--sx',x*100+'%');inn.style.setProperty('--sy',y*100+'%')};
   d.addEventListener('pointerdown',mv);d.addEventListener('pointermove',mv);d.addEventListener('pointerup',()=>{inn.style.transform=''});d.addEventListener('pointerleave',()=>{inn.style.transform=''})}}
@@ -503,7 +523,7 @@ let spinning=false;
 function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id];save();renderCoins();
  beep(true);$('#handle').style.transform='rotate(360deg)';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);const c=$('#cap1');c.className.baseVal='cap1';void c.getBoundingClientRect();c.className.baseVal='cap1 drop';$('#gmsg').textContent='カプセルを タップして あけよう！';three().catch(()=>{});
  setTimeout(()=>{c.className.baseVal='cap1 drop wob';c.onclick=()=>{c.onclick=null;open(pick,isNew)}},1000)}
-function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
+function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)&&!REL[sp.id]?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
 $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();spinning=false;if(screen==='zukan')renderZukan();else renderGacha()};
 
 /* ---------- ずかん ---------- */
@@ -521,7 +541,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.10-3</p>
+ <p class="mute">バージョン 2026.12.10-4</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net。ヒラタクワガタの写真：Udo Schmidt（CC BY-SA 2.0、背景を切り抜き加工）flickr.com/photos/coleoptera-us/3990618600</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
