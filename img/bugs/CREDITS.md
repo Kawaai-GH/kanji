@@ -15,5 +15,6 @@
 | niji.webp | [Phalacroganthus muelleri GLAM muséum Lille 2016.JPG](https://commons.wikimedia.org/wiki/File:Phalacroganthus_muelleri_GLAM_mus%C3%A9um_Lille_2016.JPG) | Muséum d'histoire naturelle de Lille | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | tarandus.webp | [Trandus.JPG](https://commons.wikimedia.org/wiki/File:Trandus.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
 | neptune.webp | [Dynastes neptunus 004.jpg](https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
+| miyama.webp | [Lucanus70.JPG](https://commons.wikimedia.org/wiki/File:Lucanus70.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
+| kokuwa.webp | [Dorcus rectus 01.JPG](https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG) | Σ64 | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 
-kokuwa.webp は Canva の AI 画像生成で作成したもの（写真に差し替え予定）。
