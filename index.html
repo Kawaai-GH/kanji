@@ -500,7 +500,7 @@ const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
   const scene=new THREE.Scene();scene.environment=T.env;scene.add(new THREE.HemisphereLight(0xffffff,0x334422,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,4);scene.add(dl);
   const box=new THREE.Box3().setFromObject(b);const c=box.getCenter(new THREE.Vector3());b.position.sub(c);const piv=new THREE.Group();piv.add(b);scene.add(piv);const size=box.getSize(new THREE.Vector3()).length();
   const cam=new THREE.PerspectiveCamera(32,1,.1,100);const dirv=(b.userData.rel?new THREE.Vector3(.5,.95,.6):new THREE.Vector3(.55,.42,.85)).normalize();const place=a=>{cam.position.copy(dirv).multiplyScalar(size*(b.userData.rel?1.25:1.6)*Math.max(1,1/a));cam.lookAt(0,0,0)};place(1);
-  const ctl=new OrbitControls(cam,R.domElement);ctl.enablePan=false;ctl.enableZoom=!!o.ctl;ctl.enableRotate=!!o.ctl;ctl.autoRotate=true;ctl.autoRotateSpeed=o.auto||2;ctl.enableDamping=true;ctl.minDistance=size*.6;ctl.maxDistance=size*2;
+  const ctl=new OrbitControls(cam,R.domElement);ctl.enablePan=false;ctl.enableZoom=!!o.ctl;ctl.enableRotate=!!o.ctl;ctl.autoRotate=true;ctl.autoRotateSpeed=o.auto||2;ctl.enableDamping=true;ctl.minDistance=size*.6;ctl.maxDistance=size*2;if(b.userData.rel){ctl.minPolarAngle=0;ctl.maxPolarAngle=1.1}
   R.domElement.style.touchAction=o.ctl?'none':'auto';
   Object.assign(this,{scene,cam,ctl});const loop=()=>{this.raf=requestAnimationFrame(loop);const w=host.clientWidth,h=host.clientHeight;if(!w)return;if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place(w/h)}ctl.update();R.render(scene,cam)};loop()},
  stop(){cancelAnimationFrame(this.raf);this.raf=0;if(this.ctl)this.ctl.dispose();if(this.scene)this.scene.traverse(o=>{o.geometry&&o.geometry.dispose()});this.scene=null;this.ctl=null;if(T3&&T3.R.domElement.parentNode)T3.R.domElement.remove()}};
@@ -541,7 +541,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.10-4</p>
+ <p class="mute">バージョン 2026.12.10-5</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net。ヒラタクワガタの写真：Udo Schmidt（CC BY-SA 2.0、背景を切り抜き加工）flickr.com/photos/coleoptera-us/3990618600</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
