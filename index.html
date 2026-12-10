@@ -68,6 +68,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:2}
 .hero .bg{position:absolute;inset:0;z-index:1;pointer-events:none}.hero .bg img{position:absolute;width:64px;height:64px;object-fit:contain;opacity:.6;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
 .hero .cap{z-index:3}
+.bugcard{position:absolute;inset:0;z-index:2;display:grid;place-items:center;perspective:800px;touch-action:none}
+.bugcard .bc-in{position:relative;height:90%;aspect-ratio:1;transition:transform .12s ease-out;transform-style:preserve-3d}
+.bugcard img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));-webkit-user-drag:none;user-select:none}
+.bugcard .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,30%) var(--sy,25%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bugcard.float .bc-in{animation:bcf 5s ease-in-out infinite}
+@keyframes bcf{0%,100%{transform:rotateY(-14deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(14deg) rotateX(-2deg) translateY(-5px)}}
 .hero .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .hero .cap b{font-size:15px;font-weight:900;background:var(--card);padding:4px 12px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%}
 .hero .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700}
@@ -395,8 +401,8 @@ function renderHome(){if(screen!=='home')return;renderCoins();const m=mastered()
  const own=SP.filter(s=>S.col[s.id]);const rank={g:3,s:2,b:1};const rec=(S.recent||[]).filter(id=>S.col[id]);
  const latest=rec.length?SP.find(s=>s.id===rec[rec.length-1]):[...own].sort((a,b)=>rank[b.t]-rank[a.t])[0];
  const others=[...rec.slice(0,-1).reverse().map(id=>SP.find(s=>s.id===id)),...own.filter(s=>!rec.includes(s.id))].filter(s=>s&&s!==latest).slice(0,10);
- if(latest){$('#heroEmpty').style.display='none';$('#heroCap').innerHTML=`<b>さいきんの なかま：${latest.n}</b><span class="stars">${STAR[latest.t]}</span>`;heroBg(others).then(()=>{if(screen==='home')live.show($('#hero'),latest,{auto:1.2,ctl:false})})}
- else{$('#heroEmpty').style.display='grid';$('#heroCap').innerHTML='';$('#heroBg').innerHTML='';live.stop()}}
+ if(latest){$('#heroEmpty').style.display='none';$('#heroCap').innerHTML=`<b>さいきんの なかま：${latest.n}</b><span class="stars">${STAR[latest.t]}</span>`;heroBg(others).then(()=>{if(screen==='home')showBug($('#hero'),latest,{auto:1.2,ctl:false})})}
+ else{$('#heroEmpty').style.display='grid';$('#heroCap').innerHTML='';$('#heroBg').innerHTML='';$('#hero').querySelectorAll('.bugcard').forEach(e=>e.remove());live.stop()}}
 const SLOTS=[[3,6,-12],[79,5,10],[2,52,8],[81,50,-9],[22,2,6],[60,3,-6],[18,64,-5],[64,62,12],[40,1,-3],[42,66,4]];
 async function heroBg(list){const bg=$('#heroBg');const key=list.map(s=>s.id).join();if(bg.dataset.k===key)return;bg.dataset.k=key;bg.innerHTML='';
  for(let i=0;i<list.length;i++){try{const u=await thumb(list[i]);const im=new Image();im.src=u;im.alt='';const [x,y,r]=SLOTS[i];im.style.cssText=`left:${x}%;top:${y}%;transform:rotate(${r}deg)`;bg.appendChild(im)}catch(e){}}}
@@ -479,7 +485,13 @@ const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
   Object.assign(this,{scene,cam,ctl});const loop=()=>{this.raf=requestAnimationFrame(loop);const w=host.clientWidth,h=host.clientHeight;if(!w)return;if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place(w/h)}ctl.update();R.render(scene,cam)};loop()},
  stop(){cancelAnimationFrame(this.raf);this.raf=0;if(this.ctl)this.ctl.dispose();if(this.scene)this.scene.traverse(o=>{o.geometry&&o.geometry.dispose()});this.scene=null;this.ctl=null;if(T3&&T3.R.domElement.parentNode)T3.R.domElement.remove()}};
 const THUMB={};
-async function thumb(sp){if(THUMB[sp.id])return THUMB[sp.id];const T=await three();const {THREE,R}=T;const scene=new THREE.Scene();scene.environment=T.env;scene.add(new THREE.HemisphereLight(0xffffff,0x334422,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,4);scene.add(dl);
+const IMG={hercules:1,kokuwa:1,noko:1};
+const imgOf=sp=>IMG[sp.id]?`img/bugs/${sp.id}.webp`:null;
+function showBug(host,sp,o={}){host.querySelectorAll('.bugcard').forEach(e=>e.remove());const u=imgOf(sp);if(!u){live.show(host,sp,o);return}
+ live.stop();const d=document.createElement('div');d.className='bugcard '+(o.ctl?'tilt':'float');d.innerHTML=`<div class="bc-in"><img src="${u}" alt="${sp.n}" draggable="false"><i class="shine" style="--m:url(${u})"></i></div>`;host.appendChild(d);
+ if(o.ctl){const inn=d.firstChild;const mv=e=>{const r=d.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));inn.style.transform=`rotateY(${(x-.5)*36}deg) rotateX(${(.5-y)*36}deg)`;inn.style.setProperty('--sx',x*100+'%');inn.style.setProperty('--sy',y*100+'%')};
+  d.addEventListener('pointerdown',mv);d.addEventListener('pointermove',mv);d.addEventListener('pointerup',()=>{inn.style.transform=''});d.addEventListener('pointerleave',()=>{inn.style.transform=''})}}
+async function thumb(sp){if(imgOf(sp))return imgOf(sp);if(THUMB[sp.id])return THUMB[sp.id];const T=await three();const {THREE,R}=T;const scene=new THREE.Scene();scene.environment=T.env;scene.add(new THREE.HemisphereLight(0xffffff,0x334422,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,4);scene.add(dl);
  const b=beetle(sp);const box=new THREE.Box3().setFromObject(b);b.position.sub(box.getCenter(new THREE.Vector3()));scene.add(b);const size=box.getSize(new THREE.Vector3()).length();const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.copy(new THREE.Vector3(.5,.55,.8).normalize().multiplyScalar(size*1.3));cam.lookAt(0,0,0);
  const was=live.raf;if(was){cancelAnimationFrame(live.raf);live.raf=0}const ow=R.domElement.width,oh=R.domElement.height;R.setSize(240,240,false);R.render(scene,cam);const url=R.domElement.toDataURL('image/png');R.setSize(ow/R.getPixelRatio(),oh/R.getPixelRatio(),false);
  scene.traverse(o=>o.geometry&&o.geometry.dispose());if(was&&live.scene){const l=live;const loop=()=>{l.raf=requestAnimationFrame(loop);l.ctl.update();R.render(l.scene,l.cam)};loop()}return THUMB[sp.id]=url}
@@ -491,11 +503,11 @@ let spinning=false;
 function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id];save();renderCoins();
  beep(true);$('#handle').style.transform='rotate(360deg)';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);const c=$('#cap1');c.className.baseVal='cap1';void c.getBoundingClientRect();c.className.baseVal='cap1 drop';$('#gmsg').textContent='カプセルを タップして あけよう！';three().catch(()=>{});
  setTimeout(()=>{c.className.baseVal='cap1 drop wob';c.onclick=()=>{c.onclick=null;open(pick,isNew)}},1000)}
-function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';live.show($('#rv3d'),sp,{auto:2.5,ctl:true})}
+function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
 $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();spinning=false;if(screen==='zukan')renderZukan();else renderGacha()};
 
 /* ---------- ずかん ---------- */
-function renderZukan(){const own=SP.filter(s=>S.col[s.id]).length;$('#zcount').textContent=`あつめた なかま ${own} / ${SP.length}　タップで 3Dに なるよ`;
+function renderZukan(){const own=SP.filter(s=>S.col[s.id]).length;$('#zcount').textContent=`あつめた なかま ${own} / ${SP.length}　タップで 大きく 見られるよ`;
  $('#zgrid').innerHTML=SP.map(s=>{const h=S.col[s.id];return`<button class="zc ${s.t} ${h?'':'no'}" data-sp="${s.id}"><div class="ph" data-th="${s.id}">？</div>${h?s.n:'？？？'}<div class="stars">${STAR[s.t]}</div>${h>1?`<div class="cnt">×${h}</div>`:''}</button>`}).join('');
  SP.forEach(async s=>{try{const u=await thumb(s);const el=document.querySelector(`[data-th="${s.id}"]`);if(el){const im=new Image();im.src=u;im.alt=S.col[s.id]?s.n:'まだ 見つけていない むし';el.replaceWith(im)}}catch(e){}});
  $('#kgrid').innerHTML=['m','u'].map(g=>`<p class="qtitle" style="grid-column:1/-1;margin:10px 0 0;font-size:18px">${GN[g]}（${W.filter(w=>w.g===g&&st(w.i)===2).length} / ${GC(g)}）</p>`+W.filter(w=>w.g===g).map(w=>{const n=[...w.w].length;return`<div class="kc l${st(w.i)}"><div class="w k" style="${n>2?`font-size:${Math.floor(78/n)}px`:''}">${w.w}</div><div class="r">${st(w.i)?w.r:'？'}</div></div>`}).join('')).join('')}
@@ -509,7 +521,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.10-1</p>
+ <p class="mute">バージョン 2026.12.10-2</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
