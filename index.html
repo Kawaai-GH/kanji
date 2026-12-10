@@ -154,13 +154,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <section class="scr" id="s-res"><div id="rbox"></div></section>
 
 <style>
-.mach{position:relative;width:min(78vw,300px);margin:6px auto 0}
-.mach svg{width:100%;display:block}
-#handle{transform-origin:150px 300px;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
-.cap1{position:absolute;left:60%;top:80%;width:74px;height:74px;margin-left:-37px;display:none}
-.cap1.drop{display:block;animation:drop 1s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes drop{0%{transform:translateY(-60px) scale(.5);opacity:0}100%{transform:translateY(40px) scale(1);opacity:1}}
-.cap1.wob{animation:wob .5s infinite}@keyframes wob{25%{transform:translateY(40px) rotate(-10deg)}75%{transform:translateY(40px) rotate(10deg)}}
+.mach{position:relative;width:min(80vw,300px);margin:4px auto 0}
+.mach svg{width:100%;display:block;overflow:visible}
+#handle{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+#balls.shake{animation:shake .9s ease-in-out}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-5px,2px) rotate(-2deg)}30%{transform:translate(5px,-3px) rotate(2deg)}45%{transform:translate(-4px,1px)}60%{transform:translate(4px,-2px)}75%{transform:translate(-2px,1px)}}
+#flap{transform-box:fill-box;transform-origin:50% 0}
+#flap.open{animation:flap .8s ease-out}
+@keyframes flap{0%{transform:none}25%,60%{transform:scaleY(.15)}100%{transform:none}}
+#cap{transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}
+#cap.out{opacity:1;animation:capout 1.1s cubic-bezier(.35,.6,.4,1) forwards}
+@keyframes capout{0%{transform:translateY(-6px) scale(.7)}35%{transform:translateY(24px) scale(.95)}62%{transform:translateY(44px) scale(1.15)}76%{transform:translateY(34px) scale(1.13)}88%{transform:translateY(44px) scale(1.15)}94%{transform:translateY(41px) scale(1.15)}100%{transform:translateY(44px) scale(1.15)}}
+#cap.wob{opacity:1;pointer-events:auto;cursor:pointer;animation:capwob .6s ease-in-out infinite}
+@keyframes capwob{0%,100%{transform:translateY(44px) scale(1.15) rotate(0)}25%{transform:translateY(44px) scale(1.15) rotate(-9deg)}75%{transform:translateY(44px) scale(1.15) rotate(9deg)}}
+#cap.pop{opacity:1;transform:translateY(44px) scale(1.15)}
+#capT,#capB{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .45s}
+#cap.pop #capT{transform:translate(-10px,-34px) rotate(-35deg);opacity:0}#cap.pop #capB{transform:translate(8px,22px) rotate(20deg);opacity:0}
 .cbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-weight:900}
 .cbtn svg{width:42px;height:42px}
 .cbtn small{font-size:12px;color:var(--mute);font-weight:700}
@@ -176,20 +185,39 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hint{font-size:13px;opacity:.75;margin-top:4px}
 </style>
 <section class="scr" id="s-gacha">
-  <div class="mach"><svg viewBox="0 0 300 380" aria-hidden="true">
-    <defs><radialGradient id="dome" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe3ff" stop-opacity=".35"/></radialGradient></defs>
-    <circle cx="150" cy="120" r="110" fill="#e7f5ff" stroke="#2b5d7d" stroke-width="6"/>
-    <g id="balls"></g>
-    <circle cx="150" cy="120" r="110" fill="url(#dome)"/>
-    <path d="M40 200h220l-14 170H54z" fill="#e0463b" stroke="#8f231b" stroke-width="6" stroke-linejoin="round"/>
-    <rect x="70" y="218" width="160" height="40" rx="12" fill="#fff3c4" stroke="#8f231b" stroke-width="4"/>
-    <text x="150" y="246" text-anchor="middle" font-size="18" font-weight="900" fill="#8f231b" font-family="Zen Maru Gothic" textLength="140" lengthAdjust="spacingAndGlyphs">こんちゅう ガチャ</text>
-    <g id="handle"><circle cx="150" cy="300" r="30" fill="#ffc928" stroke="#8f231b" stroke-width="5"/><rect x="144" y="274" width="12" height="52" rx="6" fill="#8f231b"/></g>
-    <rect x="200" y="330" width="44" height="30" rx="8" fill="#5a1410"/>
-  </svg>
-  <svg class="cap1" id="cap1" viewBox="0 0 74 74"><circle cx="37" cy="37" r="33" id="capTop" fill="#c77b3b" stroke="#3a2410" stroke-width="3"/><path d="M4 37a33 33 0 0 0 66 0z" fill="#fff" stroke="#3a2410" stroke-width="3"/><circle cx="26" cy="22" r="7" fill="#fff" opacity=".6"/></svg>
-  </div>
-  <p class="qtitle" style="text-align:center;margin-top:30px" id="gmsg">コインを えらんで まわそう！</p>
+  <div class="mach"><svg viewBox="0 0 300 432" aria-hidden="true">
+    <defs>
+      <radialGradient id="glass" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#e9f6ff" stop-opacity=".25"/><stop offset="1" stop-color="#9fd0f0" stop-opacity=".35"/></radialGradient>
+      <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c62d24"/><stop offset=".35" stop-color="#f0564a"/><stop offset=".7" stop-color="#e2443a"/><stop offset="1" stop-color="#a8231c"/></linearGradient>
+      <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd6de"/><stop offset="1" stop-color="#8e99a6"/></linearGradient>
+      <radialGradient id="gKnob" cx=".4" cy=".35"><stop offset="0" stop-color="#fff2a8"/><stop offset=".6" stop-color="#ffc928"/><stop offset="1" stop-color="#e09a00"/></radialGradient>
+      <clipPath id="domeClip"><circle cx="150" cy="122" r="100"/></clipPath>
+    </defs>
+    <ellipse cx="150" cy="420" rx="118" ry="9" fill="#000" opacity=".12"/>
+    <ellipse cx="150" cy="22" rx="30" ry="11" fill="url(#gMetal)" stroke="#6b7682" stroke-width="3"/>
+    <circle cx="150" cy="122" r="104" fill="#eef8ff" stroke="#6b7682" stroke-width="6"/>
+    <g clip-path="url(#domeClip)"><g id="balls"></g></g>
+    <circle cx="150" cy="122" r="101" fill="url(#glass)"/>
+    <path d="M78 66a92 92 0 0 1 58-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+    <path d="M70 92a92 92 0 0 1 4-10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+    <rect x="56" y="200" width="188" height="22" rx="11" fill="url(#gMetal)" stroke="#6b7682" stroke-width="3"/>
+    <rect x="44" y="214" width="212" height="176" rx="26" fill="url(#gBody)" stroke="#8f231b" stroke-width="5"/>
+    <rect x="58" y="222" width="10" height="150" rx="5" fill="#fff" opacity=".22"/>
+    <rect x="70" y="228" width="160" height="36" rx="12" fill="#fff3c4" stroke="#8f231b" stroke-width="3"/>
+    <text x="150" y="252" text-anchor="middle" font-size="18" font-weight="900" fill="#8f231b" font-family="Zen Maru Gothic" textLength="138" lengthAdjust="spacingAndGlyphs">こんちゅう ガチャ</text>
+    <circle cx="150" cy="306" r="38" fill="#fff3c4" stroke="#8f231b" stroke-width="3"/>
+    <g id="handle"><circle cx="150" cy="306" r="29" fill="url(#gKnob)" stroke="#8f231b" stroke-width="4"/><rect x="143" y="281" width="14" height="50" rx="7" fill="#8f231b"/><circle cx="150" cy="306" r="5" fill="#ffc928"/></g>
+    <rect x="212" y="290" width="22" height="34" rx="7" fill="#5a1410"/><rect x="221" y="296" width="4" height="22" rx="2" fill="#e9b07d"/>
+    <path d="M78 296l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffc928" stroke="#8f231b" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="114" y="346" width="72" height="38" rx="15" fill="#2a0806" stroke="#8f231b" stroke-width="4"/>
+    <path d="M96 404h108l-10 18H106z" fill="#b02a22" stroke="#8f231b" stroke-width="4" stroke-linejoin="round"/>
+    <g id="cap"><circle cx="150" cy="362" r="34" fill="transparent"/>
+      <g id="capB"><path d="M128 362a22 22 0 0 0 44 0z" fill="#fff" stroke="#3a2410" stroke-width="2.5"/></g>
+      <g id="capT"><path d="M128 362a22 22 0 0 1 44 0z" id="capTop" fill="#c77b3b" stroke="#3a2410" stroke-width="2.5"/><ellipse cx="141" cy="351" rx="6" ry="4" fill="#fff" opacity=".7"/></g>
+    </g>
+    <rect id="flap" x="117" y="349" width="66" height="24" rx="10" fill="#f6b3aa" stroke="#8f231b" stroke-width="2" opacity=".92"/>
+  </svg></div>
+  <p class="qtitle" style="text-align:center;margin-top:10px" id="gmsg">コインを えらんで まわそう！</p>
   <div class="row3" id="cbtns"></div>
   <p class="mute" style="text-align:center;margin-top:12px">ブロンズ＝日本の むし ／ シルバー＝せかいの にんきもの ／ ゴールド＝ちょうレア</p>
 </section>
@@ -520,12 +548,17 @@ async function thumb(sp){if(imgOf(sp))return imgOf(sp);if(THUMB[sp.id])return TH
  scene.traverse(o=>o.geometry&&o.geometry.dispose());if(was&&live.scene){const l=live;const loop=()=>{l.raf=requestAnimationFrame(loop);l.ctl.update();R.render(l.scene,l.cam)};loop()}return THUMB[sp.id]=url}
 
 /* ---------- ガチャ ---------- */
-function renderGacha(){const cols={b:'#c77b3b',s:'#cfd6de',g:'#f2c200'};let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI,r=30+rnd()*62;const x=150+Math.cos(a+Math.PI/2)*r*(rnd()>.5?1:-1)*.9,y=150+Math.sin(a)*45-rnd()*55;balls+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="20" fill="${['#e0463b','#3b6fd8','#ffc928','#1f9d55',cols.b,cols.s][i%6]}" stroke="#244" stroke-width="2"/>`}
- $('#balls').innerHTML=balls;$('#cbtns').innerHTML=['b','s','g'].map(t=>`<button class="cbtn" data-coin="${t}" ${S.coins[t]?'':'disabled'}>${coinSVG(t)}${TIER[t]}<small>のこり ${S.coins[t]}まい</small></button>`).join('');$('#gmsg').textContent='コインを えらんで まわそう！';$('#cap1').className.baseVal='cap1';$('#handle').style.transform=''}
+function renderGacha(){const cols=['#e0463b','#3b6fd8','#ffc928','#1f9d55','#c77b3b','#cfd6de','#ff8fb1','#8a5cd6'];let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(11);
+ const pos=[];for(let row=0;row<3;row++){const y=202-row*34,n=[5,6,5][row];for(let k=0;k<n;k++){pos.push([150+(k-(n-1)/2)*38+(rnd()-.5)*8,y+(rnd()-.5)*8])}}
+ pos.forEach(([x,y],i)=>{const r=20,a=(rnd()-.5)*80,c=cols[i%cols.length];balls+=`<g transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#fff" stroke="#35424e" stroke-width="2"/><path d="M${(x-r).toFixed(0)} ${y.toFixed(0)}a${r} ${r} 0 0 1 ${2*r} 0z" fill="${c}" stroke="#35424e" stroke-width="2"/><ellipse cx="${(x-7).toFixed(0)}" cy="${(y-9).toFixed(0)}" rx="5" ry="3" fill="#fff" opacity=".7"/></g>`});
+ $('#balls').innerHTML=balls;$('#cbtns').innerHTML=['b','s','g'].map(t=>`<button class="cbtn" data-coin="${t}" ${S.coins[t]?'':'disabled'}>${coinSVG(t)}${TIER[t]}<small>のこり ${S.coins[t]}まい</small></button>`).join('');$('#gmsg').textContent='コインを えらんで まわそう！';
+ const c=$('#cap');c.className.baseVal='';c.onclick=null;const h=$('#handle');h.style.transition='none';h.style.transform='';void h.getBoundingClientRect();h.style.transition='';$('#balls').className.baseVal='';$('#flap').className.baseVal=''}
 let spinning=false;
 function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id];save();renderCoins();
- beep(true);$('#handle').style.transform='rotate(360deg)';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);const c=$('#cap1');c.className.baseVal='cap1';void c.getBoundingClientRect();c.className.baseVal='cap1 drop';$('#gmsg').textContent='カプセルを タップして あけよう！';three().catch(()=>{});
- setTimeout(()=>{c.className.baseVal='cap1 drop wob';c.onclick=()=>{c.onclick=null;open(pick,isNew)}},1000)}
+ beep(true);$('#gmsg').textContent='ガチャ ガチャ…';$('#handle').style.transform='rotate(360deg)';$('#balls').className.baseVal='shake';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);three().catch(()=>{});
+ const c=$('#cap'),f=$('#flap');c.className.baseVal='';f.className.baseVal='';
+ setTimeout(()=>{void c.getBoundingClientRect();f.className.baseVal='open';c.className.baseVal='out'},900);
+ setTimeout(()=>{c.className.baseVal='wob';$('#gmsg').textContent='カプセルを タップして あけよう！';c.onclick=()=>{c.onclick=null;beep(true);c.className.baseVal='pop';setTimeout(()=>open(pick,isNew),420)}},2050)}
 function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)&&!REL[sp.id]?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
 $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();spinning=false;if(screen==='zukan')renderZukan();else renderGacha()};
 
@@ -544,7 +577,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.11-1</p>
+ <p class="mute">バージョン 2026.12.11-2</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
