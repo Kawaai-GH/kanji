@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 <header class="top" id="top">
   <button class="home" id="homeBtn" aria-label="ホームへ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button>
-  <div style="flex:1"><h1 id="ttl">むしへん かんじ たんけん</h1><div class="prog" id="prog"><i></i></div></div>
+  <div style="flex:1"><h1 id="ttl">かんじ博士への道</h1><div class="prog" id="prog"><i></i></div></div>
   <div class="coins" id="coins"></div>
 </header>
 
@@ -86,9 +86,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .week span{flex:1;height:30px;border-radius:9px;background:var(--leaf2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
 .week span.on{background:var(--sun);color:#3b2b00}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-4px 0 14px}.modes button{min-height:46px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:15px}.modes button.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.parent{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;margin:18px auto 0;display:block;min-height:44px}
+.parent{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;margin:10px auto 0;display:block;min-height:44px}
+.hnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.hb{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:15px;white-space:nowrap;padding:0 4px;color:var(--ink);box-shadow:0 3px 0 var(--line)}.hb:active{transform:translateY(2px);box-shadow:none}.hbi{font-size:20px;line-height:1}.hbi svg{width:22px;height:27px;display:block}
 </style>
 <section class="scr on" id="s-home">
+  <div class="hnav"><button class="hb" id="goTitle"><span class="hbi" id="hbTitle">🏅</span>しょうごう</button><button class="hb" id="goZukan"><span class="hbi">📖</span>ずかん</button><button class="hb" id="goGacha"><span class="hbi">🎁</span>ガチャ</button></div>
   <div class="hero" id="hero"><div class="bg" id="heroBg"></div><div class="empty" id="heroEmpty">ガチャで さいしょの なかまを<br>ゲットしよう！</div><div class="cap" id="heroCap"></div></div>
   <button class="btn start" id="goQuiz">きょうの もんだい！</button>
   <div class="modes" id="modes"><button data-mode="m">むしへん</button><button data-mode="u">さかなへん</button><button data-mode="mix">まぜる</button></div>
@@ -101,7 +103,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
     <div style="font-weight:900;margin-top:8px">こんしゅうの たんけん <span class="mute" id="wkTxt"></span></div>
     <div class="week" id="week"></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn g" id="goGacha">ガチャ</button><button class="btn g" id="goZukan">ずかん</button></div>
   <button class="parent" id="goParent">おうちの人へ</button>
 </section>
 
@@ -266,6 +267,40 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .log td{padding:6px 4px;border-bottom:1px solid var(--line)}
 .log td:last-child{text-align:right}
 </style>
+<style>
+.tnow{display:flex;gap:14px;align-items:center}
+.tnow .bd{width:96px;flex:none}
+.tnow b{font-size:22px;font-weight:900;line-height:1.3;display:block}
+.tnow .mute{margin:2px 0 6px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tc{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 8px 12px;text-align:center}
+.tc .bd{width:84px;margin:0 auto}
+.tc b{display:block;font-size:16px;font-weight:900;line-height:1.35;margin-top:2px}
+.tc p{margin:2px 0 0;font-size:12.5px;color:var(--mute);line-height:1.4}
+.tc .need{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;border-radius:999px;padding:1px 10px;background:var(--leaf2);color:var(--mute)}
+.tc.got{border-color:var(--sun2)}.tc.got .need{background:var(--sun);color:#3b2b00}
+.tc.lock .bd{filter:grayscale(1) opacity(.45)}
+.tc.new{animation:tpop .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tpop{0%{transform:scale(.4) rotate(-12deg)}100%{transform:none}}
+ruby rt{font-size:.5em;font-weight:700}
+.cert{margin-top:18px;border:5px double #c9a33d;border-radius:26px;padding:16px 14px 18px;background:light-dark(#fffdf5,#2a2414);text-align:center;position:relative}
+.cert h2{margin:0;font-size:26px;font-weight:900;color:#b8892a;letter-spacing:.04em}
+.cframe{position:relative;margin:12px auto 10px;aspect-ratio:1.45;border-radius:18px;background:light-dark(#fff,#1d1a10);border:2px solid light-dark(#f0e2b6,#4a3f22);overflow:hidden}
+.cframe img{position:absolute;width:19%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.cframe .mid{position:absolute;inset:22% 21%;display:grid;place-items:center}
+.cframe .mid .bd{width:58%}
+.cert .big{font-size:22px;font-weight:900;margin:6px 0 4px}
+.cert .body{font-size:16px;font-weight:700;margin:0 4px;line-height:1.6}
+.cert .ttl{font-size:24px;font-weight:900;color:#b8892a;margin:10px 0 4px}
+.cert .nm{font:inherit;font-size:18px;font-weight:900;text-align:center;border:0;border-bottom:2px dashed #c9a33d;background:none;color:var(--ink);width:70%;padding:2px 0;margin:6px 0}
+.cert .dt{color:var(--mute);font-size:14px}
+.cert.lock{filter:grayscale(1);opacity:.5}
+.tget{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 10px}
+.tget .bd{width:110px;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)}
+.tget b{font-size:22px;font-weight:900}
+</style>
+<section class="scr" id="s-title"><div id="tbox"></div></section>
+
 <section class="scr" id="s-parent"><div id="pbox"></div></section>
 
 </main>
@@ -417,12 +452,12 @@ function pad(host,ch,mode,done){
 
 /* ---------- がめん きりかえ ---------- */
 let screen='home';
-function show(id,title){screen=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=title||'むしへん かんじ たんけん';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop()}
+function show(id,title){screen=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=title||'かんじ博士への道';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop()}
 function renderCoins(){$('#coins').innerHTML=['b','s','g'].map(t=>`<span>${coinSVG(t)}${S.coins[t]}</span>`).join('')}
 
 /* ---------- ホーム ---------- */
 function weekStart(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);d.setHours(0,0,0,0);return d}
-function renderHome(){if(screen!=='home')return;renderCoins();const m=mastered();['m','u'].forEach(g=>{const n=W.filter(w=>w.g===g&&st(w.i)===2).length,t=GC(g);$('#mC'+g).textContent=`${n} / ${t}`;$('#mB'+g).style.width=(n/t*100)+'%'});document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mode||'m')));
+function renderHome(){if(screen!=='home')return;renderCoins();syncTitles();{const k=topTitle();$('#hbTitle').innerHTML=k<0?'🏅':badge(k)}const m=mastered();['m','u'].forEach(g=>{const n=W.filter(w=>w.g===g&&st(w.i)===2).length,t=GC(g);$('#mC'+g).textContent=`${n} / ${t}`;$('#mB'+g).style.width=(n/t*100)+'%'});document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mode||'m')));
  const nb=5-m%5,ns=10-m%10;$('#nextCoin').textContent=m>=W.length?'ぜんぶ おぼえた！ すごい！':`あと ${nb}こ おぼえると ブロンズ、あと ${ns}こで シルバー、50こで ゴールド`;
  const ws=weekStart();const days=['月','火','水','木','金','土','日'];const done=new Set(S.log.map(l=>l.d));
  $('#week').innerHTML=days.map((d,i)=>{const x=new Date(ws);x.setDate(ws.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return`<span class="${done.has(k)?'on':''}">${d}</span>`}).join('');
@@ -487,9 +522,47 @@ function finish(){if(Q.one)return finishOne();const before=mastered();const res=
  S.queue=[...new Set([...S.queue.filter(i=>st(i)!==2),...Q.fresh])];
  const m=mastered();const earn={b:1,s:0,g:0};const tb=Math.floor(m/5),ts=Math.floor(m/10),tg=Math.floor(m/50);earn.b+=Math.max(0,tb-S.award.b);earn.s+=Math.max(0,ts-S.award.s);earn.g+=Math.max(0,tg-S.award.g);S.award={b:Math.max(tb,S.award.b),s:Math.max(ts,S.award.s),g:Math.max(tg,S.award.g)};
  ['b','s','g'].forEach(t=>S.coins[t]+=earn[t]);S.log.push({d:today(),n:Q.fresh.length,r:Q.rev.length,ok:res.filter(x=>x.rev&&x.ok).length});S.last=today();save();
+ const newT=syncTitles();
  $('#prog i').style.width='100%';show('res','けっか');
  const got=['b','s','g'].filter(t=>earn[t]).map((t,j)=>`<div style="animation-delay:${j*.25}s">${coinSVG(t)}${TIER[t]} ×${earn[t]}</div>`).join('');
- $('#rbox').innerHTML=`<div class="card res"><p class="qtitle" style="text-align:center">おつかれさま！</p>${m>before?`<p style="text-align:center;font-weight:900;color:var(--ok)">あたらしく ${m-before}こ おぼえた！（ぜんぶで ${m}こ）</p>`:''}<ul>${res.map(x=>`<li><span class="k" style="font-size:24px">${W[x.i].w}</span><span class="mute">${x.rev?'ふくしゅう':'あたらしい'}</span><span class="${x.ok?'o':'x'}">${x.ok?(x.rev?'おぼえた！':'○'):'もういちど'}</span></li>`).join('')}</ul></div><p class="qtitle" style="text-align:center;margin-top:18px">コイン ゲット！</p><div class="earn">${got}</div><p class="mute" style="text-align:center">さいごまで やると ブロンズ1まい。おぼえた かずで さらに もらえるよ。</p><div class="row"><button class="btn g" data-go="home">ホーム</button><button class="btn" data-go="gacha">ガチャへ</button></div>`}
+ $('#rbox').innerHTML=`<div class="card res"><p class="qtitle" style="text-align:center">おつかれさま！</p>${m>before?`<p style="text-align:center;font-weight:900;color:var(--ok)">あたらしく ${m-before}こ おぼえた！（ぜんぶで ${m}こ）</p>`:''}<ul>${res.map(x=>`<li><span class="k" style="font-size:24px">${W[x.i].w}</span><span class="mute">${x.rev?'ふくしゅう':'あたらしい'}</span><span class="${x.ok?'o':'x'}">${x.ok?(x.rev?'おぼえた！':'○'):'もういちど'}</span></li>`).join('')}</ul></div>${newT.length?`<p class="qtitle" style="text-align:center;margin-top:18px">しょうごう ゲット！</p>${newT.map(i=>`<div class="tget">${badge(i)}<b>${tname(TT[i])}</b><span class="mute">${TT[i].d}</span></div>`).join('')}<button class="btn g" data-go="title">しょうごうを 見る</button>`:''}<p class="qtitle" style="text-align:center;margin-top:18px">コイン ゲット！</p><div class="earn">${got}</div><p class="mute" style="text-align:center">さいごまで やると ブロンズ1まい。おぼえた かずで さらに もらえるよ。</p><div class="row"><button class="btn g" data-go="home">ホーム</button><button class="btn" data-go="gacha">ガチャへ</button></div>`}
+
+/* ---------- しょうごう ---------- */
+const TT=[
+ {n:10,t:'虫見習い',r:'むしみならい',d:'虫の世界に入門！',e:'🐛',c:['#c8f08f','#4caf50']},
+ {n:20,t:'虫探検隊',r:'むしたんけんたい',d:'いろいろな虫を発見！',e:'🐞',c:['#ffb3a7','#e0463b']},
+ {n:30,t:'虫ハンター',r:'むしハンター',d:'虫偏漢字をどんどん捕獲！',e:'🦋',c:['#a7dcff','#2f8ae0']},
+ {n:40,t:'虫博士見習い',r:'むしはかせみならい',d:'虫の知識が増えてきた！',e:'🪲',c:['#d8c3ff','#7b4fd6']},
+ {n:50,t:'昆虫研究員',r:'こんちゅうけんきゅういん',d:'半分達成！研究の成果が出てきた！',e:'🔍',c:['#9ff0e0','#14a38b']},
+ {n:60,t:'虫マスター',r:'むしマスター',d:'かなりの虫偏漢字の使い手！',e:'🏅',c:['#ffd59a','#e58a00']},
+ {n:70,t:'大昆虫学者',r:'だいこんちゅうがくしゃ',d:'虫の世界の専門家！',e:'📚',c:['#ffc2e2','#d6458f']},
+ {n:80,t:'虫の達人',r:'むしのたつじん',d:'夢の称号まで あと少し！',e:'👑',c:['#e9e9f2','#7d8797']},
+ {n:90,t:'伝説の虫博士候補',r:'でんせつのむしはかせこうほ',d:'虫博士まであと少し！',e:'🌟',c:['#fff3a8','#c9a000']},
+ {all:1,t:'虫博士',r:'むしはかせ',d:'虫偏漢字の伝説へ！',e:'🏆',c:['#ffe47a','#b8892a']}];
+const MT=()=>GC('m');const needT=x=>x.all?MT():x.n;const mushiN=()=>W.filter(w=>w.g==='m'&&st(w.i)===2).length;
+const tname=(x,rb=1)=>rb?`<ruby>${x.t}<rt>${x.r}</rt></ruby>`:x.t;
+function syncTitles(){S.titles=S.titles||{};const n=mushiN(),got=[];TT.forEach((x,i)=>{if(n>=needT(x)&&!S.titles[i]){S.titles[i]=today();got.push(i)}});if(got.length)save();return got}
+const topTitle=()=>{let k=-1;TT.forEach((x,i)=>{if((S.titles||{})[i])k=i});return k};
+function badge(i,lock){const x=TT[i],[c1,c2]=x.c,id='bg'+i+(lock?'l':'');let pts='';for(let k=0;k<32;k++){const a=k/32*Math.PI*2-Math.PI/2,r=k%2?40:45;pts+=`${(50+Math.cos(a)*r).toFixed(1)},${(50+Math.sin(a)*r).toFixed(1)} `}
+ return`<svg class="bd" viewBox="0 0 100 124" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+ <path d="M30 78L18 118l13-6 9 11 10-38z" fill="${c2}"/><path d="M70 78l12 40-13-6-9 11-10-38z" fill="${c2}"/><path d="M30 78L18 118l13-6 9 11 10-38z" fill="#fff" opacity=".18"/>
+ <polygon points="${pts}" fill="url(#${id})" stroke="${c2}" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="50" cy="50" r="31" fill="#fff" stroke="${c2}" stroke-width="3"/><circle cx="50" cy="50" r="26" fill="${c1}" opacity=".35"/>
+ <text x="50" y="62" text-anchor="middle" font-size="32">${lock?'❔':x.e}</text>
+ <path d="M38 22a28 28 0 0 1 22-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+ ${x.all?'':`<rect x="33" y="80" width="34" height="15" rx="7.5" fill="${c2}"/><text x="50" y="91.5" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" font-family="Zen Maru Gothic,sans-serif">Lv.${i+1}</text>`}</svg>`}
+function certHTML(lock){const imgs=SP.filter(x=>IMG[x.id]).map(x=>imgOf(x));const spots=[[2,4,-15],[22,-2,10],[42,3,-5],[62,-3,12],[80,4,-10],[80,38,15],[79,70,-8],[60,76,6],[40,74,-12],[21,77,8],[1,70,12],[2,37,-6]];
+ const fr=spots.map((p,k)=>imgs.length?`<img src="${imgs[k%imgs.length]}" alt="" style="left:${p[0]}%;top:${p[1]}%;transform:rotate(${p[2]}deg)">`:'').join('');const dt=(S.titles||{})[TT.length-1];const d=dt?dt.split('-'):null;
+ return`<div class="cert ${lock?'lock':''}"><h2>🏆 虫博士認定証 🏆</h2><div class="cframe">${fr}<div class="mid">${badge(TT.length-1,lock)}</div></div>
+ <p class="big">虫偏漢字 ${MT()}個 ぜんぶ達成！</p><p class="body">きみは 虫偏漢字を ぜんぶ 覚えたことを ここに 認定します！</p>
+ <input class="nm" id="certName" placeholder="なまえを かいてね" value="${(S.name||'').replace(/"/g,'&quot;')}" ${lock?'disabled':''}>
+ <p class="ttl">称号：${tname(TT[TT.length-1])}</p><p class="dt">認定日：${d?`${d[0]}年 ${+d[1]}月 ${+d[2]}日`:'____年 ___月 ___日'}</p></div>`}
+function renderTitle(fresh=[]){syncTitles();const n=mushiN(),k=topTitle(),nx=TT.find(x=>n<needT(x));
+ const now=k<0?`<div class="tnow">${badge(0,true)}<div><b>まだ しょうごうは ないよ</b><p class="mute">むしへんを 10こ おぼえると「${tname(TT[0])}」！</p></div></div>`:`<div class="tnow">${badge(k)}<div><span class="mute">いまの しょうごう</span><b>${tname(TT[k])}</b><p class="mute">${TT[k].d}</p></div></div>`;
+ const box=$('#tbox');box.innerHTML=`<div class="card">${now}<div style="display:flex;justify-content:space-between;font-weight:900;margin-top:10px"><span>むしへん おぼえた</span><span>${n} / ${MT()}</span></div><div class="meter"><i style="width:${n/MT()*100}%"></i></div><p class="mute" style="margin:2px 0 0">${nx?`つぎの「${tname(nx)}」まで あと ${needT(nx)-n}こ`:'ぜんぶの しょうごうを ゲット！ すごい！'}</p></div>
+ <div class="tgrid">${TT.map((x,i)=>{const g=(S.titles||{})[i];return`<div class="tc ${g?'got':'lock'} ${fresh.includes(i)?'new':''}">${badge(i,!g)}<b>${g?tname(x):'？？？'}</b><p>${g?x.d:'まだ ひみつ'}</p><span class="need">${x.all?'ぜんぶ':x.n+'こ'}</span></div>`}).join('')}</div>
+ ${certHTML(!(S.titles||{})[TT.length-1])}${(S.titles||{})[TT.length-1]?'':'<p class="mute" style="text-align:center">虫博士に なると にんていしょうが もらえるよ！</p>'}`;
+ const nm=$('#certName');if(nm)nm.onchange=()=>{S.name=nm.value.trim();save()}}
 
 /* ---------- 3D（three.js） ---------- */
 let T3=null;
@@ -591,7 +664,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.11-5</p>
+ <p class="mute">バージョン 2026.12.12-1</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
@@ -610,8 +683,8 @@ document.addEventListener('click',e=>{const kp=e.target.closest('[data-kp]');if(
  if(t.dataset.coin)spin(t.dataset.coin);
  if(t.dataset.sp&&S.col[t.dataset.sp])open(SP.find(s=>s.id===t.dataset.sp),false);
  if(t.dataset.tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#zbug').style.display=t.dataset.tab==='bug'?'':'none';$('#zkan').style.display=t.dataset.tab==='kan'?'':'none'}});
-function go(id){if(id==='home')show('home');if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
-$('#homeBtn').onclick=()=>show('home');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
+function go(id){if(id==='home')show('home');if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
+$('#homeBtn').onclick=()=>show('home');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
 loadLocal();show('home');
 const ready=connect();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
