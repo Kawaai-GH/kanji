@@ -1,5 +1,7 @@
 # 虫の画像のクレジット
 
+すべての画像は、元の写真を切り抜いたうえで、イラスト風のタッチに加工しています（tools/stylize.py、加工前は tools/bug_src/）。
+
 | ファイル | 元画像 | 作者 | ライセンス | 加工 |
 |---|---|---|---|---|
 | hirata.webp | [Dorcus titanus titanus Boisduval, 1835 male](https://www.flickr.com/photos/coleoptera-us/3990618600/)（Wikimedia Commons経由） | Udo Schmidt | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 2.0 で提供します。 |
@@ -18,3 +20,4 @@
 | miyama.webp | [Lucanus70.JPG](https://commons.wikimedia.org/wiki/File:Lucanus70.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
 | kokuwa.webp | [Dorcus rectus 01.JPG](https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG) | Σ64 | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | ookuwa.webp | [グランディスオオクワガタ オス個体（インド産の飼育個体）.jpg](https://commons.wikimedia.org/wiki/File:%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%87%E3%82%A3%E3%82%B9%E3%82%AA%E3%82%AA%E3%82%AF%E3%83%AF%E3%82%AC%E3%82%BF_%E3%82%AA%E3%82%B9%E5%80%8B%E4%BD%93%EF%BC%88%E3%82%A4%E3%83%B3%E3%83%89%E7%94%A3%E3%81%AE%E9%A3%BC%E8%82%B2%E5%80%8B%E4%BD%93%EF%BC%89.jpg) | 松本煌生 | CC0 | 近縁種グランディスオオクワガタ（Dorcus grandis、インド産）の写真で代用。背景を切り抜き、512px WebPに変換。 |
+| palawan.webp | [Eurytrachelus.titanus.jpg](https://commons.wikimedia.org/wiki/File:Eurytrachelus.titanus.jpg) | Sarefo | CC BY-SA 3.0 | 同じ種の別亜種（スラウェシ島産 Dorcus titanus）で代用。虫ピンを消して背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |

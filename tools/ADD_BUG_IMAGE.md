@@ -10,8 +10,9 @@ Canva の AI 生成（旧方式）は使わない。
 - 候補は `tools/bugs_todo.json` の `candidates` を参照。
 
 ## 手順
-1. 写真ファイルを用意する（この作業環境からは Wikimedia / Flickr に直接つながらないので、ユーザーに保存して添付してもらう）。
-2. `python3 tools/photo_cut.py raw.jpg img/bugs/<id>.webp [--hole X,Y ...]`
+1. 写真ファイルを用意する（upload.wikimedia.org / commons.wikimedia.org は許可済み。API で候補とライセンスを調べ、サムネイル URL（/thumb/…/960px-…）で取得する。Flickr には直接つながらない）。
+2. `python3 tools/photo_cut.py raw.jpg tools/bug_src/<id>.webp [--hole X,Y ...]`（影のある背景は `--ai --shadow 150`、白背景は `--auto-holes 245 --drop-light 140 --gray 150` など）
+   つづけて `python3 tools/stylize.py <id>` で図鑑用のイラスト風タッチにして `img/bugs/<id>.webp` に書き出す（全部の虫で同じ加工にそろえる）。
    - 脚と体のすき間など、外とつながっていない白い部分が残ったら、その座標を `--hole` で指定して再実行。
    - 結果を暗い背景・明るい背景の両方に重ねて目で見て、欠けや白い残りがないか確認する。
 3. `index.html`
