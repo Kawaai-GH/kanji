@@ -245,14 +245,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .kc{border-radius:16px;padding:8px 4px;text-align:center;background:var(--card);border:3px solid var(--line)}
 .kc .w{font-size:30px;line-height:1.2}
 .kc .r{font-size:12px;color:var(--mute)}
-.kc.l1{border-color:var(--sun2)}.kc.l2{border-color:var(--ok);background:light-dark(#e6f7ec,#123020)}
+.kc[data-kp]{cursor:pointer}.kc.l1{border-color:var(--sun2)}.kc.l2{border-color:var(--ok);background:light-dark(#e6f7ec,#123020)}
 .legend{display:flex;gap:12px;font-size:13px;margin-bottom:10px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
 </style>
 <section class="scr" id="s-zukan">
   <div class="tabs"><button class="tab on" data-tab="bug">こんちゅう</button><button class="tab" data-tab="kan">かんじ</button></div>
   <div id="zbug"><p class="mute" id="zcount"></p><div class="grid" id="zgrid"></div></div>
-  <div id="zkan" style="display:none"><div class="legend"><span><i style="background:var(--line)"></i>まだ</span><span><i style="background:var(--sun2)"></i>れんしゅう中</span><span><i style="background:var(--ok)"></i>おぼえた</span></div><div class="kg" id="kgrid"></div></div>
+  <div id="zkan" style="display:none"><div class="legend"><span><i style="background:var(--line)"></i>まだ</span><span><i style="background:var(--sun2)"></i>れんしゅう中</span><span><i style="background:var(--ok)"></i>おぼえた</span></div><p class="mute" style="margin:4px 0 0">ならった かんじを タップすると、かく れんしゅうが できるよ</p><div class="kg" id="kgrid"></div></div>
 </section>
 
 <style>
@@ -446,7 +446,7 @@ function startQuiz(){const rev=[...new Set(S.queue)].filter(i=>st(i)!==2).slice(
 function miss(i){Q.miss[i]=1}
 function next(){Q.pos++;run()}
 function run(){const T=Q.tasks[Q.pos];$('#prog i').style.width=(Q.pos/Q.tasks.length*100)+'%';if(!T)return finish();
- const w=W[T.i],box=$('#qbox');const rv=Q.rev.includes(T.i);$('#ttl').textContent=rv?'まえの もんだい ふくしゅう':'きょうの もんだい';
+ const w=W[T.i],box=$('#qbox');const rv=Q.rev.includes(T.i);$('#ttl').textContent=Q.one?'かく れんしゅう':rv?'まえの もんだい ふくしゅう':'きょうの もんだい';
  const sent=(blank,ci)=>{let c=0;const word=[...w.w].map(ch=>{if(blank&&w.k.includes(ch)){const j=c++;return`<span class="bx ${j===ci?'cur':j<ci?'fill':''}"></span>`}return ch}).join('');const html=blank?`<ruby>${word}<rt>${w.r}</rt></ruby>`:`<ruby>${w.w}<rt></rt></ruby>`;return w.s.replace('＊',html)};
  if(T.t==='intro'){box.innerHTML=`<span class="qlabel">あたらしい かんじ</span><div class="card" style="margin-top:10px"><div class="bigw k" style="${fs(w.w)}">${w.w}</div><div class="yomi">${w.r}${sayBtn(w.r)}</div><p class="sent">${sent(false)}</p><div class="mame"><b>まめちしき</b><br>${w.t}</div><button class="btn" id="nx">つぎへ</button></div>`;$('#nx').onclick=next;speak(w.r);return}
  if(T.t==='sel'){const pool=shuf([...new Set(W.filter(x=>x.g===w.g&&x.r!==w.r).map(x=>x.r))]).slice(0,3);const ops=shuf([w.r,...pool]);
@@ -461,13 +461,27 @@ function run(){const T=Q.tasks[Q.pos];$('#prog i').style.width=(Q.pos/Q.tasks.le
   $('#ok').onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;const v=got.map(j=>tiles[j]).join('');const ok=v===w.r;flash(ok);speak(w.r);
    if(ok){$('#fb').innerHTML='<span class="fb ok">せいかい！</span>';setTimeout(()=>{delete box.dataset.lock;next()},900)}else{miss(w.i);$('#fb').innerHTML=`<span class="fb ng">こたえは「${w.r}」</span>`;$('#nxw').innerHTML='<button class="btn" id="nx">つぎへ</button>';$('#nx').onclick=()=>{delete box.dataset.lock;next()}}};return}
  if(T.t==='trace'||T.t==='blank'){const chars=[...w.k];let ci=T.ci||0;const ch=chars[ci];const tr=T.t==='trace';
-  box.innerHTML=`<span class="qlabel">${tr?'かき（なぞる・かきじゅん）':'ふくしゅう：かき（あなうめ）'}</span><p class="sent" style="margin:6px 0 0">${tr?`<ruby>${w.w}<rt>${w.r}</rt></ruby>`:sent(true,ci)}</p><p class="mute" style="text-align:center;margin:0">${tr?`「${ch}」を なぞろう（${KV[ch].p.length}かく）`:`あいている □ に かんじを かこう${chars.length>1?`（${ci+1}/${chars.length}）`:''}`}</p><div id="pd"></div><div id="nxw" style="margin-top:12px"></div>`;
   const go=()=>{if(ci+1<chars.length){T.ci=ci+1;run()}else{T.ci=0;next()}};
-  pad($('#pd'),ch,tr?'trace':'blank',r=>{if(tr){flash(true);go();return}
-   flash(r.ok);if(!r.ok)miss(w.i);$('#nxw').innerHTML=r.ok?'<button class="btn" id="nx">つぎへ</button>':'<div class="row"><button class="btn g" id="rt">もういちど</button><button class="btn" id="nx">つぎへ</button></div>';
-   $('#nx').onclick=go;const rt=$('#rt');if(rt)rt.onclick=()=>{$('#nxw').innerHTML='';r.retry()}});return}
+  const head=(lab,m,ruby)=>`<span class="qlabel">${lab}</span><p class="sent" style="margin:6px 0 0">${ruby?`<ruby>${w.w}<rt>${w.r}</rt></ruby>`:sent(true,ci)}</p><p class="mute" style="text-align:center;margin:0">${m}</p><div id="pd"></div><div id="nxw" style="margin-top:12px"></div>`;
+  const pbtn='<button class="btn g sm" id="pr" style="margin-top:10px">わすれた？ なぞって れんしゅう</button>';
+  const setPr=()=>{const b=$('#pr');if(b)b.onclick=practice};
+  /* れんしゅう：うすい かきじゅんを なぞる。つかったら「まだ おぼえていない」にもどす */
+  function practice(){demote(w.i);box.innerHTML=head('れんしゅう：なぞって おぼえよう',`「${ch}」を うすい かきじゅんの とおりに なぞろう（${KV[ch].p.length}かく）`,true);
+   pad($('#pd'),ch,'trace',()=>{flash(true);$('#nxw').innerHTML='<div class="row3"><button class="btn g sm" id="again">もういちど</button><button class="btn g sm" id="self">じぶんで かく</button><button class="btn sm" id="nx">つぎへ</button></div>';$('#again').onclick=practice;$('#self').onclick=free;$('#nx').onclick=go})}
+  function free(){box.innerHTML=head(tr?'かき（なぞる・かきじゅん）':'ふくしゅう：かき（あなうめ）',tr?`「${ch}」を なぞろう（${KV[ch].p.length}かく）`:`あいている □ に かんじを かこう${chars.length>1?`（${ci+1}/${chars.length}）`:''}`,tr);
+   if(!tr){$('#nxw').innerHTML=pbtn;setPr()}
+   pad($('#pd'),ch,tr?'trace':'blank',r=>{if(tr){flash(true);go();return}
+    flash(r.ok);if(!r.ok)miss(w.i);$('#nxw').innerHTML=(r.ok?'<button class="btn" id="nx">つぎへ</button>':'<div class="row"><button class="btn g" id="rt">もういちど</button><button class="btn" id="nx">つぎへ</button></div>')+pbtn;
+    $('#nx').onclick=go;setPr();const rt=$('#rt');if(rt)rt.onclick=()=>{$('#nxw').innerHTML=pbtn;setPr();r.retry()}})}
+  free();return}
 }
-function finish(){const before=mastered();const res=[];
+function demote(i){miss(i);const it=S.it[i]||(S.it[i]={});it.st=1;S.queue=[...new Set([...(S.queue||[]),i])];save()}
+/* ずかんの かんじから 1つだけ かく れんしゅう（コインは なし） */
+function startOne(i){Q={rev:[i],fresh:[],tasks:[{t:'blank',i}],pos:0,miss:{},one:true};show('quiz','かく れんしゅう');run()}
+function finishOne(){const i=Q.rev[0],w=W[i],ok=!Q.miss[i];if(!ok)demote(i);save();$('#prog i').style.width='100%';show('res','けっか');
+ $('#rbox').innerHTML=`<div class="card res" style="text-align:center"><p class="qtitle">${ok?'よく かけたね！':'れんしゅう できたね！'}</p><div class="bigw k" style="${fs(w.w)}">${w.w}</div><p class="mute">${ok?(st(i)===2?'「おぼえた」の まま だよ':'ふくしゅうで また でてくるよ'):'「まだ おぼえていない」に もどしたよ。ふくしゅうで また でてくるよ'}</p></div><div class="row" style="margin-top:14px"><button class="btn g" id="oneAgain">もういちど</button><button class="btn" id="oneBack">ずかんへ</button></div>`;
+ $('#oneAgain').onclick=()=>startOne(i);$('#oneBack').onclick=()=>{go('zukan');document.querySelector('[data-tab="kan"]').click()}}
+function finish(){if(Q.one)return finishOne();const before=mastered();const res=[];
  Q.rev.forEach(i=>{const it=S.it[i]||(S.it[i]={st:1});const ok=!Q.miss[i];if(ok){it.st=2}res.push({i,ok,rev:1})});
  Q.fresh.forEach(i=>{S.it[i]={st:1};res.push({i,ok:!Q.miss[i],rev:0})});
  S.queue=[...new Set([...S.queue.filter(i=>st(i)!==2),...Q.fresh])];
@@ -566,7 +580,7 @@ $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();spinn
 function renderZukan(){const own=SP.filter(s=>S.col[s.id]).length;$('#zcount').textContent=`あつめた なかま ${own} / ${SP.length}　タップで 大きく 見られるよ`;
  $('#zgrid').innerHTML=SP.map(s=>{const h=S.col[s.id];return`<button class="zc ${s.t} ${h?'':'no'}" data-sp="${s.id}"><div class="ph" data-th="${s.id}">？</div>${h?s.n:'？？？'}<div class="stars">${STAR[s.t]}</div>${h>1?`<div class="cnt">×${h}</div>`:''}</button>`}).join('');
  SP.forEach(async s=>{try{const u=await thumb(s);const el=document.querySelector(`[data-th="${s.id}"]`);if(el){const im=new Image();im.src=u;im.alt=S.col[s.id]?s.n:'まだ 見つけていない むし';el.replaceWith(im)}}catch(e){}});
- $('#kgrid').innerHTML=['m','u'].map(g=>`<p class="qtitle" style="grid-column:1/-1;margin:10px 0 0;font-size:18px">${GN[g]}（${W.filter(w=>w.g===g&&st(w.i)===2).length} / ${GC(g)}）</p>`+W.filter(w=>w.g===g).map(w=>{const n=[...w.w].length;return`<div class="kc l${st(w.i)}"><div class="w k" style="${n>2?`font-size:${Math.floor(78/n)}px`:''}">${w.w}</div><div class="r">${st(w.i)?w.r:'？'}</div></div>`}).join('')).join('')}
+ $('#kgrid').innerHTML=['m','u'].map(g=>`<p class="qtitle" style="grid-column:1/-1;margin:10px 0 0;font-size:18px">${GN[g]}（${W.filter(w=>w.g===g&&st(w.i)===2).length} / ${GC(g)}）</p>`+W.filter(w=>w.g===g).map(w=>{const n=[...w.w].length;return`<div class="kc l${st(w.i)}"${st(w.i)?` data-kp="${w.i}" role="button"`:''}><div class="w k" style="${n>2?`font-size:${Math.floor(78/n)}px`:''}">${w.w}</div><div class="r">${st(w.i)?w.r:'？'}</div></div>`}).join('')).join('')}
 
 /* ---------- おうちの人 ---------- */
 function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()*9|0),b=3+(Math.random()*7|0);box.innerHTML=`<div class="card pform"><p class="qtitle">おうちの人 メニュー</p><label for="gate">${a} × ${b} = ？</label><input id="gate" inputmode="numeric" autocomplete="off"><button class="btn" id="gok">ひらく</button><div class="fb ng" id="gfb"></div></div>`;$('#gok').onclick=()=>{if(+$('#gate').value===a*b)renderParent(true);else $('#gfb').textContent='ちがいます'};return}
@@ -577,7 +591,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.11-3</p>
+ <p class="mute">バージョン 2026.12.11-4</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ1枚、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
@@ -588,7 +602,8 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  let arm=false;$('#rst').onclick=()=>{if(!arm){arm=true;$('#rst').textContent='もう一度押すと全部消えます';return}S=def();save();renderParent(true);$('#rmsg').textContent='リセットしました'}}
 
 /* ---------- イベント ---------- */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-say],[data-coin],[data-sp],[data-tab],[data-mode]');if(!t)return;
+document.addEventListener('click',e=>{const kp=e.target.closest('[data-kp]');if(kp){startOne(+kp.dataset.kp);return}
+ const t=e.target.closest('[data-go],[data-say],[data-coin],[data-sp],[data-tab],[data-mode]');if(!t)return;
  if(t.dataset.mode){S.mode=t.dataset.mode;save();renderHome()}
  if(t.dataset.say)speak(t.dataset.say);
  if(t.dataset.go)go(t.dataset.go);
