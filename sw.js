@@ -1,8 +1,8 @@
 // むしへん かんじ たんけん service worker
-const VER='2026.12.11-2';
+const VER='2026.12.11-3';
 const CACHE='mushihen-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',
- './vendor/three.module.min.js','./img/bugs/hercules.webp','./img/bugs/kokuwa.webp','./img/bugs/noko.webp','./img/bugs/hirata.webp','./img/bugs/miyama.webp','./img/bugs/neptune.webp','./img/bugs/tarandus.webp','./img/bugs/niji.webp','./img/bugs/giraffa.webp','./img/bugs/actaeon.webp','./img/bugs/mandi.webp','./img/bugs/gohon.webp','./img/bugs/atlas.webp','./img/bugs/caucasus.webp','./img/bugs/kabuto.webp','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];
+ './vendor/three.module.min.js','./img/bugs/hercules.webp','./img/bugs/kokuwa.webp','./img/bugs/noko.webp','./img/bugs/hirata.webp','./img/bugs/ookuwa.webp','./img/bugs/miyama.webp','./img/bugs/neptune.webp','./img/bugs/tarandus.webp','./img/bugs/niji.webp','./img/bugs/giraffa.webp','./img/bugs/actaeon.webp','./img/bugs/mandi.webp','./img/bugs/gohon.webp','./img/bugs/atlas.webp','./img/bugs/caucasus.webp','./img/bugs/kabuto.webp','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mushihen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

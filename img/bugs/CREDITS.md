@@ -17,4 +17,4 @@
 | neptune.webp | [Dynastes neptunus 004.jpg](https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | miyama.webp | [Lucanus70.JPG](https://commons.wikimedia.org/wiki/File:Lucanus70.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
 | kokuwa.webp | [Dorcus rectus 01.JPG](https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG) | Σ64 | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
-
+| ookuwa.webp | [Dorcus curvidens hopei sjh.jpg](https://commons.wikimedia.org/wiki/File:Dorcus_curvidens_hopei_sjh.jpg) | Shawn Hanrahan | CC BY-SA 2.5 | 標本の左半分を左右反転して右側（ラベル・虫ピンが重なっていた部分）を作り、背景を切り抜いて512px WebPに変換。加工後の画像も CC BY-SA 2.5 で提供します。 |

@@ -1,6 +1,6 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa"],
   "credits": {
     "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"},
     "hercules": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_hercules_lichyi_(Lachaume,_1985)_male_(8538222465).png", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
@@ -16,10 +16,10 @@
     "tarandus": {"source": "https://commons.wikimedia.org/wiki/File:Trandus.JPG", "author": "keusju", "license": "パブリックドメイン", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "neptune": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "miyama": {"source": "https://commons.wikimedia.org/wiki/File:Lucanus70.JPG", "author": "keusju", "license": "パブリックドメイン", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
-    "kokuwa": {"source": "https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG", "author": "Σ64", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
+    "kokuwa": {"source": "https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG", "author": "Σ64", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "ookuwa": {"source": "https://commons.wikimedia.org/wiki/File:Dorcus_curvidens_hopei_sjh.jpg", "author": "Shawn Hanrahan", "license": "CC BY-SA 2.5", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
-    {"id": "ookuwa", "name": "オオクワガタ", "hint": "日本のオオクワガタ（オス）。つやのある黒、太く内側に湾曲した大あごに大きな内歯1本。", "candidates": ["Commons の Dorcus hopei / curvidens は野外の斜め写真か、ラベル・メスと並んだ標本写真のみ（2026-12-10 確認）。真上・白背景の写真が必要"]},
     {"id": "palawan", "name": "パラワンオオヒラタクワガタ", "hint": "パラワンオオヒラタクワガタ（オス）。大型で黒く平たい体、長くギザギザの内歯が並ぶ大あご。", "candidates": ["Commons にパラワン亜種（palawanicus）の自由ライセンス写真なし（2026-12-10 確認）"]},
     {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons の Dynastes satanas は横向き・生体写真のみ（2026-12-10 確認）。真上の標本写真が必要"]}
   ]
