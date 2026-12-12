@@ -66,3 +66,31 @@ const egg=(fill,deco)=>svg(`<ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" 
 const dots=(c)=>[[38,40,5],[60,34,3.5],[64,62,6],[40,70,4],[52,52,3]].map(([x,y,r],k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c[k%c.length]}"/>`).join('');
 const EGG={piko:egg('#e6fbf3',dots(['#5cc9a7','#ffd23f'])+star(50,78,5)),moko:egg('#f1eafe',dots(['#a98be8','#ff8fb1'])+`<path d="M30 56q20 -8 40 0" fill="none" stroke="#a98be8" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>`),yura:egg('#fff1e6',`<path d="M24 60q7 -6 13 0t13 0t13 0t13 0" fill="none" stroke="#ff8a5c" stroke-width="4"/>`+dots(['#ffb07a','#ffd23f']))};
 if(typeof module!=='undefined')module.exports.EGG=EGG;
+
+/* ④ がぶ：ちいさな ティラノ。トゲが のびて 王さまの きばに */
+const dino=(o)=>{const k=o.s,bx=o.x,by=o.y,hx=bx+13*k,hy=by-17*k,c=o.c,c2=o.c2,bel=o.belly;
+ const tail=`<path d="M${bx-14*k} ${by-4*k}Q${bx-30*k} ${by+2*k} ${bx-38*k} ${by-10*k}Q${bx-30*k} ${by+12*k} ${bx-12*k} ${by+10*k}z" fill="${c}" ${st}/>`;
+ const sp=(o.spikes||0)?Array.from({length:o.spikes},(_,i)=>{const t=i/(o.spikes-1||1),x=bx-26*k+t*34*k,y=by-10*k-Math.sin(t*Math.PI)*12*k-(t>.7?6*k*(t-.7)/.3:0),h=(4+3*Math.sin(t*Math.PI))*k*(o.sh||1);return`<path d="M${(x-3.5*k).toFixed(1)} ${(y+2*k).toFixed(1)}L${x.toFixed(1)} ${(y-h).toFixed(1)}L${(x+3.5*k).toFixed(1)} ${(y+2*k).toFixed(1)}z" fill="${o.sc||'#ff9a3c'}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>`}).join(''):'';
+ const legs=`<rect x="${bx-11*k}" y="${by+8*k}" width="${8*k}" height="${12*k}" rx="${4*k}" fill="${c2}" ${st}/><rect x="${bx+4*k}" y="${by+8*k}" width="${8*k}" height="${12*k}" rx="${4*k}" fill="${c2}" ${st}/>`;
+ const body=`<ellipse cx="${bx}" cy="${by}" rx="${18*k}" ry="${15*k}" fill="${c}" ${st}/><ellipse cx="${bx+6*k}" cy="${by+3*k}" rx="${10*k}" ry="${10*k}" fill="${bel}" stroke="none"/>`;
+ const arm=`<path d="M${bx+12*k} ${by-4*k}q${5*k} ${1*k} ${6*k} ${5*k}" fill="none" ${st} stroke-linecap="round"/>`;
+ const head=`<rect x="${hx-14*k}" y="${hy-12*k}" width="${32*k}" height="${22*k}" rx="${11*k}" fill="${c}" ${st}/>`;
+ const mouth=o.open?`<path d="M${hx+3*k} ${hy+3*k}L${hx+17*k} ${hy+3*k}Q${hx+12*k} ${hy+10*k} ${hx+5*k} ${hy+7*k}z" fill="#d9536b" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${hx+7*k} ${hy+3*k}l${1.5*k} ${2.6*k}l${1.5*k} ${-2.6*k}M${hx+12*k} ${hy+3*k}l${1.5*k} ${2.6*k}l${1.5*k} ${-2.6*k}" fill="#fff" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>`
+  :`<path d="M${hx+4*k} ${hy+4*k}q${6*k} ${3*k} ${12*k} 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>`+(o.tooth?`<path d="M${hx+12*k} ${hy+5*k}l${1.4*k} ${2.6*k}l${1.4*k} ${-2.6*k}z" fill="#fff" stroke="${O}" stroke-width="1.2"/>`:'');
+ const eye=o.happy?`<path d="M${hx-1*k} ${hy-3*k}q${3*k} ${-4*k} ${6*k} 0" fill="none" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`:`<circle cx="${hx+2*k}" cy="${hy-3*k}" r="${3.4*k}" fill="${O}"/><circle cx="${hx+3*k}" cy="${hy-4.3*k}" r="${1.2*k}" fill="#fff"/>`;
+ const brow=o.brow?`<path d="M${hx-3*k} ${hy-9*k}l${9*k} ${2*k}" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`:'';
+ const nose=`<circle cx="${hx+15*k}" cy="${hy-5*k}" r="${1.1*k}" fill="${O}"/>`;
+ const cheek=`<ellipse cx="${hx+9*k}" cy="${hy+1*k}" rx="${3.2*k}" ry="${2.2*k}" fill="#f6a5b8" opacity=".85"/>`;
+ return tail+legs+body+sp+arm+head+cheek+eye+brow+nose+mouth+(o.extra||'')};
+const shell=(top)=>top?`<path d="M30 64l6 -8 6 6 6 -9 6 8 6 -7 6 8 4 -2v6H30z" fill="#fffaf0" ${st}/>`:`<path d="M28 64h44l-2 16q-20 12 -40 0z" fill="#fffaf0" ${st}/><path d="M28 64l6 6 6 -6 6 7 6 -7 6 6 6 -6 8 0" fill="none" ${st}/>`;
+const GC='#9ad66b',GC2='#74b84a',GB='#fff2b8';
+const GABU=[
+ svg(dino({s:.62,x:50,y:66,c:GC,c2:GC2,belly:GB,spikes:0})+shell(false)),
+ svg(dino({s:.78,x:52,y:64,c:GC,c2:GC2,belly:GB,spikes:4,sh:.7,open:1})),
+ svg(dino({s:.92,x:52,y:62,c:GC,c2:GC2,belly:GB,spikes:6,open:1,tooth:1})),
+ svg(dino({s:1.12,x:54,y:58,c:'#6fcf5a',c2:'#4fa83c',belly:GB,spikes:7,sh:1.3,sc:'#ff7a3c',open:1,brow:1,extra:`<path d="M54 76l-3 6M60 76l3 6" stroke="${O}" stroke-width="1.5" opacity=".0"/>`})),
+ svg(dino({s:1.05,x:52,y:60,c:'#b9d9a5',c2:'#9cc287',belly:'#f6efd6',spikes:7,sh:.8,sc:'#e8b98a',happy:1,tooth:1,extra:`<path d="M82 52l-4 40" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/><path d="M82 52q4 -4 8 0" fill="none" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/>`})),
+ svg(wings(48,60,40)+halo(66,22,10)+`<g opacity=".92">`+dino({s:.88,x:50,y:64,c:'#eefbe6',c2:'#dcefd0',belly:'#fffbe8',spikes:5,sc:'#ffe6a8',happy:1})+`</g>`),
+];
+PET.gabu={n:'がぶ',kind:'ちびティラノ',stages:GABU};
+EGG.gabu=egg('#eef9e4',`<path d="M26 60l8 -6 8 6 8 -6 8 6 8 -6 8 6" fill="none" stroke="#74b84a" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="38" r="4" fill="#ff9a3c"/><circle cx="60" cy="76" r="5" fill="#9ad66b"/><circle cx="58" cy="36" r="3" fill="#9ad66b"/>`);
