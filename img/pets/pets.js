@@ -1,6 +1,7 @@
 // かんけん飼育キャラ（オリジナル）
 // PET[種類].stages[段階](きもち) が SVG 文字列を返す。段階：0あかちゃん 1ようじ 2こども 3おとな 4おとしより 5てんし
 // きもち：normal ふつう / happy よろこぶ / sad かなしい / angry おこる / sleep ねる
+(function(){
 const O='#2b3a67',SW=3;
 let M='normal';
 const st=`stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"`;
@@ -146,4 +147,5 @@ const PET={
 const STAGE=['あかちゃん','ようじ','こども','おとな','おとしより','てんし'];
 const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる'};
 function drawPet(id,stage,mood='normal'){M=mood;const s=PET[id].stages[stage]();M='normal';return s}
-if(typeof module!=='undefined')module.exports={PET,STAGE,EGG,MOODS,drawPet};
+const api={PET,STAGE,EGG,MOODS,drawPet};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
+})();
