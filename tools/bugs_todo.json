@@ -1,6 +1,6 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera"],
   "credits": {
     "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"},
     "hercules": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_hercules_lichyi_(Lachaume,_1985)_male_(8538222465).png", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
@@ -18,7 +18,23 @@
     "miyama": {"source": "https://commons.wikimedia.org/wiki/File:Lucanus70.JPG", "author": "keusju", "license": "パブリックドメイン", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "kokuwa": {"source": "https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG", "author": "Σ64", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "ookuwa": {"source": "https://commons.wikimedia.org/wiki/File:グランディスオオクワガタ_オス個体（インド産の飼育個体）.jpg", "author": "松本煌生（写真は なかまの グランディスオオクワガタ）", "license": "CC0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
-    "palawan": {"source": "https://commons.wikimedia.org/wiki/File:Eurytrachelus.titanus.jpg", "author": "Sarefo（写真は なかまの スラウェシ島の ヒラタクワガタ）", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
+    "palawan": {"source": "https://commons.wikimedia.org/wiki/File:Eurytrachelus.titanus.jpg", "author": "Sarefo（写真は なかまの スラウェシ島の ヒラタクワガタ）", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "monshiro": {"source": "https://commons.wikimedia.org/wiki/File:Pieris_rapae_MHNT_dos.jpg", "author": "Didier Descouens", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "higurashi": {"source": "https://commons.wikimedia.org/wiki/File:Tanna_japonensis_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC06843.JPG", "author": "Daderot", "license": "CC0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "elephas": {"source": "https://commons.wikimedia.org/wiki/File:Megasoma_elephas_male_from_Mexico.JPG", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "goliath": {"source": "https://commons.wikimedia.org/wiki/File:Goliathus_goliatus_dos.jpg", "author": "Didier Descouens", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "cervus": {"source": "https://commons.wikimedia.org/wiki/File:Cerf-volant_MHNT_Dos.jpg", "author": "Didier Descouens", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "antaeus": {"source": "https://commons.wikimedia.org/wiki/File:DorcusanteusanteusHope.JPG", "author": "Notafly", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "granti": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes.granti.mounted.jpg", "author": "Sarefo", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "metallifer": {"source": "https://commons.wikimedia.org/wiki/File:Cyclommatus_metallifer_metallifer_(Boisduval,1835)_male_(3772658452).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "rosenberg": {"source": "https://commons.wikimedia.org/wiki/File:Allotopus_rosenbergi_2.JPG", "author": "Furry yui", "license": "CC0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "akaashi": {"source": "https://commons.wikimedia.org/wiki/File:Rubrofemoratus.jpg", "author": "D.S.3.14", "license": "パブリックドメイン", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "ageha": {"source": "https://commons.wikimedia.org/wiki/File:Papilioxuthus.JPG", "author": "Notafly", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "tamamushi": {"source": "https://commons.wikimedia.org/wiki/File:Chrysochroa_fulgidissima_(48723501341).jpg", "author": "Auckland Museum", "license": "CC BY 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "gomadara": {"source": "https://commons.wikimedia.org/wiki/File:Anoplophora_chinensis_at_convenience_store_-_5.jpg", "author": "Kyu3", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "oosuzume": {"source": "https://commons.wikimedia.org/wiki/File:20200512-P1100071_Vespa_mandarinia_japonica.jpg", "author": "Yasunori Koide", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "kurooari": {"source": "https://commons.wikimedia.org/wiki/File:Camponotus_japonicus_casent0249983_d_1_high.jpg", "author": "Ryan Perry", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "kera": {"source": "https://commons.wikimedia.org/wiki/File:Gryllotalpa_gryllotalpa_MHNT.jpg", "author": "Didier Descouens（写真は なかまの ヨーロッパケラ）", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
     {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons の Dynastes satanas は横向き・生体写真のみ（2026-12-10 確認）。真上の標本写真が必要"]}

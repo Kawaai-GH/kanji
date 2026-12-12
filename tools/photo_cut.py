@@ -6,7 +6,7 @@
 import argparse, numpy as np, cv2
 from PIL import Image
 ap=argparse.ArgumentParser();ap.add_argument('src');ap.add_argument('dst')
-ap.add_argument('--thr',type=int,default=228);ap.add_argument('--auto-holes',type=int,nargs='?',const=253,default=0,help='外とつながっていない「ほぼ真っ白」な部分も背景として消す');ap.add_argument('--hole',action='append',default=[]);ap.add_argument('--min-part',type=float,default=0,help='一番大きいかたまりに対してこの割合より小さい部品（文字など）を捨てる。例 0.01');ap.add_argument('--gray',type=int,default=0,help='白背景方式：この明るさ以上の灰色（影）も外とつながっていれば消す。例 100');ap.add_argument('--drop-light',type=int,default=0,help='白背景方式：中央値がこの明るさより明るいかたまり（影）を捨てる。例 110');ap.add_argument('--shadow',type=int,default=0,help='--ai と一緒に：この明るさ以上の灰色で、背景に接している部分（影）を消す。例 150');ap.add_argument('--ai',action='store_true',help='影や模様のある背景用：rembg(isnet)で切り抜く');ap.add_argument('--rot',type=int,default=0,help='反時計回りの回転角（頭を上にする）')
+ap.add_argument('--thr',type=int,default=228);ap.add_argument('--auto-holes',type=int,nargs='?',const=253,default=0,help='外とつながっていない「ほぼ真っ白」な部分も背景として消す');ap.add_argument('--hole',action='append',default=[]);ap.add_argument('--min-part',type=float,default=0,help='一番大きいかたまりに対してこの割合より小さい部品（文字など）を捨てる。例 0.01');ap.add_argument('--gray',type=int,default=0,help='白背景方式：この明るさ以上の灰色（影）も外とつながっていれば消す。例 100');ap.add_argument('--drop-light',type=int,default=0,help='白背景方式：中央値がこの明るさより明るいかたまり（影）を捨てる。例 110');ap.add_argument('--shadow',type=int,default=0,help='--ai と一緒に：この明るさ以上の灰色で、背景に接している部分（影）を消す。例 150');ap.add_argument('--fill-holes',action='store_true');ap.add_argument('--gray-wings',action='store_true');ap.add_argument('--ai',action='store_true',help='影や模様のある背景用：rembg(isnet)で切り抜く');ap.add_argument('--rot',type=int,default=0,help='反時計回りの回転角（頭を上にする）')
 o=ap.parse_args()
 src=Image.open(o.src)
 if src.mode in('RGBA','LA','P'):
@@ -32,6 +32,13 @@ if o.ai:
             m=lab3==i
             if cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)[bgm].any():al=np.where(m,0,al)
     al=np.clip((al.astype(np.float32)-64)*255/128,0,255).astype(np.uint8)
+    if o.fill_holes:  # 翅の白い模様など、内側の抜けを埋める
+        m=(al>127).astype(np.uint8);ff=m.copy();h_,w_=m.shape;mask=np.zeros((h_+2,w_+2),np.uint8)
+        cv2.floodFill(ff,mask,(0,0),2);holes=(ff==0)
+        al=np.where(holes,255,al).astype(np.uint8)
+    if o.gray_wings:  # すけた翅にうつった背景の色を灰色にする
+        hsv=cv2.cvtColor(a,cv2.COLOR_RGB2HSV);g=(hsv[...,0]>30)&(hsv[...,0]<95)&(hsv[...,1]>40)
+        gray=a.mean(2,keepdims=True).repeat(3,2);a=np.where(g[...,None],(gray*0.6+235*0.4),a).astype(np.uint8)
     im=Image.fromarray(np.dstack([a,al]).astype(np.uint8),'RGBA');im=im.crop(im.getbbox())
     w,h=im.size;s_=max(w,h);pad=int(s_*.03);S=s_+2*pad
     c=Image.new('RGBA',(S,S),(0,0,0,0));c.paste(im,((S-w)//2,(S-h)//2),im)
