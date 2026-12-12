@@ -192,7 +192,8 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
   <div class="side"><button class="" data-go="home">🐞 むし・さかな</button><button class="on" data-go="kk">📝 かんけん</button></div>
   <div class="hnav"><button class="hb" id="goKT"><span class="hbi">🎖️</span>しょうごう</button><button class="hb" id="khBtn"><span class="hbi">🥚</span>しいく</button><button class="hb" id="goKZ"><span class="hbi">📖</span>ずかん</button></div>
   <div class="kroom mini" id="khRoom"><div class="kmet" id="khMet"></div><div class="ksay" id="khSay"></div><div id="khPoop"></div><div class="kpet" id="khPet"><div class="bob" id="khArt"></div></div><div class="kflash" id="khFlash"></div></div>
-  <button class="btn start" id="kPrac" style="font-size:22px">✏️ れんしゅうで ごはんゲット</button>
+  <button class="btn start" id="kGo" style="font-size:22px">▶ ステージに ちょうせん！</button>
+  <button class="btn g" id="kPrac" style="margin:-4px 0 12px">✏️ れんしゅう（ごはん・おそうじ ゲット）</button>
   <div class="card" id="kCard"></div>
 </section>
 <section class="scr" id="s-kroom">
@@ -713,7 +714,7 @@ function finishKK(){const k=KK(),{type,s,g}=Q.kk,G=GR[g||10],ST=k[G.key],tot=Q.t
  const IT={rice:'🍚 ごはん',juice:'🧃 ジュース',broom:'🧹 おそうじ',vita:'💊 えいようざい'};
  $('#rbox').innerHTML=`<div class="card res kres" style="text-align:center"><p class="qtitle">${type==='prac'?'れんしゅう おわり！':pass?'ごうかく！':'おしい！'}</p>
  <p style="font-size:22px;font-weight:900;margin:4px 0">${tot}もん中 ${sc}もん せいかい</p>
- ${type!=='prac'?`<p class="mute">${pass?'':'8わり（'+Math.ceil(tot*.8)+'もん）いじょう せいかいで ごうかく。'}${type==='stage'&&pass&&!star?'きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう':''}</p>`:''}
+ ${type==='prac'?`<p class="mute">れんしゅうは ごはん・おそうじが もらえるよ。つぎの ステージを ひらくには「▶ ステージに ちょうせん」で 10もん中 8もん いじょう せいかいしてね</p>`:''}${type!=='prac'?`<p class="mute">${pass?'':'8わり（'+Math.ceil(tot*.8)+'もん）いじょう せいかいで ごうかく。'}${type==='stage'&&pass&&!star?'きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう':''}</p>`:''}
  ${star?`<p style="font-size:44px;margin:0;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)">⭐</p><p class="mute">⭐ ゲット！ たまごまで ${k.stars%5?k.stars%5:5}/5</p>`:''}
  ${unlock?`<p style="font-weight:900;color:var(--ok)">${G.lab} ステージ ${s+2} が ひらいた！</p>`:''}
  ${egg?`<div class="eggpop">${EGG[egg]}</div><p style="font-weight:900">たまご ゲット！ しいくで おこう</p>`:''}
@@ -779,6 +780,7 @@ function renderKKHome(){if(screen!=='kk')return;roomView('kh');const k=KK();
  $('#kCard').querySelectorAll('[data-kg]').forEach(b=>b.onclick=()=>{k.g=+b.dataset.kg;save();renderKKHome()});
  const mk=$('#kMock');if(mk)mk.onclick=()=>{if(allClear(g))startKK('mock',0,g)};
  $('#kPrac').onclick=()=>startKK('prac');
+ {const kg=$('#kGo');if(cur>=0){kg.innerHTML=`▶ ${G.lab} ステージ${cur+1}に ちょうせん！`;kg.onclick=()=>startKK('stage',cur,g)}else if(!k[G.cert]){kg.innerHTML=`🏆 ${G.lab} もぎしけんに ちょうせん！`;kg.onclick=()=>startKK('mock',0,g)}else{kg.innerHTML='⭐ すきな ステージで ⭐を あつめよう';kg.onclick=()=>$('#kCard').scrollIntoView({behavior:'smooth'})}}
  const p=k.pet;$('#khBtn').innerHTML=`<span class="hbi">🥚</span>しいく${p&&!p.egg&&!p.dead&&(p.hunger<30||p.clean<34)?'<span class="dot">!</span>':''}`;
  clearTimeout(kTimer);kTimer=setTimeout(kRefresh,60000)}
 /* けんてい メダル */
@@ -897,7 +899,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.13-4</p>
+ <p class="mute">バージョン 2026.12.13-5</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
