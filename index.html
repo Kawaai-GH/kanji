@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}.hb{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:15px;white-space:nowrap;padding:0 4px;color:var(--ink);box-shadow:0 3px 0 var(--line)}.hb:active{transform:translateY(2px);box-shadow:none}.hbi{font-size:20px;line-height:1}.hbi svg{width:22px;height:27px;display:block}
 </style>
 <section class="scr on" id="s-home">
-  <div class="side"><button class="on" data-go="home">🐞 むし・さかな</button><button class="" data-go="kk">🥚 かんけん・しいく</button></div>
+  <div class="side"><button class="on" data-go="home">🐞 むし・さかな</button><button class="" data-go="kk">📝 かんけん</button></div>
   <div class="hnav"><button class="hb" id="goTitle"><span class="hbi" id="hbTitle">🏅</span>しょうごう</button><button class="hb" id="goZukan"><span class="hbi">📖</span>ずかん</button><button class="hb" id="goGacha"><span class="hbi">🎁</span>ガチャ</button></div>
   <div class="hero" id="hero"><div class="bg" id="heroBg"></div><div class="empty" id="heroEmpty">ガチャで さいしょの なかまを<br>ゲットしよう！</div><div class="cap" id="heroCap"></div></div>
   <button class="btn start" id="goQuiz">きょうの もんだい！</button>
@@ -148,6 +148,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .side button{min-height:36px;border:0;border-radius:12px;background:none;font-weight:900;font-size:15px;color:var(--mute)}
 .side button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
 .kroom{position:relative;height:250px;border-radius:24px;overflow:hidden;background:linear-gradient(#cdeeff 0 64%,#bfe3a8 64%);border:2px solid var(--line)}
+.kroom.mini{height:200px;cursor:pointer}.kroom.mini .kpet{width:110px;height:110px;margin-left:-55px}
+html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--leaf2:light-dark(#f7d6d2,#3a2024)}
+.kmed{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.kmed div{text-align:center;font-size:11px;color:var(--mute)}.kmed .bd{width:100%}
+.kzrow{margin-bottom:10px;padding:12px}.kzs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:4px}.kzs div{text-align:center;font-size:10px;color:var(--mute)}.kzs svg{width:100%;height:auto}.kzs .unseen svg{filter:brightness(0);opacity:.15}
 .kroom.night{background:linear-gradient(#26305e 0 64%,#3d5a3a 64%)}
 .kroom.sky{background:linear-gradient(#fff8d6,#d8ecff)}
 .kpet{position:absolute;left:50%;bottom:20px;width:124px;height:124px;margin-left:-62px;cursor:pointer}
@@ -181,16 +185,23 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .kcert{margin-top:12px;border:5px double #c9a33d;border-radius:22px;padding:14px;text-align:center;background:light-dark(#fffdf5,#2a2414)}
 .kcert h3{margin:0;color:#b8892a;font-size:21px}.kcert svg{width:110px;height:110px}
 .kalb{display:flex;flex-wrap:wrap;gap:8px}.kalb div{width:72px;text-align:center;font-size:11px;color:var(--mute)}.kalb svg{width:64px;height:64px}
+.tc .bd{max-height:110px}
 .kres .eggpop{width:120px;margin:0 auto;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)}
 </style>
 <section class="scr" id="s-kk">
-  <div class="side"><button class="" data-go="home">🐞 むし・さかな</button><button class="on" data-go="kk">🥚 かんけん・しいく</button></div>
+  <div class="side"><button class="" data-go="home">🐞 むし・さかな</button><button class="on" data-go="kk">📝 かんけん</button></div>
+  <div class="hnav"><button class="hb" id="goKT"><span class="hbi">🎖️</span>しょうごう</button><button class="hb" id="khBtn"><span class="hbi">🥚</span>しいく</button><button class="hb" id="goKZ"><span class="hbi">📖</span>ずかん</button></div>
+  <div class="kroom mini" id="khRoom"><div class="kmet" id="khMet"></div><div class="ksay" id="khSay"></div><div id="khPoop"></div><div class="kpet" id="khPet"><div class="bob" id="khArt"></div></div><div class="kflash" id="khFlash"></div></div>
+  <button class="btn start" id="kPrac" style="font-size:22px">✏️ れんしゅうで ごはんゲット</button>
+  <div class="card" id="kCard"></div>
+</section>
+<section class="scr" id="s-kroom">
   <div class="kroom" id="kRoom"><div class="kmet" id="kMet"></div><div class="ksay" id="kSay"></div><div id="kPoop"></div><div class="kpet" id="kPet"><div class="bob" id="kArt"></div></div><div class="kflash" id="kFlash"></div></div>
   <div class="kitems" id="kItems"></div>
-  <button class="btn start" id="kPrac" style="margin-top:2px;font-size:22px">✏️ れんしゅうで ごはんゲット</button>
-  <div class="card" id="kCard"></div>
-  <div class="card" id="kAlb" style="margin-top:12px"></div>
+  <p id="kInfo" style="margin:4px 2px;line-height:1.6"></p>
 </section>
+<section class="scr" id="s-ktitle"><div id="ktBox"></div></section>
+<section class="scr" id="s-kzukan"><div id="kzBox"></div></section>
 <section class="scr" id="s-quiz"><div id="qbox"></div></section>
 
 <style>
@@ -525,7 +536,7 @@ function pad(host,ch,mode,done){
 
 /* ---------- がめん きりかえ ---------- */
 let screen='home';
-function show(id,title){screen=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=title||'かんじ博士への道';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop()}
+function show(id,title){screen=id;document.documentElement.classList.toggle('kkm',KSCR.includes(id)||((id==='quiz'||id==='res')&&!!(Q&&Q.kk)));document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=title||'かんじ博士への道';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop()}
 function renderCoins(){$('#coins').innerHTML=['b','s','g'].map(t=>`<span>${coinSVG(t)}${S.coins[t]}</span>`).join('')}
 
 /* ---------- ホーム ---------- */
@@ -701,61 +712,81 @@ function finishKK(){const k=KK(),{type,s}=Q.kk,tot=Q.tasks.length,bad=Object.key
  ${type!=='prac'?`<p class="mute">${pass?'':'8わり（'+Math.ceil(tot*.8)+'もん）いじょう せいかいで ごうかく。'}${type==='stage'&&pass&&!star?'きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう':''}</p>`:''}
  ${star?`<p style="font-size:44px;margin:0;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)">⭐</p><p class="mute">⭐ ゲット！ たまごまで ${k.stars%5?k.stars%5:5}/5</p>`:''}
  ${unlock?`<p style="font-weight:900;color:var(--ok)">ステージ ${s+2} が ひらいた！</p>`:''}
- ${egg?`<div class="eggpop">${EGG[egg]}</div><p style="font-weight:900">たまご ゲット！ しいくへやに おこう</p>`:''}
+ ${egg?`<div class="eggpop">${EGG[egg]}</div><p style="font-weight:900">たまご ゲット！ しいくで おこう</p>`:''}
  ${cert?`<p style="font-weight:900;color:#b8892a">🏆 10級 もぎしけん ごうかく！ にんていしょうと とくべつな たまごを もらったよ</p>`:''}
  <p class="mute" style="margin-top:10px">もらった もの：${Object.keys(got).filter(x=>got[x]).map(x=>IT[x]+'×'+got[x]).join('　')}</p></div>
- <div class="row" style="margin-top:14px">${type==='stage'&&!pass?`<button class="btn g" id="kAgain">もういちど</button>`:`<button class="btn g" data-go="home">ホーム</button>`}<button class="btn" data-go="kk">しいくへやへ</button></div>`;
+ <div class="row" style="margin-top:14px">${type==='stage'&&!pass?`<button class="btn g" id="kAgain">もういちど</button>`:`<button class="btn g" data-go="kk">かんけんへ</button>`}<button class="btn" data-go="kroom">しいくへ</button></div>`;
  const a=$('#kAgain');if(a)a.onclick=()=>startKK('stage',s)}
 
 /* そだつ・へる（アプリを ひらいた ときに 前回からの 時間で 計算） */
+function seen(sp,st){const k=KK();k.seen=k.seen||{};k.seen[sp]=Math.max(k.seen[sp]??-1,st)}
 function petTick(){const k=KK(),p=k.pet;if(!p)return;const now=know();
- if(p.egg){if(kday(now)>p.placed){k.pet={sp:p.sp,stage:0,born:now,t:now,hunger:70,clean:100,mood:80,news:'hatch'}}save();return}
+ if(p.egg){if(kday(now)>p.placed){k.pet={sp:p.sp,stage:0,born:now,t:now,hunger:70,clean:100,mood:80,news:'hatch'};seen(p.sp,0)}save();return}
  if(p.dead)return;
  const h=(now-p.t)/36e5;if(h>0){p.hunger=Math.max(0,p.hunger-h*100/72);p.clean=Math.max(0,p.clean-h*100/40);p.mood=Math.max(0,p.mood-h*100/48);p.t=now}
  const days=(now-p.born)/864e5;
- if(p.hunger<=0){p.reached=p.stage;p.dead='starve';p.stage=5;p.days=Math.floor(days);save();return}
- if(days>=LIFE){p.reached=4;p.dead='old';p.stage=5;p.days=Math.floor(days);save();return}
- let st=0;AGE.forEach((a,i)=>{if(days>=a)st=i});if(st>p.stage){p.stage=st;p.news='evo'}save()}
-let kMood=null,kMoodT=0,kTap=0,kTimer=0;
-function kHappy(ms=2600){kMood='happy';kMoodT=Date.now()+ms;renderKK();setTimeout(()=>{if(screen==='kk')renderKK()},ms+50)}
-function renderKK(){if(screen!=='kk')return;petTick();const k=KK(),p=k.pet;
+ if(p.hunger<=0){p.reached=p.stage;p.dead='starve';p.stage=5;seen(p.sp,5);p.days=Math.floor(days);save();return}
+ if(days>=LIFE){p.reached=4;p.dead='old';p.stage=5;seen(p.sp,5);p.days=Math.floor(days);save();return}
+ let st=0;AGE.forEach((a,i)=>{if(days>=a)st=i});if(st>p.stage){p.stage=st;p.news='evo'}seen(p.sp,p.stage);save()}
+let kMood=null,kMoodT=0,kTap=0,kTimer=0;const KSCR=['kk','kroom','ktitle','kzukan'];
+function kRefresh(){if(screen==='kk')renderKKHome();if(screen==='kroom')renderRoom('k')}
+function kHappy(ms=2600){kMood='happy';kMoodT=Date.now()+ms;kRefresh();setTimeout(kRefresh,ms+50)}
+/* へやの え（pre='k' しいくページ / 'kh' かんけんホームの ちいさい へや） */
+function roomView(pre){petTick();const k=KK(),p=k.pet,$$=id=>$('#'+pre+id);
  const bar=(ic,v,c)=>`<div class="km"><span>${ic}</span><i><b style="width:${Math.round(v)}%;background:${v<30?'#e0463b':c}"></b></i></div>`;
  const alive=p&&!p.egg&&!p.dead;
- $('#kMet').innerHTML=alive?bar('🍚',p.hunger,'#ff9a3c')+bar('😊',p.mood,'#ffc928')+bar('✨',p.clean,'#4aa8e0'):'';
+ $$('Met').innerHTML=alive?bar('🍚',p.hunger,'#ff9a3c')+bar('😊',p.mood,'#ffc928')+bar('✨',p.clean,'#4aa8e0'):'';
  let art='',cls='egg',say='',poop=0;
- if(!p){art=k.eggs.length?EGG[k.eggs[0]]:'';say=k.eggs.length?'たまごを おいてね！':'ステージで ⭐を 5こ あつめると たまごが もらえるよ';if(!k.eggs.length)art=`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="30" ry="8" fill="#a5d48a" stroke="#2b3a67" stroke-width="3"/><path d="M26 78q24 -14 48 0" fill="none" stroke="#7aa04a" stroke-width="3"/></svg>`}
+ if(!p){art=k.eggs.length?EGG[k.eggs[0]]:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="30" ry="8" fill="#a5d48a" stroke="#2b3a67" stroke-width="3"/><path d="M26 78q24 -14 48 0" fill="none" stroke="#7aa04a" stroke-width="3"/></svg>`;say=k.eggs.length?'たまごを おいてね！':'ステージで ⭐を 5こ あつめると たまごが もらえるよ'}
  else if(p.egg){art=EGG[p.sp];say='あしたに なったら うまれるよ'}
  else if(p.dead){art=drawPet(p.sp,5,'normal');cls='heaven';say=p.dead==='old'?'たのしかったよ。ありがとう！':'おなかが すいて… てんごくへ いっちゃった'}
  else{const hr=new Date(know()).getHours(),night=hr>=20||hr<7;poop=Math.floor((100-p.clean)/34);
   let mood='normal';if(kMood&&Date.now()<kMoodT)mood=kMood;else if(night)mood='sleep';else if(p.hunger<30||p.mood<25)mood='sad';else if(poop>=2)mood='angry';
   cls={normal:'walk',happy:'jump',sleep:'sleep',sad:'sad',angry:'angry'}[mood];art=drawPet(p.sp,p.stage,mood);
   say=mood==='sleep'?'すやすや…':mood==='sad'?(p.hunger<30?'おなか すいた…':'あそんでよ…'):mood==='angry'?'くさい！ おそうじ して！':mood==='happy'?'うれしい！':PET[p.sp].say[p.stage];
-  if(p.news){const f=$('#kFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');cls='evo';say=p.news==='hatch'?`うまれた！ ${PET[p.sp].n}だよ`:`おっ！？ ${STAGE[p.stage]}に なった！`;delete p.news;save();setTimeout(()=>{if(screen==='kk')renderKK()},2400)}}
- $('#kPoop').innerHTML=Array.from({length:poop},(_,i)=>`<span class="poop" style="left:${8+i*14}%">💩</span>`).join('');
- $('#kArt').innerHTML=art;$('#kPet').className='kpet '+cls;$('#kSay').textContent=say;$('#kRoom').className='kroom'+(cls==='sleep'?' night':cls==='heaven'?' sky':'');
- const I=k.items,box=$('#kItems');
+  if(p.news){const f=$$('Flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');cls='evo';say=p.news==='hatch'?`うまれた！ ${PET[p.sp].n}だよ`:`おっ！？ ${STAGE[p.stage]}に なった！`;delete p.news;save();setTimeout(kRefresh,2400)}}
+ $$('Poop').innerHTML=Array.from({length:poop},(_,i)=>`<span class="poop" style="left:${8+i*14}%">💩</span>`).join('');
+ $$('Art').innerHTML=art;$$('Pet').className='kpet '+cls;$$('Say').textContent=say;$$('Room').className='kroom'+(pre==='kh'?' mini':'')+(cls==='sleep'?' night':cls==='heaven'?' sky':'');
+ return{k,p,alive}}
+function renderRoom(){if(screen!=='kroom')return;const {k,p,alive}=roomView('k'),I=k.items,box=$('#kItems');
  if(alive){box.className='kitems';box.innerHTML=`<button id="kRice" ${I.rice?'':'disabled'}><b>🍚</b>ごはん ×${I.rice}</button><button id="kJuice" ${I.juice?'':'disabled'}><b>🧃</b>ジュース ×${I.juice}</button><button id="kBroom" ${I.broom?'':'disabled'}><b>🧹</b>おそうじ ×${I.broom}</button>`;
   $('#kRice').onclick=()=>{I.rice--;p.hunger=Math.min(100,p.hunger+50);save();kHappy()};
   $('#kJuice').onclick=()=>{I.juice--;p.hunger=Math.min(100,p.hunger+15);p.mood=Math.min(100,p.mood+30);save();kHappy()};
   $('#kBroom').onclick=()=>{I.broom--;p.clean=100;p.mood=Math.min(100,p.mood+5);save();kHappy()}}
  else if(p&&p.dead){box.className='kitems one';box.innerHTML='<button id="kBye"><b>👼</b>てんごくへ おくって アルバムに のこす</button>';
-  $('#kBye').onclick=()=>{k.album.unshift({sp:p.sp,stage:p.reached,days:p.days,cause:p.dead,end:kday(know())});k.pet=null;save();renderKK()}}
- else if(!p&&k.eggs.length){box.className='kitems one';box.innerHTML=`<button id="kPut"><b>🥚</b>たまごを おく（もっている たまご ${k.eggs.length}こ）</button>`;$('#kPut').onclick=()=>{k.pet={sp:k.eggs.shift(),egg:1,placed:kday(know())};save();renderKK()}}
- else box.innerHTML='';
+  $('#kBye').onclick=()=>{k.album.unshift({sp:p.sp,stage:p.reached,days:p.days,cause:p.dead,end:kday(know())});k.pet=null;save();renderRoom()}}
+ else if(!p&&k.eggs.length){box.className='kitems one';box.innerHTML=`<button id="kPut"><b>🥚</b>たまごを おく（もっている たまご ${k.eggs.length}こ）</button>`;$('#kPut').onclick=()=>{k.pet={sp:k.eggs.shift(),egg:1,placed:kday(know())};save();renderRoom()}}
+ else{box.className='kitems one';box.innerHTML=`<button data-go="kk"><b>✏️</b>かんけんの ステージで ⭐を あつめよう</button>`}
  $('#kPet').onclick=()=>{if(!alive||Date.now()-kTap<1500)return;kTap=Date.now();const hr=new Date(know()).getHours();if(hr>=20||hr<7){$('#kSay').textContent='しーっ… ねてるよ';return}p.mood=Math.min(100,p.mood+8);save();kHappy(2000)};
+ $('#kInfo').innerHTML=alive?`<b>${PET[p.sp].n}</b>（${PET[p.sp].kind}）　${STAGE[p.stage]}・${Math.floor((know()-p.born)/864e5)+1}日め<br><span class="mute">ごはんは れんしゅうや ステージで もらえるよ。3日 ごはんが ないと てんごくへ いっちゃう…</span>`:`<span class="mute">もっている たまご：${k.eggs.length}こ　アイテム：🍚${I.rice} 🧃${I.juice} 🧹${I.broom}</span>`;
+ clearTimeout(kTimer);kTimer=setTimeout(kRefresh,60000)}
+function renderKKHome(){if(screen!=='kk')return;roomView('kh');const k=KK();
+ $('#khPet').onclick=$('#khRoom').onclick=()=>go('kroom');
  const nst=k.stars%5,cur=K1.stages.findIndex((_,i)=>!(k.st[i]||{}).clear);
  $('#kCard').innerHTML=`<div style="font-weight:900;font-size:17px">かんけん 10級 <span class="mute">（1年生の かんじ 80字）</span></div>
  <div class="kstar">${'⭐'.repeat(nst)}${'☆'.repeat(5-nst)} <span class="mute" style="font-size:14px;letter-spacing:0">たまごまで ${nst}/5</span></div>
  <p class="mute" style="margin:0">ステージに ごうかく（8わり）すると ⭐。おなじ ステージの ⭐は 1日1こ。</p>
  <div class="kst">${K1.stages.map((c,i)=>{const r=k.st[i]||{},op=stageOpen(i);return`<button data-ks="${i}" class="${r.clear?'clear':i===cur?'now':''}" ${op?'':'disabled'}>${op?'':'🔒 '}ステージ ${i+1} ${r.clear?'✅':''}<span>${c}</span></button>`}).join('')}</div>
  <button class="btn ${allClear()?'':'g'}" id="kMock" ${allClear()?'':'disabled'}>🏆 10級 もぎしけん（30もん）</button>
- <p class="mute" style="margin:6px 0 0">${allClear()?'ほんばんと おなじ「よみ・かき・ひつじゅん」。ごうかくで にんていしょうと とくべつな たまご！':'ステージ 1〜10を ぜんぶ クリアすると うけられるよ'}</p>
- ${k.cert?`<div class="kcert"><h3>🏆 かんけん10級 もぎしけん ごうかく 🏆</h3>${drawPet('gabu',3,'happy')}<p style="font-weight:900;font-size:18px;margin:4px 0">${S.name||'きみ'} は 1年生の かんじ 80字を<br>しっかり おぼえました！</p><p class="mute">${k.cert.replace(/-/g,' / ')}</p></div>`:''}`;
+ <p class="mute" style="margin:6px 0 0">${allClear()?'ほんばんと おなじ「よみ・かき・ひつじゅん」。ごうかくで 10級メダルと とくべつな たまご！':'ステージ 1〜10を ぜんぶ クリアすると うけられるよ'}</p>`;
  $('#kCard').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>startKK('stage',+b.dataset.ks));
  const mk=$('#kMock');if(mk)mk.onclick=()=>{if(allClear())startKK('mock')};
  $('#kPrac').onclick=()=>startKK('prac');
- $('#kAlb').innerHTML=`<div style="font-weight:900">👼 てんごくの アルバム</div>${k.album.length?`<div class="kalb">${k.album.slice(0,12).map(a=>`<div>${drawPet(a.sp,a.stage||0,'normal')}${PET[a.sp].n}<br>${a.days}日 ${a.cause==='old'?'🌟':'💧'}</div>`).join('')}</div>`:'<p class="mute" style="margin:4px 0 0">まだ だれも いないよ。3日 おせわを しないと てんごくへ いっちゃうから 気をつけてね</p>'}`;
- clearTimeout(kTimer);kTimer=setTimeout(()=>{if(screen==='kk')renderKK()},60000)}
+ const p=k.pet;$('#khBtn').innerHTML=`<span class="hbi">🥚</span>しいく${p&&!p.egg&&!p.dead&&(p.hunger<30||p.clean<34)?'<span class="dot">!</span>':''}`;
+ clearTimeout(kTimer);kTimer=setTimeout(kRefresh,60000)}
+/* けんてい メダル */
+const KYU=[['10級','1年生'],['9級','2年生'],['8級','3年生'],['7級','4年生'],['6級','5年生'],['5級','6年生']];
+function medal(label,on,col=['#ffe47a','#c99a1a']){const [c1,c2]=on?col:['#e6e6e6','#b0b0b0'];return`<svg viewBox="0 0 100 124" class="bd"><path d="M30 6h14l10 36h-14zM70 6h-14l-10 36h14z" fill="${on?'#e0463b':'#c9c9c9'}" stroke="#2b3a67" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 6h16l-4 22h-8z" fill="${on?'#2b62c9':'#ddd'}" stroke="#2b3a67" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="78" r="34" fill="${c2}" stroke="#2b3a67" stroke-width="3"/><circle cx="50" cy="78" r="27" fill="${c1}" stroke="#2b3a67" stroke-width="2"/><path d="M34 64a22 22 0 0 1 14 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><text x="50" y="86" text-anchor="middle" font-size="${label.length>3?15:20}" font-weight="900" fill="#2b3a67" font-family="Zen Maru Gothic,sans-serif">${on?label:'？'}</text></svg>`}
+function renderKTitle(){const k=KK(),n=K1.stages.filter((_,i)=>(k.st[i]||{}).clear).length;
+ $('#ktBox').innerHTML=`<div class="card"><div style="font-weight:900;font-size:17px">🎖️ けんてい メダル</div><p class="mute" style="margin:2px 0 0">もぎしけんに ごうかくすると その きゅうの メダルが もらえるよ</p>
+ <div class="tgrid">${KYU.map(([q,g],i)=>{const on=i===0&&!!k.cert;return`<div class="tc ${on?'got':'lock'}">${medal(q,on)}<b>${on?q+' ごうかく':i===0?q+' もぎしけん':q}</b><p>${g}の かんじ${i?'（じゅんびちゅう）':''}</p></div>`}).join('')}</div></div>
+ <div class="card" style="margin-top:12px"><div style="font-weight:900">10級 ステージ メダル（${n}/10）</div><div class="kmed">${K1.stages.map((c,i)=>{const r=k.st[i]||{};return`<div>${medal(String(i+1),!!r.clear,['#cfe9ff','#5a9fd6'])}<span>${r.clear?'さいこう '+r.best+'/10':'まだ'}</span></div>`}).join('')}</div></div>
+ ${k.cert?`<div class="kcert"><h3>🏆 かんけん10級 もぎしけん ごうかく 🏆</h3>${drawPet('gabu',3,'happy')}<p style="font-weight:900;font-size:18px;margin:4px 0">${S.name||'きみ'} は 1年生の かんじ 80字を<br>しっかり おぼえました！</p><p class="mute">${k.cert.replace(/-/g,' / ')}</p></div>`:''}`}
+/* しいく ずかん */
+function renderKZukan(){const k=KK(),seenM=k.seen||{},ids=Object.keys(PET),got=ids.filter(x=>seenM[x]!=null).length;
+ $('#kzBox').innerHTML=`<p class="mute" style="margin:0 0 8px">そだてた しゅるい ${got} / ${ids.length}　すがたを 見ると ずかんに のるよ</p>${ids.map(id=>{const m=seenM[id]??-1;return`<div class="card kzrow"><b>${m>=0?PET[id].n+' <span class="mute">'+PET[id].kind+'</span>':'？？？'}</b><div class="kzs">${PET[id].stages.map((_,i)=>`<div class="${i<=m?'':'unseen'}">${drawPet(id,i,'normal')}<span>${i<=m?STAGE[i]:'？'}</span></div>`).join('')}</div></div>`}).join('')}
+ <p class="mute" style="text-align:center">これから なかまが ふえるよ！</p>
+ <div class="card" style="margin-top:12px"><div style="font-weight:900">👼 てんごくの アルバム</div>${k.album.length?`<div class="kalb">${k.album.slice(0,24).map(a=>`<div>${drawPet(a.sp,a.stage||0,'normal')}${PET[a.sp].n}<br>${a.days}日 ${a.cause==='old'?'🌟':'💧'}</div>`).join('')}</div>`:'<p class="mute" style="margin:4px 0 0">まだ だれも いないよ</p>'}</div>`}
 
 /* ---------- 3D（three.js） ---------- */
 let T3=null;
@@ -858,7 +889,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.13-2</p>
+ <p class="mute">バージョン 2026.12.13-3</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
@@ -880,9 +911,9 @@ document.addEventListener('click',e=>{const kp=e.target.closest('[data-kp]');if(
  if(t.dataset.coin)spin(t.dataset.coin);
  if(t.dataset.sp&&S.col[t.dataset.sp])open(SP.find(s=>s.id===t.dataset.sp),false);
  if(t.dataset.tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#zbug').style.display=t.dataset.tab==='bug'?'':'none';$('#zkan').style.display=t.dataset.tab==='kan'?'':'none'}});
-function go(id){if(id==='home')show('home');if(id==='kk'){show('kk','かんけん しいく');renderKK()}if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
-$('#homeBtn').onclick=()=>show('home');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
-loadLocal();show('home');
+function go(id){if(id==='home'){S.side='m';save();show('home')}if(id==='kk'){S.side='k';save();show('kk','かんけん');renderKKHome()}if(id==='kroom'){show('kroom','しいく');renderRoom()}if(id==='ktitle'){show('ktitle','けんてい メダル');renderKTitle()}if(id==='kzukan'){show('kzukan','しいく ずかん');renderKZukan()}if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
+$('#homeBtn').onclick=()=>{if(KSCR.includes(screen)&&screen!=='kk'||((screen==='quiz'||screen==='res')&&Q&&Q.kk))go('kk');else go('home')};$('#goKT').onclick=()=>go('ktitle');$('#khBtn').onclick=()=>go('kroom');$('#goKZ').onclick=()=>go('kzukan');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
+loadLocal();show('home');if(S.side==='k')go('kk');
 const ready=connect();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 async function route(){if(location.hash==='#mondai'){show('quiz','じゅんびちゅう');$('#qbox').innerHTML='<p class="qtitle" style="text-align:center">じゅんびちゅう…</p>';await Promise.race([ready,new Promise(r=>setTimeout(r,11000))]);startQuiz()}}
