@@ -18,7 +18,6 @@
 | tarandus.webp | [Trandus.JPG](https://commons.wikimedia.org/wiki/File:Trandus.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
 | neptune.webp | [Dynastes neptunus 004.jpg](https://commons.wikimedia.org/wiki/File:Dynastes_neptunus_004.jpg) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | miyama.webp | [Lucanus70.JPG](https://commons.wikimedia.org/wiki/File:Lucanus70.JPG) | keusju | パブリックドメイン | 背景を切り抜き、512px WebPに変換。加工後の画像も パブリックドメイン で提供します。 |
-| kokuwa.webp | [Dorcus rectus 01.JPG](https://commons.wikimedia.org/wiki/File:Dorcus_rectus_01.JPG) | Σ64 | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | ookuwa.webp | [グランディスオオクワガタ オス個体（インド産の飼育個体）.jpg](https://commons.wikimedia.org/wiki/File:%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%87%E3%82%A3%E3%82%B9%E3%82%AA%E3%82%AA%E3%82%AF%E3%83%AF%E3%82%AC%E3%82%BF_%E3%82%AA%E3%82%B9%E5%80%8B%E4%BD%93%EF%BC%88%E3%82%A4%E3%83%B3%E3%83%89%E7%94%A3%E3%81%AE%E9%A3%BC%E8%82%B2%E5%80%8B%E4%BD%93%EF%BC%89.jpg) | 松本煌生 | CC0 | 近縁種グランディスオオクワガタ（Dorcus grandis、インド産）の写真で代用。背景を切り抜き、512px WebPに変換。 |
 | palawan.webp | [Eurytrachelus.titanus.jpg](https://commons.wikimedia.org/wiki/File:Eurytrachelus.titanus.jpg) | Sarefo | CC BY-SA 3.0 | 同じ種の別亜種（スラウェシ島産 Dorcus titanus）で代用。虫ピンを消して背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | monshiro.webp | [Pieris rapae MHNT dos.jpg](https://commons.wikimedia.org/wiki/File:Pieris_rapae_MHNT_dos.jpg) | Didier Descouens | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
@@ -37,3 +36,4 @@
 | oosuzume.webp | [20200512-P1100071 Vespa mandarinia japonica.jpg](https://commons.wikimedia.org/wiki/File:20200512-P1100071_Vespa_mandarinia_japonica.jpg) | Yasunori Koide | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | kurooari.webp | [Camponotus japonicus casent0249983 d 1 high.jpg](https://commons.wikimedia.org/wiki/File:Camponotus_japonicus_casent0249983_d_1_high.jpg) | Ryan Perry | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | kera.webp | [Gryllotalpa gryllotalpa MHNT.jpg](https://commons.wikimedia.org/wiki/File:Gryllotalpa_gryllotalpa_MHNT.jpg) | Didier Descouens | CC BY-SA 4.0 | 近縁種ヨーロッパケラで代用。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| kokuwa.webp | [Dorcus parallelipipedus m.jpg](https://commons.wikimedia.org/wiki/File:Dorcus_parallelipipedus_m.jpg) | Stanislav Snäll | CC BY 3.0 | 近縁種ヨーロッパコクワガタ（Dorcus parallelipipedus）で代用。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY 3.0 で提供します。 |

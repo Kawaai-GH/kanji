@@ -1,5 +1,5 @@
 // むしへん かんじ たんけん service worker
-const VER='2026.12.12-4';
+const VER='2026.12.12-5';
 const CACHE='mushihen-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',
  './vendor/three.module.min.js','./img/bugs/hercules.webp','./img/bugs/kokuwa.webp','./img/bugs/noko.webp','./img/bugs/hirata.webp','./img/bugs/kera.webp','./img/bugs/kurooari.webp','./img/bugs/oosuzume.webp','./img/bugs/gomadara.webp','./img/bugs/tamamushi.webp','./img/bugs/ageha.webp','./img/bugs/akaashi.webp','./img/bugs/rosenberg.webp','./img/bugs/metallifer.webp','./img/bugs/granti.webp','./img/bugs/antaeus.webp','./img/bugs/cervus.webp','./img/bugs/goliath.webp','./img/bugs/elephas.webp','./img/bugs/higurashi.webp','./img/bugs/monshiro.webp','./img/bugs/palawan.webp','./img/bugs/ookuwa.webp','./img/bugs/miyama.webp','./img/bugs/neptune.webp','./img/bugs/tarandus.webp','./img/bugs/niji.webp','./img/bugs/giraffa.webp','./img/bugs/actaeon.webp','./img/bugs/mandi.webp','./img/bugs/gohon.webp','./img/bugs/atlas.webp','./img/bugs/caucasus.webp','./img/bugs/kabuto.webp','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];
