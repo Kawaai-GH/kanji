@@ -195,6 +195,8 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
   <button class="btn start" id="kGo" style="font-size:22px">▶ ステージに ちょうせん！</button>
   <button class="btn g" id="kPrac" style="margin:-4px 0 12px">✏️ れんしゅうで ごはんゲット</button>
   <div class="card" id="kCard"></div>
+  <div class="card" style="margin-top:12px"><div style="font-weight:900">🎒 ほかの アプリ</div><div class="mute" style="margin-bottom:10px">ここから ひらくと、ペットの ごはんが ちゃんと とどくよ</div>
+   <div class="row"><a class="btn g sm" href="sansu/" style="text-decoration:none"><img src="sansu/icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:8px">さんすう タワー</a><a class="btn g sm" href="chizu/" style="text-decoration:none"><img src="chizu/icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:8px">ちずと こっき</a></div></div>
 </section>
 <section class="scr" id="s-kroom">
   <div class="kroom" id="kRoom"><div class="kmet" id="kMet"></div><div class="ksay" id="kSay"></div><div id="kPoop"></div><div class="kpet" id="kPet"><div class="bob" id="kArt"></div></div><div class="kflash" id="kFlash"></div></div>
@@ -911,7 +913,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.13-8</p>
+ <p class="mute">バージョン 2026.12.13-9</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});

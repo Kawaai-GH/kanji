@@ -235,6 +235,7 @@ const MODES={
  ]};
 function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.filter(c=>wDone(c.c)).length;
  const ib=(()=>{try{return JSON.parse(localStorage.getItem('pet_inbox')||'{}')}catch(e){return{}}})(),g=Object.keys(ITEM).filter(k=>ib[k]).map(k=>ITEM[k]+'×'+ib[k]).join(' ');
+ const linked=(()=>{try{return!!localStorage.getItem('mushihen')}catch(e){return false}})();
  const mode=(side,m)=>`<button class="mode" data-m="${side}:${m.k}"><b>${m.em} ${m.y?rb(m.t,m.y):fq(m.t)}</b><span>${fq(m.d)}</span><span class="st">${modeStars(side,m.k)}</span></button>`;
  $('#s-home').innerHTML=`
  <div class="card sec" style="margin-top:0"><h2>🗾 ${rb('日本','にほん')}の とどうふけん</h2>
@@ -243,7 +244,7 @@ function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.fil
  <div class="card sec"><h2>🌏 せかいの こっき</h2>
   <div class="mute">あつめた 国旗 <b>${nw}</b> / ${WL.length}</div><div class="meter"><i style="width:${nw/WL.length*100}%"></i></div>
   <div class="modes">${MODES.w.map(m=>mode('w',m)).join('')}<button class="mode wide" data-z="w"><b>📖 こっき ずかん</b><span>あつめた 国旗を 見る</span></button></div></div>
- <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${g?`🎁 ペットへの おみやげ：${g}`:'🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">ペット ›</a></div>
+ <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ペットへの おみやげ：${g}`:'🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">ペット ›</a>`:`🐣 ペットに ごはんを とどけるには、「むしへんかんじ」アプリの かんけんページ →「🎒 ほかの アプリ」から ひらいてね${g?'<br>（たまっている おみやげ：'+g+'）':''}`}</div>
  <div class="src">出典：都道府県の かたち＝「地球地図日本」（国土地理院）をもとに jpn-atlas で作成／国旗＝flag-icons（MIT）／国名・地域＝world-countries（ODbL）／国の人口＝世界銀行（2024年）／ランキング＝農林水産省「作物統計」・総務省「国勢調査」ほか（それぞれの 年を もんだいに 書いて います）</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu(b.dataset.m));
  document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zukan(b.dataset.z))}
