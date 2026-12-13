@@ -1,5 +1,5 @@
 // さんすう タワー service worker
-const VER='2026.12.13-1';
+const VER='2026.12.13-2';
 const CACHE='kakewari-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
@@ -9,6 +9,6 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   if(req.mode==='navigate'){e.respondWith(fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}
   if(url.host.includes('fonts.googleapis.com')||url.host.includes('fonts.gstatic.com')){
-    e.respondWith(caches.open('kakewari-fonts').then(async c=>{const hit=await c.match(req);const net=fetch(req).then(r=>{c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));return}
+    e.respondWith(caches.open('fonts-kakewari').then(async c=>{const hit=await c.match(req);const net=fetch(req).then(r=>{c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));return}
   if(url.origin===location.origin){e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(req,c));return r})))}
 });

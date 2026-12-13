@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ちず と こっき たんけん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b7fb8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ちずとこっき">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<style>
+/* ちず と こっき たんけん：日本地図を ぬりつぶし、せかいの 国旗を あつめる。
+   色：海の みずいろ＋日本の オレンジ。むしへん かんじ たんけん と おなじ 文字と ボタン。 */
+:root{color-scheme:light dark;--bg:light-dark(#e9f6fb,#0b1a22);--card:light-dark(#ffffff,#13262f);--ink:light-dark(#0f2f3d,#e4f3f8);--mute:light-dark(#567784,#9dbcc7);--main:light-dark(#0b7fb8,#0a6a99);--main2:light-dark(#d5eef8,#1a3644);--line:light-dark(#bfe1ee,#24485a);--sea:light-dark(#cdeefa,#10303d);--land:light-dark(#fff3dc,#3a3122);--landl:light-dark(#f3ead8,#2a2a22);--done:#ffb627;--sun:#ffc928;--sun2:#d9a200;--red:#e0463b;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+ruby rt{font-size:.5em;font-weight:700;color:var(--mute)}
+html.nofuri ruby rt{display:none}
+.top{background:var(--main);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top h1{font-size:19px;font-weight:900;margin:0;flex:1;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{background:rgba(255,255,255,.18);border:0;border-radius:12px;width:44px;height:44px;display:none;place-items:center;flex:none}
+.hb.show{display:grid}
+.furi{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:2px 10px;font-weight:900;font-size:13px;line-height:1.3;flex:none;min-height:36px}
+.furi.on{background:#fff;color:var(--main)}
+.furi small{display:block;font-size:9px;line-height:1}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 28px)}
+.scr{display:none}.scr.on{display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:18px;background:var(--sun);color:#3b2b00;font-weight:900;font-size:19px;box-shadow:0 5px 0 var(--sun2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun2)}
+.btn.g{background:var(--main2);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.btn.sm{min-height:46px;font-size:16px;border-radius:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line)}
+.mute{color:var(--mute);font-size:14px}
+.sec{margin-top:14px}
+.sec h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px}
+.meter{height:10px;border-radius:9px;background:var(--main2);overflow:hidden;margin:6px 0 10px}.meter i{display:block;height:100%;background:var(--done)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mode{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 10px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:78px}
+.mode b{font-size:15px;line-height:1.3}.mode span{font-size:12px;color:var(--mute);line-height:1.35}
+.mode .st{color:var(--sun2);font-size:13px;letter-spacing:-1px;margin-top:auto}
+.mode.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;min-height:56px;background:color-mix(in srgb,var(--done) 22%,var(--card))}
+.lv{display:grid;gap:8px}
+.lv button{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:54px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:16px;text-align:left}
+.lv button .st{color:var(--sun2);letter-spacing:-1px;font-size:14px;flex:none}
+.lv h3{margin:10px 0 0;font-size:15px;color:var(--mute)}
+/* もんだい */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:6px}
+.bar{height:10px;background:var(--main2);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .25s}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 12px;text-align:center;position:relative}
+.qt{font-size:21px;font-weight:900;line-height:1.5}
+.qt .big{font-size:30px}
+.qflag{width:min(78%,300px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--line);margin:8px auto 2px;display:block;background:#fff}
+.qshape{width:100%;max-width:300px;height:230px;margin:4px auto 0;display:block}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.ch button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--line);padding:6px;line-height:1.35}
+.ch button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ch button.ok{background:#d6f5e1;border-color:var(--ok);color:#0b5130}
+.ch button.ng{background:#ffe0dd;border-color:var(--red);color:#8a1a12}
+.ch.flags button{padding:6px;min-height:0}
+.ch.flags img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#fff}
+.ch.one{grid-template-columns:1fr}
+.mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:140px;font-weight:900;opacity:0;transition:opacity .12s}
+.mark.ok{color:var(--ok);opacity:.8}.mark.ng{color:var(--red);opacity:.8}
+.fb{margin-top:10px;font-weight:900;min-height:0}
+.fb .exp{font-size:14px;font-weight:700;color:var(--mute);margin-top:4px;line-height:1.5}
+.map{width:100%;display:block;touch-action:manipulation;border-radius:16px;background:var(--sea)}
+.map .pf{fill:var(--landl);stroke:#8aa;stroke-width:.8;vector-effect:non-scaling-stroke}
+.map .pf.in{fill:var(--land);stroke:#557;cursor:pointer}
+.map .pf.done{fill:var(--done)}
+.map .pf.hit{fill:#7ad69a}
+.map .pf.bad{fill:#ff9b92}
+.map .pf.show{fill:#ffe066;animation:blink .5s 3}
+@keyframes blink{50%{fill:#fff}}
+.map .oki{fill:none;stroke:#8aa;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+/* けっか */
+.res{text-align:center}
+.res .stars{font-size:54px;letter-spacing:4px;margin:6px 0}
+.res .stars span{display:inline-block;transform:scale(0);animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.res .stars span.off{filter:grayscale(1);opacity:.3}
+@keyframes pop{to{transform:scale(1)}}
+.res .sc{font-size:28px;font-weight:900}
+.res .rw{margin:10px 0;padding:10px;border-radius:14px;background:var(--main2);font-weight:900}
+/* ずかん */
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fgrid button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;line-height:1.25}
+.fgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#fff}
+.fgrid .no img{filter:grayscale(1) brightness(1.15);opacity:.35}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:900;font-size:14px}
+.tabs button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:88vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0;font-size:28px;line-height:1.4}
+.facts{display:grid;gap:6px;margin-top:10px}
+.facts div{background:var(--bg);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:10px;justify-content:space-between}
+.facts div b{color:var(--mute);font-size:14px;flex:none}
+.src{font-size:11px;color:var(--mute);margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="hb" id="homeBtn" aria-label="ホームへ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+  <h1 id="ttl">ちず と こっき たんけん</h1>
+  <button class="furi" id="furi" aria-pressed="true"><small>ふりがな</small>あり</button>
+</header>
+<main class="wrap">
+  <section class="scr on" id="s-home"></section>
+  <section class="scr" id="s-menu"></section>
+  <section class="scr" id="s-quiz">
+    <div class="qhead"><span id="qInfo"></span><span id="qScore"></span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="qbox" id="qbox"></div>
+  </section>
+  <section class="scr" id="s-res"><div class="card res" id="rbox"></div></section>
+  <section class="scr" id="s-zukan"></section>
+</main>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<script src="data/japan.js"></script>
+<script src="data/world.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const R=n=>Math.random()*n|0,pick=a=>a[R(a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== 都道府県 ===== */
+const PI=`01,北海道,ほっかいどう,札幌市,さっぽろし,北海道|02,青森県,あおもりけん,青森市,あおもりし,東北|03,岩手県,いわてけん,盛岡市,もりおかし,東北|04,宮城県,みやぎけん,仙台市,せんだいし,東北|05,秋田県,あきたけん,秋田市,あきたし,東北|06,山形県,やまがたけん,山形市,やまがたし,東北|07,福島県,ふくしまけん,福島市,ふくしまし,東北|08,茨城県,いばらきけん,水戸市,みとし,関東|09,栃木県,とちぎけん,宇都宮市,うつのみやし,関東|10,群馬県,ぐんまけん,前橋市,まえばしし,関東|11,埼玉県,さいたまけん,さいたま市,さいたまし,関東|12,千葉県,ちばけん,千葉市,ちばし,関東|13,東京都,とうきょうと,新宿区,しんじゅくく,関東|14,神奈川県,かながわけん,横浜市,よこはまし,関東|15,新潟県,にいがたけん,新潟市,にいがたし,中部|16,富山県,とやまけん,富山市,とやまし,中部|17,石川県,いしかわけん,金沢市,かなざわし,中部|18,福井県,ふくいけん,福井市,ふくいし,中部|19,山梨県,やまなしけん,甲府市,こうふし,中部|20,長野県,ながのけん,長野市,ながのし,中部|21,岐阜県,ぎふけん,岐阜市,ぎふし,中部|22,静岡県,しずおかけん,静岡市,しずおかし,中部|23,愛知県,あいちけん,名古屋市,なごやし,中部|24,三重県,みえけん,津市,つし,近畿|25,滋賀県,しがけん,大津市,おおつし,近畿|26,京都府,きょうとふ,京都市,きょうとし,近畿|27,大阪府,おおさかふ,大阪市,おおさかし,近畿|28,兵庫県,ひょうごけん,神戸市,こうべし,近畿|29,奈良県,ならけん,奈良市,ならし,近畿|30,和歌山県,わかやまけん,和歌山市,わかやまし,近畿|31,鳥取県,とっとりけん,鳥取市,とっとりし,中国|32,島根県,しまねけん,松江市,まつえし,中国|33,岡山県,おかやまけん,岡山市,おかやまし,中国|34,広島県,ひろしまけん,広島市,ひろしまし,中国|35,山口県,やまぐちけん,山口市,やまぐちし,中国|36,徳島県,とくしまけん,徳島市,とくしまし,四国|37,香川県,かがわけん,高松市,たかまつし,四国|38,愛媛県,えひめけん,松山市,まつやまし,四国|39,高知県,こうちけん,高知市,こうちし,四国|40,福岡県,ふくおかけん,福岡市,ふくおかし,九州|41,佐賀県,さがけん,佐賀市,さがし,九州|42,長崎県,ながさきけん,長崎市,ながさきし,九州|43,熊本県,くまもとけん,熊本市,くまもとし,九州|44,大分県,おおいたけん,大分市,おおいたし,九州|45,宮崎県,みやざきけん,宮崎市,みやざきし,九州|46,鹿児島県,かごしまけん,鹿児島市,かごしまし,九州|47,沖縄県,おきなわけん,那覇市,なはし,九州`;
+const PF={};PI.split('|').forEach(s=>{const[id,n,y,c,cy,g]=s.split(',');PF[id]={id,n,y,c,cy,g}});
+const PIDS=Object.keys(PF);
+const REG=['北海道','東北','関東','中部','近畿','中国','四国','九州'];
+const REGY={北海道:'ほっかいどう',東北:'とうほく',関東:'かんとう',中部:'ちゅうぶ',近畿:'きんき',中国:'ちゅうごく',四国:'しこく',九州:'きゅうしゅう'};
+const REGN=g=>g==='北海道'?'北海道':g==='九州'?'九州・沖縄':g;
+/* ランキング（出典の 年を いっしょに だす） */
+const RK=[
+ {k:'rice',q:x=>`お米が ${x} たくさん とれる のは？`,t:'お米の とれる りょう',src:'2025年 農林水産省',top:['15','01','05']},
+ {k:'apple',q:x=>`りんごが ${x} たくさん とれる 県は？`,t:'りんごの とれる りょう',src:'2024年 農林水産省',top:['02','20','03']},
+ {k:'mikan',q:x=>`みかんが ${x} たくさん とれる 県は？`,t:'みかんの とれる りょう',src:'2024年 農林水産省',top:['30','22','38']},
+ {k:'tea',q:x=>`お茶（あら茶）を ${x} たくさん つくる 県は？`,t:'お茶（あら茶）の りょう',src:'2025年 農林水産省',top:['46','22','24']},
+ {k:'ichigo',q:x=>`いちごが ${x} たくさん とれる 県は？`,t:'いちごの とれる りょう',src:'2024年 農林水産省',top:['09']},
+ {k:'momo',q:x=>`ももが ${x} たくさん とれる 県は？`,t:'ももの とれる りょう',src:'2024年 農林水産省',top:['19']},
+ {k:'budo',q:x=>`ぶどうが ${x} たくさん とれる 県は？`,t:'ぶどうの とれる りょう',src:'2024年 農林水産省',top:['19']},
+ {k:'sakura',q:x=>`さくらんぼが ${x} たくさん とれる 県は？`,t:'さくらんぼの とれる りょう',src:'農林水産省',top:['06']},
+ {k:'area',q:x=>`面積（ひろさ）が ${x} 広い のは？`,t:'面積（ひろさ）',src:'国土地理院',top:['01','03','07']},
+ {k:'small',q:x=>`面積（ひろさ）が ${x} せまい のは？`,t:'面積が せまい じゅん',src:'国土地理院',top:['37','27']},
+ {k:'pop',q:x=>`人口が ${x} 多い のは？`,t:'人口',src:'2020年 国勢調査',top:['13','14','27']},
+ {k:'fewpop',q:x=>`人口が ${x} 少ない のは？`,t:'人口が 少ない じゅん',src:'2020年 国勢調査',top:['31','32']},
+];
+const NO=['いちばん','2ばんめに','3ばんめに'];
+/* 日本一（川・山・みずうみ）：こたえは 名前 */
+const NT=[
+ {q:'日本で いちばん 長い 川は？',a:'信濃川',ch:['信濃川','利根川','石狩川','北上川'],e:'1い 信濃川 367km、2い 利根川 322km、3い 石狩川 268km（国土交通省）'},
+ {q:'日本で 2ばんめに 長い 川は？',a:'利根川',ch:['信濃川','利根川','石狩川','北上川'],e:'1い 信濃川 367km、2い 利根川 322km、3い 石狩川 268km（国土交通省）'},
+ {q:'日本で 3ばんめに 長い 川は？',a:'石狩川',ch:['信濃川','利根川','石狩川','北上川'],e:'1い 信濃川 367km、2い 利根川 322km、3い 石狩川 268km（国土交通省）'},
+ {q:'日本で いちばん 高い 山は？',a:'富士山',ch:['富士山','北岳','奥穂高岳','槍ヶ岳'],e:'1い 富士山 3776m（山梨県・静岡県）、2い 北岳 3193m（山梨県）（国土地理院）'},
+ {q:'日本で 2ばんめに 高い 山は？',a:'北岳',ch:['富士山','北岳','奥穂高岳','槍ヶ岳'],e:'1い 富士山 3776m、2い 北岳 3193m（山梨県）（国土地理院）'},
+ {q:'日本で いちばん 大きい みずうみは？',a:'琵琶湖',ch:['琵琶湖','霞ヶ浦','サロマ湖','猪苗代湖'],e:'1い 琵琶湖（滋賀県）、2い 霞ヶ浦（茨城県）、3い サロマ湖（北海道）（国土地理院）'},
+ {q:'日本で 2ばんめに 大きい みずうみは？',a:'霞ヶ浦',ch:['琵琶湖','霞ヶ浦','サロマ湖','猪苗代湖'],e:'1い 琵琶湖（滋賀県）、2い 霞ヶ浦（茨城県）、3い サロマ湖（北海道）（国土地理院）'},
+ {q:'いちばん 長い 川「信濃川」が 海に ながれこむ 県は？',p:'15',e:'信濃川は 長野県から 新潟県を ながれて 日本海に そそぐよ'},
+ {q:'いちばん 大きい みずうみ「琵琶湖」が ある 県は？',p:'25',e:'琵琶湖は 滋賀県の やく 6ぶんの1の 大きさ'},
+ {q:'いちばん 高い 山「富士山」が ある 県は？',p:'19',alt:'22',e:'富士山は 山梨県と 静岡県の あいだに あるよ'},
+];
+const YM={信濃川:'しなのがわ',利根川:'とねがわ',石狩川:'いしかりがわ',北上川:'きたかみがわ',富士山:'ふじさん',北岳:'きただけ',奥穂高岳:'おくほたかだけ',槍ヶ岳:'やりがたけ',琵琶湖:'びわこ',霞ヶ浦:'かすみがうら',サロマ湖:'サロマこ',猪苗代湖:'いなわしろこ'};
+
+/* ===== せかい ===== */
+const WL=window.WLD,WC=Object.fromEntries(WL.map(c=>[c.c,c]));
+const WREG=['アジア','ヨーロッパ','アフリカ','北アメリカ','南アメリカ','オセアニア'];
+const WREGY={アジア:'',ヨーロッパ:'',アフリカ:'',北アメリカ:'きたアメリカ',南アメリカ:'みなみアメリカ',オセアニア:''};
+const flag=c=>`flags/${c}.svg`;
+
+/* ===== ふりがな ===== */
+const rb=(t,y)=>y?`<ruby>${t}<rt>${y}</rt></ruby>`:t;
+const pn=id=>rb(PF[id].n,PF[id].y), pc=id=>rb(PF[id].c,PF[id].cy), cn=c=>rb(WC[c].n,WC[c].y), ccap=c=>rb(WC[c].cap,WC[c].cy);
+const yn=t=>rb(t,YM[t]),rgn=g=>rb(REGN(g),g==='北海道'?'ほっかいどう':g==='九州'?'きゅうしゅう・おきなわ':REGY[g]),wrg=g=>rb(g,WREGY[g]);
+/* むずかしい 字にも ふりがな（もんだい文） */
+const FW={日本一:'にほんいち',面積:'めんせき',広い:'ひろい',人口:'じんこう',多い:'おおい',少ない:'すくない',長い:'ながい',高い:'たかい',大きい:'おおきい',日本:'にほん',県:'けん',海:'うみ',山:'やま',川:'かわ',お茶:'おちゃ',お米:'おこめ',国:'くに',首都:'しゅと',県庁所在地:'けんちょうしょざいち',地方:'ちほう'};
+const FWA={...FW,...YM},FRE=new RegExp(Object.keys(FWA).sort((a,b)=>b.length-a.length).join('|'),'g');
+const fq=s=>s.replace(FRE,m=>rb(m,FWA[m]));
+
+/* ===== きろく ===== */
+const KEY='chizu';let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.mp=S.mp||{};S.mw=S.mw||{};S.day=S.day||{};if(S.furi===undefined)S.furi=1}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
+const ITEM={rice:'🍚',juice:'🧃',broom:'🧹',vita:'💊'};
+const DONE=2; // 2かい せいかいで ぬれる／あつまる
+const pDone=id=>(S.mp[id]||0)>=DONE, wDone=c=>(S.mw[c]||0)>=DONE;
+const stars=k=>(S.rec[k]||0);
+const sTxt=k=>'★'.repeat(stars(k))+'☆'.repeat(3-stars(k));
+
+function setFuri(){document.documentElement.classList.toggle('nofuri',!S.furi);$('#furi').classList.toggle('on',!!S.furi);$('#furi').innerHTML=`<small>ふりがな</small>${S.furi?'あり':'なし'}`;$('#furi').setAttribute('aria-pressed',S.furi?'true':'false')}
+$('#furi').onclick=()=>{S.furi=S.furi?0:1;save();setFuri()};
+
+/* ===== 地図 ===== */
+const JV=JPD.view,OK=JPD.oki;
+function regBox(ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const id of ids){let b=JPD.pref[id].b;if(id==='47')b=[[OK.box[0],OK.box[1]],[OK.box[0]+OK.box[2],OK.box[1]+OK.box[3]]];x0=Math.min(x0,b[0][0]);y0=Math.min(y0,b[0][1]);x1=Math.max(x1,b[1][0]);y1=Math.max(y1,b[1][1])}
+ const w=x1-x0,h=y1-y0,m=Math.max(w,h)*.06;return[x0-m,y0-m,w+2*m,h+2*m]}
+function mapSVG(view,inIds,cls={},maxH=520){const inS=new Set(inIds);const vb=view.join(' ');
+ const g=id=>{const P=JPD.pref[id];const c=['pf',inS.has(id)?'in':'',cls[id]||''].join(' ');const body=P.p.map(d=>`<path d="${d}"/>`).join('');
+  return id==='47'?`<g class="${c}" data-p="47" transform="translate(${OK.tx} ${OK.ty}) scale(${OK.sc})">${body}<rect x="${(OK.box[0]-OK.tx)/OK.sc}" y="${(OK.box[1]-OK.ty)/OK.sc}" width="${OK.box[2]/OK.sc}" height="${OK.box[3]/OK.sc}" fill="transparent" stroke="none"/></g>`:`<g class="${c}" data-p="${id}">${body}</g>`};
+ return`<svg class="map" viewBox="${vb}" style="max-height:${maxH}px" preserveAspectRatio="xMidYMid meet"><rect class="oki" x="${OK.box[0]-2}" y="${OK.box[1]-2}" width="${OK.box[2]+4}" height="${OK.box[3]+4}" rx="3"/>${PIDS.map(g).join('')}</svg>`}
+function shapeSVG(id,fill='#ff9f1c'){const P=JPD.pref[id],b=P.sb,w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],m=Math.max(w,h)*.08;
+ return`<svg class="qshape" viewBox="${b[0][0]-m} ${b[0][1]-m} ${w+2*m} ${h+2*m}"><g fill="${fill}" stroke="#7a4a00" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round">${P.p.filter((_,i)=>P.k[i]).map(d=>`<path d="${d}" vector-effect="non-scaling-stroke"/>`).join('')}</g></svg>`}
+
+/* ===== がめん ===== */
+let scr='home';
+function show(id,t){scr=id;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').innerHTML=t||'ちず と こっき たんけん';window.scrollTo(0,0)}
+$('#homeBtn').onclick=()=>{if(scr==='quiz'||scr==='res'||scr==='zukan'||scr==='menu'){if(Q&&Q.back&&scr!=='menu'){menu(Q.back)}else home()}else home()};
+
+const MODES={
+ jp:[
+  {k:'tap',em:'👆',t:'ちずで さがそう',d:'名前の 県を ちずで タップ'},
+  {k:'shape',em:'🧩',t:'かたち クイズ',d:'この かたちは どこ？'},
+  {k:'cap',em:'🏛️',t:'県庁所在地',y:'けんちょうしょざいち',d:'県の まん中の まち'},
+  {k:'rank',em:'🏆',t:'日本一 クイズ',d:'お米・りんご・川・山…'},
+ ],
+ w:[
+  {k:'f2n',em:'🏳️',t:'こっき → 国の名前',d:'この 国旗は どこの 国？'},
+  {k:'n2f',em:'🔎',t:'国の名前 → こっき',d:'4つの 国旗から えらぶ'},
+  {k:'wcap',em:'🏙️',t:'首都 クイズ',d:'国の 首都は どこ？'},
+  {k:'popc',em:'👥',t:'人口 くらべ',d:'人が 多いのは どっち？'},
+ ]};
+function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.filter(c=>wDone(c.c)).length;
+ const ib=(()=>{try{return JSON.parse(localStorage.getItem('pet_inbox')||'{}')}catch(e){return{}}})(),g=Object.keys(ITEM).filter(k=>ib[k]).map(k=>ITEM[k]+'×'+ib[k]).join(' ');
+ const mode=(side,m)=>`<button class="mode" data-m="${side}:${m.k}"><b>${m.em} ${m.y?rb(m.t,m.y):fq(m.t)}</b><span>${fq(m.d)}</span><span class="st">${modeStars(side,m.k)}</span></button>`;
+ $('#s-home').innerHTML=`
+ <div class="card sec" style="margin-top:0"><h2>🗾 ${rb('日本','にほん')}の とどうふけん</h2>
+  <div class="mute">ぬった 県 <b>${np}</b> / 47　（2かい せいかいで ちずが ぬれるよ）</div><div class="meter"><i style="width:${np/47*100}%"></i></div>
+  <div class="modes">${MODES.jp.map(m=>mode('jp',m)).join('')}<button class="mode wide" data-z="jp"><b>📖 とどうふけん ずかん</b><span>ぬった ちずを 見る</span></button></div></div>
+ <div class="card sec"><h2>🌏 せかいの こっき</h2>
+  <div class="mute">あつめた 国旗 <b>${nw}</b> / ${WL.length}</div><div class="meter"><i style="width:${nw/WL.length*100}%"></i></div>
+  <div class="modes">${MODES.w.map(m=>mode('w',m)).join('')}<button class="mode wide" data-z="w"><b>📖 こっき ずかん</b><span>あつめた 国旗を 見る</span></button></div></div>
+ <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${g?`🎁 ペットへの おみやげ：${g}`:'🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">ペット ›</a></div>
+ <div class="src">出典：都道府県の かたち＝「地球地図日本」（国土地理院）をもとに jpn-atlas で作成／国旗＝flag-icons（MIT）／国名・地域＝world-countries（ODbL）／国の人口＝世界銀行（2024年）／ランキング＝農林水産省「作物統計」・総務省「国勢調査」ほか（それぞれの 年を もんだいに 書いて います）</div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu(b.dataset.m));
+ document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zukan(b.dataset.z))}
+/* レベルえらび */
+function levels(side,k){
+ if(side==='jp'){if(k==='rank')return[{id:'all',t:'日本一 クイズ（10もん）'}];
+  return[...REG.map(g=>({id:g,t:rgn(g)+' 地方'.replace(' 地方',g==='北海道'?'':' '+rb('地方','ちほう')),ids:PIDS.filter(i=>PF[i].g===g)})),{id:'all',t:'🗾 ぜんこく（47）',ids:PIDS}].filter(l=>!(k==='tap'&&l.id==='北海道'))}
+ const L=[{id:'t1',t:'⭐ ゆうめいな 国',f:c=>c.t===1},{id:'t2',t:'⭐⭐ もっと たくさん',f:c=>c.t<=2},...WREG.map(g=>({id:g,t:wrg(g),f:c=>c.g===g})),{id:'all',t:`🌏 ぜんぶ（${WL.length}）`,f:()=>true}];
+ if(k==='wcap')return L.slice(0,2).concat(WREG.map(g=>({id:g,t:wrg(g),f:c=>c.g===g&&c.cap})).filter(l=>WL.filter(l.f).length>=4)).map(l=>({...l,f:(o=>c=>o(c)&&!!c.cap)(l.f)}));
+ if(k==='popc')return[{id:'t1',t:'⭐ ゆうめいな 国',f:c=>c.t===1&&c.p},{id:'t2',t:'⭐⭐ もっと たくさん',f:c=>c.t<=2&&c.p},{id:'all',t:'🌏 ぜんぶ',f:c=>!!c.p}];
+ return L}
+function modeStars(side,k){const L=levels(side,k);const got=L.reduce((a,l)=>a+stars(side+':'+k+':'+l.id),0);return got?`⭐ ${got} / ${L.length*3}`:''}
+function menu(m){const[side,k]=m.split(':');const M=MODES[side].find(x=>x.k===k);show('menu',`${M.em} ${M.y?M.t:M.t}`);
+ const L=levels(side,k);
+ $('#s-menu').innerHTML=`<div class="card"><div style="font-weight:900;font-size:18px">${M.em} ${M.y?rb(M.t,M.y):fq(M.t)}</div><div class="mute">${fq(M.d)}。10もん ぜんぶ せいかいで ⭐3つ！</div>
+ <div class="lv" style="margin-top:10px">${L.map(l=>`<button data-l="${l.id}"><span>${l.t}</span><span class="st">${sTxt(side+':'+k+':'+l.id)}</span></button>`).join('')}</div></div>`;
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(side,k,L.find(l=>l.id===b.dataset.l)))}
+
+/* ===== もんだい づくり ===== */
+function others(pool,ans,n,key=x=>x){const s=new Set([key(ans)]);const o=[];for(const x of shuf(pool)){if(o.length>=n)break;if(s.has(key(x)))continue;s.add(key(x));o.push(x)}return o}
+function makeQ(side,k,lv){const out=[];
+ if(side==='jp'){const ids=lv.ids||PIDS;
+  if(k==='tap'){for(const id of shuf(ids).slice(0,10))out.push({type:'tap',id,view:lv.id==='all'?JV:regBox(ids),ins:ids})}
+  if(k==='shape'){for(const id of shuf(ids).slice(0,10)){const near=PIDS.filter(i=>PF[i].g===PF[id].g);const pool=lv.id==='all'?PIDS:(near.length>=4?near:PIDS);out.push({type:'shape',id,opts:shuf([id,...others(pool,id,3)])})}}
+  if(k==='cap'){for(const id of shuf(ids).slice(0,10)){const pool=PIDS.filter(i=>PF[i].c.replace(/[市区]$/,'')!==PF[i].n.replace(/[都道府県]$/,''));out.push({type:'cap',id,opts:shuf([id,...others(lv.id==='all'?pool:pool.concat(ids),id,3)])})}}
+  if(k==='rank'){const all=[];for(const r of RK)r.top.forEach((id,i)=>all.push({type:'rank',r,i,id,opts:shuf([id,...others(PIDS.filter(x=>!(r.k==='area'&&false)),id,3)])}));
+   for(const n of NT)all.push(n.p?{type:'rankp',n,id:n.p,opts:shuf([n.p,...others(PIDS.filter(x=>x!==n.alt),n.p,3)])}:{type:'rankn',n,opts:shuf(n.ch)});
+   out.push(...shuf(all).slice(0,10))}
+ }else{const pool=WL.filter(lv.f);
+  if(k==='f2n'||k==='n2f'||k==='wcap'){for(const c of shuf(pool).slice(0,10)){const same=WL.filter(x=>x.g===c.g&&(k!=='wcap'||x.cap));const src=(lv.id==='t1'?WL.filter(x=>x.t<=2&&(k!=='wcap'||x.cap)):same.length>=4?same:WL.filter(x=>k!=='wcap'||x.cap));
+   out.push({type:k,c:c.c,opts:shuf([c.c,...others(src.map(x=>x.c),c.c,3)])})}}
+  if(k==='popc'){let g=0;while(out.length<10&&g++<300){const a=pick(pool),b=pick(pool);if(a===b)continue;const r=Math.max(a.p,b.p)/Math.min(a.p,b.p);if(r<1.4)continue;if(out.some(q=>q.opts.includes(a.c)&&q.opts.includes(b.c)))continue;out.push({type:'popc',opts:[a.c,b.c],c:a.p>b.p?a.c:b.c})}}
+ }
+ return out}
+
+/* ===== もんだいを とく ===== */
+let Q=null;
+function start(side,k,lv){const list=makeQ(side,k,lv);if(!list.length)return;const M=MODES[side].find(x=>x.k===k);
+ Q={side,k,lv,key:side+':'+k+':'+lv.id,list,i:0,ok:0,back:side+':'+k,title:`${M.em} ${M.t}`};show('quiz',Q.title);next()}
+function next(){if(Q.i>=Q.list.length){finish();return}const q=Q.list[Q.i];Q.lock=false;
+ $('#qInfo').textContent=`${Q.i+1} / ${Q.list.length}もん`;$('#qScore').textContent=`⭕ ${Q.ok}`;$('#qBar').style.width=(100*Q.i/Q.list.length)+'%';
+ const box=$('#qbox');let h='';
+ if(q.type==='tap'){h=`<div class="qt"><span class="big">${pn(q.id)}</span> は どこ？</div><div style="margin-top:8px">${mapSVG(q.view,q.ins,{},window.innerHeight*.58)}</div>`}
+ if(q.type==='shape'){h=`<div class="qt">この かたちは どこ？</div>${shapeSVG(q.id)}<div class="ch">${q.opts.map(o=>`<button data-o="${o}">${pn(o)}</button>`).join('')}</div>`}
+ if(q.type==='cap'){h=`<div class="qt"><span class="big">${pn(q.id)}</span> の<br>${rb('県庁所在地','けんちょうしょざいち')}は？</div><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${pc(o)}</button>`).join('')}</div>`}
+ if(q.type==='rank'){h=`<div class="qt">${fq(q.r.q(NO[q.i]))}</div><div class="mute">（${q.r.src}）</div><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${pn(o)}</button>`).join('')}</div>`}
+ if(q.type==='rankp'){h=`<div class="qt">${fq(q.n.q)}</div><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${pn(o)}</button>`).join('')}</div>`}
+ if(q.type==='rankn'){h=`<div class="qt">${fq(q.n.q)}</div><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${yn(o)}</button>`).join('')}</div>`}
+ if(q.type==='f2n'){h=`<div class="qt">この 国旗は どこの 国？</div><img class="qflag" src="${flag(q.c)}" alt=""><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${cn(o)}</button>`).join('')}</div>`}
+ if(q.type==='n2f'){h=`<div class="qt"><span class="big">${cn(q.c)}</span> の 国旗は？</div><div class="ch flags">${q.opts.map(o=>`<button data-o="${o}"><img src="${flag(o)}" alt=""></button>`).join('')}</div>`}
+ if(q.type==='wcap'){h=`<div class="qt"><span class="big">${cn(q.c)}</span> の ${rb('首都','しゅと')}は？</div><img class="qflag" src="${flag(q.c)}" alt="" style="width:120px"><div class="ch">${q.opts.map(o=>`<button data-o="${o}">${ccap(o)}</button>`).join('')}</div>`}
+ if(q.type==='popc'){h=`<div class="qt">${rb('人口','じんこう')}（すんでいる 人の 数）が<br>多いのは どっち？</div><div class="ch flags">${q.opts.map(o=>`<button data-o="${o}"><img src="${flag(o)}" alt=""><div style="margin-top:4px">${cn(o)}</div></button>`).join('')}</div>`}
+ box.innerHTML=h+'<div class="fb" id="fb"></div><div class="mark" id="mark"></div>';
+ box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(b.dataset.o,b));
+ if(q.type==='tap')box.querySelectorAll('.map [data-p]').forEach(g=>g.addEventListener('click',()=>{if(q.ins.includes(g.dataset.p))answer(g.dataset.p,g)}))}
+function correctOf(q){return q.type==='rankn'?q.n.a:q.type==='popc'?q.c:q.type==='f2n'||q.type==='n2f'||q.type==='wcap'?q.c:q.id}
+function answer(o,el){if(Q.lock)return;const q=Q.list[Q.i];const c=correctOf(q);const ok=o===c||(q.type==='rankp'&&q.n.alt===o);Q.lock=true;
+ const mk=$('#mark');mk.textContent=ok?'〇':'×';mk.className='mark '+(ok?'ok':'ng');setTimeout(()=>mk.className='mark',ok?450:600);
+ const fb=$('#fb');let exp='';
+ if(q.type==='tap'){const t=$(`.map [data-p="${c}"]`);if(ok)el.classList.add('hit');else{el.classList.add('bad');t.classList.add('show');exp=`そこは ${pn(o)}。${pn(c)}は きいろの ところ`}}
+ else{document.querySelectorAll('#qbox [data-o]').forEach(b=>{if(b.dataset.o===c)b.classList.add('ok');else if(b===el)b.classList.add('ng')})}
+ if(q.type==='shape')exp=`${pn(q.id)}（${rgn(PF[q.id].g)}${PF[q.id].g==='北海道'?'':' '+rb('地方','ちほう')}）`;
+ if(q.type==='cap')exp=`${pn(q.id)}の ${rb('県庁所在地','けんちょうしょざいち')}は ${pc(q.id)}`;
+ if(q.type==='rank')exp=q.r.top.map((id,i)=>`${i+1}い ${pn(id)}`).join('　')+`<br>（${q.r.src}）`;
+ if(q.type==='rankp'||q.type==='rankn')exp=fq(q.n.e);
+ if(q.type==='wcap')exp=`${cn(q.c)}の ${rb('首都','しゅと')}は ${ccap(q.c)}`;
+ if(q.type==='f2n'&&!ok)exp=`この 国旗は ${cn(q.c)}（${wrg(WC[q.c].g)}）`;
+ if(q.type==='n2f'&&!ok)exp=`${cn(q.c)}の 国旗は みどりの わくの もの`;
+ if(q.type==='popc'){const[a,b]=q.opts;exp=`${cn(a)} ${ppl(WC[a].p)}<br>${cn(b)} ${ppl(WC[b].p)}<br>（2024年 世界銀行）`}
+ if(ok){Q.ok++;mark(q,1)}else mark(q,0);
+ fb.innerHTML=`${ok?'<span style="color:var(--ok)">せいかい！</span>':'<span style="color:var(--red)">ざんねん…</span>'}${exp?`<div class="exp">${exp}</div>`:''}<div style="margin-top:10px"><button class="btn sm" id="nx" style="max-width:240px;margin:0 auto">つぎへ ▶</button></div>`;
+ $('#nx').onclick=()=>{Q.i++;next()};
+ if(ok&&!exp)setTimeout(()=>{if(Q&&scr==='quiz'&&Q.lock&&Q.list[Q.i]===q){Q.i++;next()}},800);
+ fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mark(q,ok){const add=(M,id)=>{M[id]=ok?(M[id]||0)+1:Math.max(0,(M[id]||0)-0)};
+ if(['tap','shape','cap'].includes(q.type))add(S.mp,q.id);
+ if(['f2n','n2f','wcap'].includes(q.type))add(S.mw,q.c);
+ if(q.type==='popc'&&ok)q.opts.forEach(c=>add(S.mw,c));save()}
+function ppl(n){if(!n)return'';if(n>=1e8){const o=Math.floor(n/1e8),m=Math.round(n%1e8/1e4);return`やく ${o}億${m?m+'万':''}人`}if(n>=1e4)return`やく ${Math.round(n/1e4)}万人`;return`やく ${Math.round(n/100)*100}人`}
+
+function finish(){const t=Q.list.length,ok=Q.ok,st=ok===t?3:ok>=t*.9?2:ok>=t*.7?1:0;const old=stars(Q.key);if(st>old)S.rec[Q.key]=st;
+ const gift={};const dk=today()+Q.key;if(st>0&&!S.day[dk]){S.day[dk]=1;gift.rice=1}if(st===3&&old<3)gift.juice=1;
+ for(const d in S.day)if(!d.startsWith(today()))delete S.day[d];
+ if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ごはんは 1日 5こまで
+ sendGift(gift);save();
+ const gt=Object.keys(ITEM).filter(k=>gift[k]).map(k=>ITEM[k]+'×'+gift[k]).join(' ');
+ show('res',Q.title);
+ $('#rbox').innerHTML=`<div style="font-size:20px;font-weight:900">${st===3?'パーフェクト！ すごい！':st===2?'すばらしい！':st===1?'クリア！':'もういちど やってみよう'}</div>
+ <div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.15+i*.25}s">⭐</span>`).join('')}</div>
+ <div class="sc">${ok} / ${t}もん せいかい</div><div class="mute">⭐7もん　⭐⭐9もん　⭐⭐⭐ぜんぶ</div>
+ ${gt?`<div class="rw">🎁 ペットの おみやげ ${gt}<div class="mute" style="font-weight:700">「むしへん かんじ たんけん」を ひらくと とどくよ</div></div>`:''}
+ <div class="row" style="margin-top:16px"><button class="btn g" id="rA">🔁 もういちど</button><button class="btn" id="rB">📖 ${Q.side==='jp'?'ちずを 見る':'ずかんを 見る'}</button></div>
+ <button class="btn g sm" id="rC" style="margin-top:12px">◀ ほかの レベル</button>`;
+ const q=Q;$('#rA').onclick=()=>start(q.side,q.k,q.lv);$('#rB').onclick=()=>zukan(q.side);$('#rC').onclick=()=>menu(q.back)}
+
+/* ===== ずかん ===== */
+let zTab='all';
+function zukan(side){Q=null;if(side==='jp'){show('zukan','📖 とどうふけん ずかん');const np=PIDS.filter(pDone).length;
+  const cls={};PIDS.forEach(id=>{if(pDone(id))cls[id]='done'});
+  $('#s-zukan').innerHTML=`<div class="card"><div style="font-weight:900">ぬった 県 ${np} / 47</div><div class="mute">県を タップすると くわしく 見られるよ</div><div style="margin-top:8px">${mapSVG(JV,PIDS,cls,window.innerHeight*.62)}</div>
+  <div class="lv" style="margin-top:12px">${REG.map(g=>`<h3>${rgn(g)}</h3>${PIDS.filter(i=>PF[i].g===g).map(i=>`<button data-pi="${i}"><span>${pDone(i)?'🟧':'⬜'} ${pn(i)}</span><span class="mute">${pc(i)}</span></button>`).join('')}`).join('')}</div></div>`;
+  document.querySelectorAll('#s-zukan .map [data-p]').forEach(g=>g.addEventListener('click',()=>pCard(g.dataset.p)));
+  document.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>pCard(b.dataset.pi));return}
+ show('zukan','📖 こっき ずかん');const nw=WL.filter(c=>wDone(c.c)).length;
+ const list=WL.filter(c=>zTab==='all'||c.g===zTab).sort((a,b)=>a.n.localeCompare(b.n,'ja'));
+ $('#s-zukan').innerHTML=`<div class="card"><div style="font-weight:900">あつめた 国旗 ${nw} / ${WL.length}</div><div class="mute">クイズで 2かい せいかいすると いろが つくよ</div>
+ <div class="tabs" style="margin-top:8px">${['all',...WREG].map(g=>`<button data-t="${g}" class="${zTab===g?'on':''}">${g==='all'?'ぜんぶ':wrg(g)}</button>`).join('')}</div>
+ <div class="fgrid">${list.map(c=>`<button data-c="${c.c}" class="${wDone(c.c)?'':'no'}"><img src="${flag(c.c)}" alt="" loading="lazy">${cn(c.c)}</button>`).join('')}</div></div>`;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{zTab=b.dataset.t;zukan('w')});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>wCard(b.dataset.c))}
+function sheet(h){$('#sheetIn').innerHTML=h+'<button class="btn g sm" id="shX" style="margin-top:14px">とじる</button>';$('#sheet').classList.add('on');$('#shX').onclick=closeSheet}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+function pCard(id){const p=PF[id];const rk=RK.flatMap(r=>r.top.map((x,i)=>x===id?`🏆 ${r.t} ${i+1}い（${r.src}）`:'').filter(Boolean));
+ if(id==='19')rk.push('🗻 日本一 高い 山 富士山が ある（静岡県と いっしょ）');if(id==='22')rk.push('🗻 日本一 高い 山 富士山が ある（山梨県と いっしょ）');if(id==='25')rk.push('🌊 日本一 大きい みずうみ 琵琶湖が ある');if(id==='15')rk.push('🏞️ 日本一 長い 川 信濃川が 海に そそぐ');
+ sheet(`<h3>${pn(id)}</h3>${shapeSVG(id,pDone(id)?'#ffb627':'#cfd8dc')}<div class="facts"><div><b>${rb('県庁所在地','けんちょうしょざいち')}</b><span>${pc(id)}</span></div><div><b>${rb('地方','ちほう')}</b><span>${rgn(p.g)}</span></div><div><b>せいかい</b><span>${S.mp[id]||0}かい ${pDone(id)?'🟧 ぬれた！':''}</span></div></div>${rk.length?`<div class="facts">${rk.map(t=>`<div style="font-size:14px;display:block">${fq(t)}</div>`).join('')}</div>`:''}`)}
+function wCard(c){const w=WC[c];sheet(`<img class="qflag" src="${flag(c)}" alt="" style="width:100%;max-width:340px"><h3 style="text-align:center">${cn(c)}</h3><div class="facts">
+ <div><b>ちいき</b><span>${wrg(w.g)}</span></div>${w.cap?`<div><b>${rb('首都','しゅと')}</b><span>${ccap(c)}</span></div>`:''}${w.p?`<div><b>${rb('人口','じんこう')}</b><span>${ppl(w.p)}（2024年）</span></div>`:''}<div><b>${rb('面積','めんせき')}</b><span>${w.a.toLocaleString()} km²</span></div>
+ <div><b>せいかい</b><span>${S.mw[c]||0}かい ${wDone(c)?'✨ あつめた！':''}</span></div></div>`)}
+
+load();setFuri();home();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
