@@ -196,7 +196,7 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
-const ITEM={rice:'🍚',juice:'🧃',broom:'🧹',vita:'💊'};
+const ITEM={rice:'🍙',juice:'🧃',candy:'🍬',cake:'🍰',broom:'🧹',vita:'💊'};
 const DONE=2; // 2かい せいかいで ぬれる／あつまる
 const pDone=id=>(S.mp[id]||0)>=DONE, wDone=c=>(S.mw[c]||0)>=DONE;
 const stars=k=>(S.rec[k]||0);
@@ -328,7 +328,7 @@ function mark(q,ok){const add=(M,id)=>{M[id]=ok?(M[id]||0)+1:Math.max(0,(M[id]||
 function ppl(n){if(!n)return'';if(n>=1e8){const o=Math.floor(n/1e8),m=Math.round(n%1e8/1e4);return`やく ${o}億${m?m+'万':''}人`}if(n>=1e4)return`やく ${Math.round(n/1e4)}万人`;return`やく ${Math.round(n/100)*100}人`}
 
 function finish(){const t=Q.list.length,ok=Q.ok,st=ok===t?3:ok>=t*.9?2:ok>=t*.7?1:0;const old=stars(Q.key);if(st>old)S.rec[Q.key]=st;
- const gift={};const dk=today()+Q.key;if(st>0&&!S.day[dk]){S.day[dk]=1;gift.rice=1}if(st===3&&old<3)gift.juice=1;
+ const gift={};const dk=today()+Q.key;if(st>0&&!S.day[dk]){S.day[dk]=1;gift.rice=1}if(st===3&&old<3)gift.candy=1;
  for(const d in S.day)if(!d.startsWith(today()))delete S.day[d];
  if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ごはんは 1日 5こまで
  sendGift(gift);save();

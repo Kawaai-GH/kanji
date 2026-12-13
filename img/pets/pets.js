@@ -1,6 +1,6 @@
 // かんけん飼育キャラ（オリジナル）
 // PET[種類].stages[段階](きもち) が SVG 文字列を返す。段階：0あかちゃん 1ようじ 2こども 3おとな 4おとしより 5てんし
-// きもち：normal ふつう / happy よろこぶ / sad かなしい / angry おこる / sleep ねる
+// きもち：normal ふつう / happy よろこぶ / sad かなしい / angry おこる / sleep ねる / sick びょうき / eat・eat2 たべる（もぐもぐ）
 (function(){
 const O='#2b3a67',SW=3;
 let M='normal';
@@ -21,6 +21,10 @@ const tear=(x,y,s=1)=>`<path d="M${x} ${y}c${1.6*s} ${2.6*s} ${2.6*s} ${4*s} ${2
 const sparkle=(x,y,r=4)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="#ffd23f" stroke="${O}" stroke-width="1.2"/>`;
 const zzz=(x,y)=>`<g font-family="Zen Maru Gothic,sans-serif" font-weight="900" fill="#7b8bd6"><text x="${x}" y="${y}" font-size="9">Z</text><text x="${x+7}" y="${y-7}" font-size="7">z</text><text x="${x+12}" y="${y-13}" font-size="5.5">z</text></g>`;
 const steam=(x,y)=>`<path d="M${x} ${y}c-3 -3 1 -6 4 -4c1 -4 7 -3 6 1c4 0 4 6 0 6h-9c-3 0 -3 -3 -1 -3z" fill="#fff" stroke="${O}" stroke-width="1.6"/>`;
+// びょうき：左目の上に たて線、目の下に くま
+const gloom=(x,y,s)=>`<path d="${[0,1,2,3].map(i=>`M${(x-5.4*s+i*3.6*s).toFixed(1)} ${(y-12*s).toFixed(1)}v${(8.5+(i%2)*2)*s}`).join('')}" stroke="#4a3db8" stroke-width="${(2*s).toFixed(2)}" stroke-linecap="round"/>`;
+const kuma=(x,y,s)=>`<path d="M${x-4*s} ${y}q${4*s} ${3.2*s} ${8*s} 0" fill="none" stroke="#6e5ca8" stroke-width="${(2.6*s).toFixed(2)}" stroke-linecap="round" opacity=".85"/>`;
+const sweat=(x,y,s)=>`<path d="M${x} ${y}c${1.2*s} ${2*s} ${2*s} ${3*s} ${2*s} ${4*s}a${2*s} ${2*s} 0 0 1 ${-4*s} 0c0 ${-1*s} ${.8*s} ${-2*s} ${2*s} ${-4*s}z" fill="#bfe6ff" stroke="${O}" stroke-width="1.2"/>`;
 // o.base:'happy' は ふだんから にっこり目（おとしより・てんし）, o.open: ふだん口をあける
 function face(cx,cy,s=1,o={}){const d=7*s,r=3.2*s,my=cy+6*s,w=4*s;
  const ch=cheeks(cx,cy+6*s,12*s,3.6*s);
@@ -28,6 +32,9 @@ function face(cx,cy,s=1,o={}){const d=7*s,r=3.2*s,my=cy+6*s,w=4*s;
  if(M==='sad')return dotEyes(cx,cy+1*s,d,r*.85)+`<path d="M${cx-d-4*s} ${cy-5*s}l${6*s} ${-2.5*s}M${cx+d+4*s} ${cy-5*s}l${-6*s} ${-2.5*s}" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`+frown(cx,my+1*s,w*.8)+tear(cx+d+1*s,cy+3*s,s);
  if(M==='angry')return dotEyes(cx,cy+1*s,d,r*.85)+`<path d="M${cx-d-4*s} ${cy-7*s}l${7*s} ${3*s}M${cx+d+4*s} ${cy-7*s}l${-7*s} ${3*s}" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`+cheeks(cx,cy+6*s,12*s,4*s,'#ff7a7a')+zig(cx,my+1*s,w)+steam(cx+18*s,cy-18*s);
  if(M==='sleep')return lineEyes(cx,cy+1*s,d,s)+ch+oMouth(cx,my+1*s,s)+zzz(cx+15*s,cy-12*s);
+ if(M==='sick')return dotEyes(cx,cy+1*s,d,r*.72)+gloom(cx-d,cy-1*s,s)+kuma(cx-d,cy+5*s,s)+kuma(cx+d,cy+5*s,s)+zig(cx,my+2*s,w*.7)+sweat(cx+d+9*s,cy-8*s,s);
+ if(M==='eat')return arcEyes(cx,cy,d,s)+cheeks(cx,cy+6*s,12*s,4.4*s)+oMouth(cx,my+1*s,s*1.15);
+ if(M==='eat2')return arcEyes(cx,cy,d,s)+cheeks(cx,cy+6*s,12*s,4.4*s)+smile(cx,my,w*.6);
  return(o.base==='happy'?arcEyes(cx,cy,d,s):dotEyes(cx,cy,d,r))+ch+(o.open?openM(cx,my,w):smile(cx,my,w))}
 const halo=(cx,cy,rx=13)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.32}" fill="none" stroke="#ffcf3f" stroke-width="3.5"/>`;
 const wings=(cx,cy,dx=24)=>[-1,1].map(s=>`<path d="M${cx+s*dx*.55} ${cy}c${s*10} -14 ${s*22} -10 ${s*20} 2c${s*-2} 8 ${s*-12} 10 ${s*-20} 6z" fill="#fff" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`).join('');
@@ -110,6 +117,9 @@ function dino(o){const k=o.s,bx=o.x,by=o.y,hx=bx+13*k,hy=by-17*k,c=o.c,c2=o.c2,b
  else if(mood==='sad'){eye=dot+`<path d="M${ex-4*k} ${ey-6*k}l${7*k} ${-2*k}" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`;mouth=`<path d="M${hx+5*k} ${hy+6*k}q${5*k} ${-4*k} ${10*k} 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>`;fx=tear(ex+2*k,ey+3*k,k)}
  else if(mood==='angry'){eye=dot+`<path d="M${ex-5*k} ${ey-8*k}l${8*k} ${3*k}" stroke="${O}" stroke-width="2.8" stroke-linecap="round"/>`;mouth=bigMouth;fx=steam(hx+8*k,hy-22*k)}
  else if(mood==='sleep'){eye=`<path d="M${ex-3*k} ${ey}q${3*k} ${2.4*k} ${6*k} 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>`;mouth=closed;fx=zzz(hx+10*k,hy-14*k)}
+ else if(mood==='sick'){eye=`<circle cx="${ex}" cy="${ey}" r="${2.5*k}" fill="${O}"/>`+gloom(ex,ey-1*k,k)+kuma(ex,ey+4.5*k,k);mouth=`<path d="M${hx+5*k} ${hy+6*k}l${2.5*k} ${-2*k}l${2.5*k} ${2*k}l${2.5*k} ${-2*k}l${2.5*k} ${2*k}" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;fx=sweat(hx+12*k,hy-14*k,k)}
+ else if(mood==='eat'){eye=arc;mouth=bigMouth}
+ else if(mood==='eat2'){eye=arc;mouth=closed}
  else if(mood==='_old'){eye=arc;mouth=closed}
  else{eye=dot;mouth=o.open?bigMouth:closed}
  const brow=o.brow&&mood==='normal'?`<path d="M${hx-3*k} ${hy-9*k}l${9*k} ${2*k}" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`:'';
@@ -145,7 +155,7 @@ const PET={
  gabu:{n:'がぶ',kind:'ちびティラノ',stages:GABU,say:['ピィ！','がおっ','ガオー！','おうさまだ！ ゴォォ','がお…（はが ぬけた）','てんごくへ ガオ']},
 };
 const STAGE=['あかちゃん','ようじ','こども','おとな','おとしより','てんし'];
-const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる'};
+const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる',sick:'びょうき',eat:'たべる'};
 function drawPet(id,stage,mood='normal'){M=mood;const s=PET[id].stages[stage]();M='normal';return s}
 const api={PET,STAGE,EGG,MOODS,drawPet};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
 })();

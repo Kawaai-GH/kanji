@@ -241,7 +241,7 @@ const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-
 /* かんけんの ペットへの おみやげ（むしへん かんじ たんけんが ひらいた ときに うけとる） */
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
 function inbox(){try{return JSON.parse(localStorage.getItem('pet_inbox')||'{}')}catch(e){return{}}}
-const ITEM={rice:'🍚',juice:'🧃',broom:'🧹',vita:'💊'};
+const ITEM={rice:'🍙',juice:'🧃',candy:'🍬',cake:'🍰',broom:'🧹',vita:'💊'};
 
 const stars=id=>(S.rec[id]||{}).s||0;
 const WID=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
@@ -361,8 +361,8 @@ function finish(dead){stopT();lock=true;const s=Q.s,t=(performance.now()-T0)/100
   if(Q.ta){if(!rec.best||ok>rec.best)rec.best=ok}else if(st>0&&(!rec.t||t<rec.t))rec.t=+t.toFixed(1);
   const dk=today()+s.id;
   if(st>0&&!S.day[dk]){S.day[dk]=1;gift.rice=1;gift.broom=s.isBoss?1:0}
-  if(st===3&&old<3)gift.juice=1;
-  if(first&&s.isBoss)gift.vita=1;
+  if(st===3&&old<3)gift.candy=1;
+  if(first&&s.isBoss){gift.vita=1;gift.cake=1}
   for(const k in S.day)if(!k.startsWith(today()))delete S.day[k];
  }else{const dk=today()+'miss';if(ok===tot&&!S.day[dk]){S.day[dk]=1;gift.rice=1}}
  if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ごはんは 1日 5こまで
