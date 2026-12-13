@@ -693,6 +693,9 @@ const KI={...K1.items,...K2.items,...K3.items};
 const GR={10:{d:K1,key:'st',cert:'cert',lab:'10級',yr:'1年生',n:80},9:{d:K2,key:'st9',cert:'cert9',lab:'9級',yr:'2年生',n:160},8:{d:K3,key:'st8',cert:'cert8',lab:'8級',yr:'3年生',n:200}};const GL=[10,9,8];
 const PETS=['piko','moko','yura'];
 const AGE=[0,1,3,6,12],LIFE=18;   // ようじ1日・こども3日・おとな6日・おとしより12日・18日で てんし
+function takeGift(){let g;try{g=JSON.parse(localStorage.getItem('pet_inbox')||'null')}catch(e){g=null}if(!g)return false;try{localStorage.removeItem('pet_inbox')}catch(e){}
+ const k=KK(),IC={rice:'🍚',juice:'🧃',broom:'🧹',vita:'💊'};let t=[];for(const x in IC)if(g[x]>0){k.items[x]=(k.items[x]||0)+g[x];t.push(IC[x]+'×'+g[x])}if(!t.length)return false;save();
+ const d=document.createElement('div');d.textContent='🎁 さんすう タワーから おみやげが とどいたよ！ '+t.join(' ');d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);z-index:99;background:#fff7d6;color:#3b2b00;border:3px solid #ffc928;border-radius:16px;padding:10px 14px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);width:min(92vw,420px);text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4200);return true}
 function KK(){S.kk=S.kk||{};const k=S.kk;k.st=k.st||{};k.st9=k.st9||{};k.st8=k.st8||{};k.g=k.g||10;k.stars=k.stars||0;k.items=k.items||{rice:1,juice:0,broom:0};k.items.vita=k.items.vita||0;k.eggs=k.eggs||[];k.album=k.album||[];k.off=k.off||0;return k}
 const know=()=>Date.now()+KK().off;
 const kday=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -908,7 +911,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.13-7</p>
+ <p class="mute">バージョン 2026.12.13-8</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
@@ -932,7 +935,8 @@ document.addEventListener('click',e=>{const kp=e.target.closest('[data-kp]');if(
  if(t.dataset.tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#zbug').style.display=t.dataset.tab==='bug'?'':'none';$('#zkan').style.display=t.dataset.tab==='kan'?'':'none'}});
 function go(id){if(id==='home'){S.side='m';save();show('home')}if(id==='kk'){S.side='k';save();show('kk','かんけん');renderKKHome()}if(id==='kroom'){show('kroom','しいく');renderRoom()}if(id==='ktitle'){show('ktitle','けんてい メダル');renderKTitle()}if(id==='kzukan'){show('kzukan','しいく ずかん');renderKZukan()}if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
 $('#homeBtn').onclick=()=>{if(KSCR.includes(screen)&&screen!=='kk'||((screen==='quiz'||screen==='res')&&Q&&Q.kk))go('kk');else go('home')};$('#goKT').onclick=()=>go('ktitle');$('#khBtn').onclick=()=>go('kroom');$('#goKZ').onclick=()=>go('kzukan');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
-loadLocal();show('home');if(S.side==='k')go('kk');
+loadLocal();takeGift();show('home');if(S.side==='k')go('kk');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&takeGift()){if(screen==='kk')renderKKHome();if(screen==='kroom')renderRoom()}});
 const ready=connect();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 async function route(){if(location.hash==='#mondai'){show('quiz','じゅんびちゅう');$('#qbox').innerHTML='<p class="qtitle" style="text-align:center">じゅんびちゅう…</p>';await Promise.race([ready,new Promise(r=>setTimeout(r,11000))]);startQuiz()}}
