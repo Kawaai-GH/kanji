@@ -533,7 +533,12 @@ function pad(host,ch,mode,done){
   if(fails[0]!=='count'&&fails.length){const i=fails[0],s=E[i][0];hl.appendChild(mk('circle',{cx:s[0],cy:s[1],r:4.5,fill:'#e0463b'}));const t=mk('text',{x:s[0]+5,y:s[1]-3,'font-size':9,'font-weight':900,fill:'#e0463b'});t.textContent=i+1;hl.appendChild(t)}
   if(ok)msg(fails.length?'せいかい！（おしい ところ 1つ）':'せいかい！','ok');
   else msg(fails[0]==='count'?`${n}かく だよ（いまは ${user.length}かく）`:order?'かきじゅんが ちがう ところが あるよ':`${fails[0]+1}かくめを よく 見てね`,'ng');
-  done({ok,retry:()=>{busy=false;user=[];dn.innerHTML='';hl.innerHTML='';gd.innerHTML='';msg('')}})}
+  /* かきじゅんを ひとつずつ うごかして 見せる（ばんごうつき） */
+  let demoing=false;const demo=async()=>{if(demoing)return;demoing=true;busy=true;dn.innerHTML='';hl.innerHTML='';gd.innerHTML='';msg('かきじゅんを 見てね');
+   P.forEach(d=>gd.appendChild(mk('path',{d,stroke:'light-dark(#e3eadf,#2a3a2e)','stroke-width':6.5})));
+   for(let i=0;i<P.length;i++){anim(P[i],'var(--ink)',5,.5);const q=N[i]||E[i][0];const t=mk('text',{x:q[0],y:q[1],'font-size':8,'font-weight':900,fill:'#e0463b','font-family':'Zen Maru Gothic'});t.textContent=i+1;hl.appendChild(t);await new Promise(r=>setTimeout(r,650))}
+   msg(`${P.length}かく。もういちど かいて みよう`);demoing=false};
+  done({ok,demo,retry:()=>{busy=false;user=[];dn.innerHTML='';hl.innerHTML='';gd.innerHTML='';msg('')}})}
 }
 
 /* ---------- がめん きりかえ ---------- */
@@ -598,8 +603,10 @@ function run(){const T=Q.tasks[Q.pos];$('#prog i').style.width=(Q.pos/Q.tasks.le
   function free(){box.innerHTML=head(tr?'かき（なぞる・かきじゅん）':Q.kk?'かんけん：かき':Q.exam?'しけん：かき':'ふくしゅう：かき（あなうめ）',tr?`「${ch}」を なぞろう（${KV[ch].p.length}かく）`:`あいている □ に かんじを かこう${chars.length>1?`（${ci+1}/${chars.length}）`:''}`,tr);
    if(!tr){$('#nxw').innerHTML=pbtn;setPr()}
    pad($('#pd'),ch,tr?'trace':'blank',r=>{if(tr){flash(true);go();return}
-    flash(r.ok);if(!r.ok)miss(w.i);$('#nxw').innerHTML=(r.ok||Q.exam||Q.kk?'<button class="btn" id="nx">つぎへ</button>':'<div class="row"><button class="btn g" id="rt">もういちど</button><button class="btn" id="nx">つぎへ</button></div>')+pbtn;
-    $('#nx').onclick=go;setPr();const rt=$('#rt');if(rt)rt.onclick=()=>{$('#nxw').innerHTML=pbtn;setPr();r.retry()}})}
+    flash(r.ok);
+    if(r.ok){$('#nxw').innerHTML='<p class="fb ok" style="text-align:center">せいかい！ つぎへ すすむよ…</p>';const q0=Q,p0=Q.pos,c0=ci;setTimeout(()=>{if(Q===q0&&Q.pos===p0&&(T.ci||0)===c0&&screen==='quiz')go()},1100);return}
+    miss(w.i);$('#nxw').innerHTML='<button class="btn g" id="dm" style="margin-bottom:10px">✍️ かきじゅんを 見る</button>'+(Q.exam||Q.kk?'<button class="btn" id="nx">つぎへ</button>':'<div class="row"><button class="btn g" id="rt">もういちど</button><button class="btn" id="nx">つぎへ</button></div>')+pbtn;
+    $('#dm').onclick=()=>r.demo();$('#nx').onclick=go;setPr();const rt=$('#rt');if(rt)rt.onclick=()=>{$('#nxw').innerHTML=pbtn;setPr();r.retry()}})}
   free();return}
 }
 function demote(i){miss(i);const it=S.it[i]||(S.it[i]={});it.st=1;S.queue=[...new Set([...(S.queue||[]),i])];save()}
@@ -899,7 +906,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>引き継ぎ（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのiPhoneの中だけに保存されます。機種変更やアプリの入れ直しの前に、コードをコピーしてメモ等に保存してください。</p><button class="btn g sm" id="bk">バックアップコードを作る</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px;font:13px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px" placeholder="ここにコードを貼り付けて「復元」"></textarea><div class="row" style="margin-top:8px"><button class="btn g sm" id="bkc">コピー</button><button class="btn g sm" id="bkr">復元</button></div><p class="mute" id="bkm"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.13-5</p>
+ <p class="mute">バージョン 2026.12.13-6</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
