@@ -123,6 +123,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
     </div>
     <div id="worlds"></div>
     <p class="mute" style="margin-top:18px;text-align:center">ステージを ⭐1こ いじょうで クリアすると つぎが ひらくよ。<br>ボスを たおすと 上の かいへ のぼれるよ！</p>
+    <button class="btn g sm" onclick="Backup.open()" style="margin-top:6px">💾 データの ひっこし（バックアップ）</button>
   </section>
   <section class="scr" id="s-quiz">
     <div class="qhead"><span id="qInfo"></span><span id="qTime">0.0びょう</span></div>
@@ -135,6 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   </section>
   <section class="scr" id="s-res"><div class="card res" id="rbox"></div></section>
 </main>
+<script src="../backup.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);

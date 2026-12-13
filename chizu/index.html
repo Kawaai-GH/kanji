@@ -130,6 +130,7 @@ html.nofuri ruby rt{display:none}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <script src="data/japan.js"></script>
 <script src="data/world.js"></script>
+<script src="../backup.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -245,6 +246,7 @@ function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.fil
   <div class="mute">あつめた 国旗 <b>${nw}</b> / ${WL.length}</div><div class="meter"><i style="width:${nw/WL.length*100}%"></i></div>
   <div class="modes">${MODES.w.map(m=>mode('w',m)).join('')}<button class="mode wide" data-z="w"><b>📖 こっき ずかん</b><span>あつめた 国旗を 見る</span></button></div></div>
  <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ペットへの おみやげ：${g}`:'🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">ペット ›</a>`:`🐣 ペットに ごはんを とどけるには、「むしへんかんじ」アプリの かんけんページ →「🎒 ほかの アプリ」から ひらいてね${g?'<br>（たまっている おみやげ：'+g+'）':''}`}</div>
+ <button class="btn g sm" onclick="Backup.open()" style="margin-top:14px">💾 データの ひっこし（バックアップ）</button>
  <div class="src">出典：都道府県の かたち＝「地球地図日本」（国土地理院）をもとに jpn-atlas で作成／国旗＝flag-icons（MIT）／国名・地域＝world-countries（ODbL）／国の人口＝世界銀行（2024年）／ランキング＝農林水産省「作物統計」・総務省「国勢調査」ほか（それぞれの 年を もんだいに 書いて います）</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu(b.dataset.m));
  document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zukan(b.dataset.z))}
