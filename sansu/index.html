@@ -238,10 +238,12 @@ const KEY='kakewari';let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.miss=S.miss||{};S.day=S.day||{};S.total=S.total||0}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-/* かんけんの ペットへの おみやげ（むしへん かんじ たんけんが ひらいた ときに うけとる） */
+/* ガチャポンの コイン（トップ＝むしへんかんじを ひらいた ときに うけとる）。
+   クリアの ごほうびを コインに かえる：🍙・🧹→ブロンズ、🍬→シルバー、💊（ボスを はじめて たおす）→ゴールド */
+const toCoins=g=>{const c={b:(g.rice||0)+(g.broom||0),s:g.candy||0,g:g.vita||0};for(const k in c)if(!c[k])delete c[k];return c};
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
 function inbox(){try{return JSON.parse(localStorage.getItem('pet_inbox')||'{}')}catch(e){return{}}}
-const ITEM={rice:'🍙',juice:'🧃',candy:'🍬',cake:'🍰',broom:'🧹',vita:'💊'};
+const ITEM={b:'🪙ブロンズ',s:'🪙シルバー',g:'🪙ゴールド',p:'🪙プラチナ'};
 
 const stars=id=>(S.rec[id]||{}).s||0;
 const WID=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
@@ -259,7 +261,7 @@ function home(){show('home');
  $('#hSub').textContent=`⭐ ${tot} / ${max}　ボス ${WORLDS.filter(w=>stars(w.boss.id)).length} / ${WORLDS.length}`;
  const ib=inbox(),g=Object.keys(ITEM).filter(k=>ib[k]).map(k=>ITEM[k]+'×'+ib[k]).join(' ');
  const linked=(()=>{try{return!!localStorage.getItem('mushihen')}catch(e){return false}})();
- if(!linked){$('#gift').innerHTML=`🐣 ペットに ごはんを とどけるには、「むしへんかんじ」アプリの かんけんページ →「🎒 ほかの アプリ」から ひらいてね${g?'<br>（たまっている おみやげ：'+g+'）':''}`}else $('#gift').innerHTML=g?`🎁 ペットへの おみやげ：${g}<a href="../">🐣 とどけに いく ›</a>`:`🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ<a href="../">ペット ›</a>`;
+ if(!linked){$('#gift').innerHTML=`🪙 ガチャポンの コインを とどけるには、「むしへんかんじ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}else $('#gift').innerHTML=g?`🎁 ガチャポンの コイン：${g}<a href="../">🏠 トップへ とどける ›</a>`:`🪙 クリアすると、ガチャポンの コインが もらえるよ<a href="../">トップ ›</a>`;
  const nx=nextStage();$('#goNext').textContent=nx?`▶ ${nx.isBoss?nx.name:'ステージ '+nx.id}`:'▶ ぜんぶ クリア！';
  const nm=Object.values(S.miss).reduce((a,l)=>a+l.length,0);$('#goMiss').textContent=`🔁 にがて ${nm?'('+nm+')':''}`;$('#goMiss').disabled=!nm;$('#goMiss').style.opacity=nm?1:.5;
  $('#worlds').innerHTML=WORLDS.map(w=>{const op=worldOpen(w),bs=stars(w.boss.id);
@@ -365,8 +367,8 @@ function finish(dead){stopT();lock=true;const s=Q.s,t=(performance.now()-T0)/100
   if(first&&s.isBoss){gift.vita=1;gift.cake=1}
   for(const k in S.day)if(!k.startsWith(today()))delete S.day[k];
  }else{const dk=today()+'miss';if(ok===tot&&!S.day[dk]){S.day[dk]=1;gift.rice=1}}
- if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ごはんは 1日 5こまで
- sendGift(gift);S.total+=ok;save();
+ if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ブロンズは 1日 5まいまで
+ gift=toCoins(gift);sendGift(gift);S.total+=ok;save();
  const gtxt=Object.keys(ITEM).filter(k=>gift[k]).map(k=>ITEM[k]+'×'+gift[k]).join(' ');
  const nx=nextStage();
  const timeTxt=Q.ta?`60びょうで ${ok}もん せいかい！`:`${ok} / ${tot}もん せいかい　${t.toFixed(1)}びょう`;
@@ -376,7 +378,7 @@ function finish(dead){stopT();lock=true;const s=Q.s,t=(performance.now()-T0)/100
  $('#rbox').innerHTML=`<div style="font-size:20px;font-weight:900">${msg}</div>
  ${Q.missMode?'':`<div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.15+i*.25}s">⭐</span>`).join('')}</div>`}
  <div class="sc">${timeTxt}</div>${goalTxt}
- ${gtxt?`<div class="rw">🎁 ペットの おみやげ ${gtxt}<div class="mute" style="font-weight:700">「むしへん かんじ たんけん」を ひらくと とどくよ</div></div>`:''}
+ ${gtxt?`<div class="rw">🎁 ガチャポンの コイン ${gtxt}<div class="mute" style="font-weight:700">トップに もどると とどくよ</div></div>`:''}
  ${Q.miss.length?`<div class="mlist">${Q.miss.map(m=>`<div><span>${m.q.length>14?m.q.slice(0,14)+'…':m.q}</span><span>${m.yours||'-'} → <b class="c">${m.rem?m.a[0]+' あまり '+m.a[1]:m.a[0]}</b></span></div>`).join('')}</div>`:''}
  <div class="row" style="margin-top:16px"><button class="btn g" id="rAgain">🔁 もういちど</button>${nx&&st>0&&nx!==s?`<button class="btn" id="rNext">▶ つぎへ</button>`:`<button class="btn" id="rHome">🏠 ホーム</button>`}</div>`;
  $('#rAgain').onclick=()=>Q.missMode?startMiss():start(s);

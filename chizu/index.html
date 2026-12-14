@@ -195,8 +195,11 @@ const KEY='chizu';let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.mp=S.mp||{};S.mw=S.mw||{};S.day=S.day||{};if(S.furi===undefined)S.furi=1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+/* ガチャポンの コイン（トップ＝むしへんかんじを ひらいた ときに うけとる）。
+   クリアの ごほうびを コインに かえる：🍙・🧹→ブロンズ、🍬→シルバー、💊（ボスを はじめて たおす）→ゴールド */
+const toCoins=g=>{const c={b:(g.rice||0)+(g.broom||0),s:g.candy||0,g:g.vita||0};for(const k in c)if(!c[k])delete c[k];return c};
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
-const ITEM={rice:'🍙',juice:'🧃',candy:'🍬',cake:'🍰',broom:'🧹',vita:'💊'};
+const ITEM={b:'🪙ブロンズ',s:'🪙シルバー',g:'🪙ゴールド',p:'🪙プラチナ'};
 const DONE=2; // 2かい せいかいで ぬれる／あつまる
 const pDone=id=>(S.mp[id]||0)>=DONE, wDone=c=>(S.mw[c]||0)>=DONE;
 const stars=k=>(S.rec[k]||0);
@@ -245,7 +248,7 @@ function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.fil
  <div class="card sec"><h2>🌏 せかいの こっき</h2>
   <div class="mute">あつめた 国旗 <b>${nw}</b> / ${WL.length}</div><div class="meter"><i style="width:${nw/WL.length*100}%"></i></div>
   <div class="modes">${MODES.w.map(m=>mode('w',m)).join('')}<button class="mode wide" data-z="w"><b>📖 こっき ずかん</b><span>あつめた 国旗を 見る</span></button></div></div>
- <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ペットへの おみやげ：${g}`:'🐣 クリアすると、かんけんの ペットの ごはんが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">ペット ›</a>`:`🐣 ペットに ごはんを とどけるには、「むしへんかんじ」アプリの かんけんページ →「🎒 ほかの アプリ」から ひらいてね${g?'<br>（たまっている おみやげ：'+g+'）':''}`}</div>
+ <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ガチャポンの コイン：${g}`:'🪙 クリアすると、ガチャポンの コインが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">トップ ›</a>`:`🪙 ガチャポンの コインを とどけるには、「むしへんかんじ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}</div>
  <button class="btn g sm" onclick="Backup.open()" style="margin-top:14px">💾 データの ひっこし（バックアップ）</button>
  <div class="src">出典：都道府県の かたち＝「地球地図日本」（国土地理院）をもとに jpn-atlas で作成／国旗＝flag-icons（MIT）／国名・地域＝world-countries（ODbL）／国の人口＝世界銀行（2024年）／ランキング＝農林水産省「作物統計」・総務省「国勢調査」ほか（それぞれの 年を もんだいに 書いて います）</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu(b.dataset.m));
@@ -330,14 +333,14 @@ function ppl(n){if(!n)return'';if(n>=1e8){const o=Math.floor(n/1e8),m=Math.round
 function finish(){const t=Q.list.length,ok=Q.ok,st=ok===t?3:ok>=t*.9?2:ok>=t*.7?1:0;const old=stars(Q.key);if(st>old)S.rec[Q.key]=st;
  const gift={};const dk=today()+Q.key;if(st>0&&!S.day[dk]){S.day[dk]=1;gift.rice=1}if(st===3&&old<3)gift.candy=1;
  for(const d in S.day)if(!d.startsWith(today()))delete S.day[d];
- if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ごはんは 1日 5こまで
- sendGift(gift);save();
- const gt=Object.keys(ITEM).filter(k=>gift[k]).map(k=>ITEM[k]+'×'+gift[k]).join(' ');
+ if(gift.rice){const rk=today()+':rice';S.day[rk]=(S.day[rk]||0)+1;if(S.day[rk]>5)delete gift.rice} // ブロンズは 1日 5まいまで
+ const gc=toCoins(gift);sendGift(gc);save();
+ const gt=Object.keys(ITEM).filter(k=>gc[k]).map(k=>ITEM[k]+'×'+gc[k]).join(' ');
  show('res',Q.title);
  $('#rbox').innerHTML=`<div style="font-size:20px;font-weight:900">${st===3?'パーフェクト！ すごい！':st===2?'すばらしい！':st===1?'クリア！':'もういちど やってみよう'}</div>
  <div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.15+i*.25}s">⭐</span>`).join('')}</div>
  <div class="sc">${ok} / ${t}もん せいかい</div><div class="mute">⭐7もん　⭐⭐9もん　⭐⭐⭐ぜんぶ</div>
- ${gt?`<div class="rw">🎁 ペットの おみやげ ${gt}<div class="mute" style="font-weight:700">「むしへん かんじ たんけん」を ひらくと とどくよ</div></div>`:''}
+ ${gt?`<div class="rw">🎁 ガチャポンの コイン ${gt}<div class="mute" style="font-weight:700">トップに もどると とどくよ</div></div>`:''}
  <div class="row" style="margin-top:16px"><button class="btn g" id="rA">🔁 もういちど</button><button class="btn" id="rB">📖 ${Q.side==='jp'?'ちずを 見る':'ずかんを 見る'}</button></div>
  <button class="btn g sm" id="rC" style="margin-top:12px">◀ ほかの レベル</button>`;
  const q=Q;$('#rA').onclick=()=>start(q.side,q.k,q.lv);$('#rB').onclick=()=>zukan(q.side);$('#rC').onclick=()=>menu(q.back)}

@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 const KEYS=['mushihen','kakewari','chizu','pet_inbox'];
-const NAMES={mushihen:'むしへん かんじ・かんけん（ペット）',kakewari:'さんすう タワー',chizu:'ちず と こっき',pet_inbox:'ペットへの おみやげ'};
+const NAMES={mushihen:'むしへん かんじ・かんけん（ペット）',kakewari:'さんすう タワー',chizu:'ちず と こっき',pet_inbox:'ガチャポンの コイン（とどく まえ）'};
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 

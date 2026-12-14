@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>むしへん かんじ たんけん</title>
+<title>まなび たんけん</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
@@ -89,22 +89,44 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .parent{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;margin:10px auto 0;display:block;min-height:44px}
 .hnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}.hb{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:15px;white-space:nowrap;padding:0 4px;color:var(--ink);box-shadow:0 3px 0 var(--line)}.hb:active{transform:translateY(2px);box-shadow:none}.hbi{font-size:20px;line-height:1}.hbi svg{width:22px;height:27px;display:block}
 </style>
-<section class="scr on" id="s-home">
-  <div class="side"><button class="on" data-go="home">🐞 むし・さかな</button><button class="" data-go="kk">📝 かんけん</button></div>
-  <div class="hnav"><button class="hb" id="goTitle"><span class="hbi" id="hbTitle">🏅</span>しょうごう</button><button class="hb" id="goZukan"><span class="hbi">📖</span>ずかん</button><button class="hb" id="goGacha"><span class="hbi">🎁</span>ガチャ</button></div>
+<style>
+/* トップ：まんなかに ペット、各アプリへの ボタン、きょうの がんばり */
+html.sea{--bg:light-dark(#e7f0fb,#0c1420);--leaf:light-dark(#2b62c9,#22488f);--leaf2:light-dark(#d6e4fb,#1b2a45);--line:light-dark(#c8d8ee,#2b3d5c)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px}
+.app{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;min-height:64px;padding:6px 10px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--line);font:inherit}
+.app:active{transform:translateY(3px);box-shadow:none}
+.app .ai,.app img{grid-row:1/3;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:30px;line-height:1}
+.app b{font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:end}
+.app small{font-size:12px;color:var(--mute);font-weight:700;line-height:1.25;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.today{display:flex;flex-direction:column;justify-content:center;gap:1px;background:light-dark(#fff6d6,#2c2a14);border-color:var(--sun2);box-shadow:none;padding:6px 10px}
+.app.today b{font-size:13px;align-self:auto}.app.today small{align-self:auto}
+.tcoins{display:flex;gap:6px;flex-wrap:wrap;font-weight:900;font-size:14px}.tcoins span{display:flex;align-items:center;gap:2px}.tcoins svg{width:18px;height:18px}
+#s-top .kroom.mini{height:min(30vh,230px)}
+</style>
+<section class="scr on" id="s-top">
+  <div class="kroom mini" id="khRoom"><div class="kmet" id="khMet"></div><div class="ksay" id="khSay"></div><div id="khPoop"></div><div class="kpet" id="khPet"><div class="bob" id="khArt"></div></div><div class="kflash" id="khFlash"></div></div>
+  <div class="hnav" style="margin:10px 0 12px"><button class="hb" data-go="gacha"><span class="hbi">🎰</span>ガチャポン</button><button class="hb" data-go="zukan"><span class="hbi">📖</span>ずかん</button><button class="hb" id="khBtn"><span class="hbi">🥚</span>しいく</button></div>
+  <div class="apps">
+    <button class="app" data-go="mushi"><span class="ai">🐞</span><b>むしへん</b><small id="aM"></small></button>
+    <button class="app" data-go="sakana"><span class="ai">🐟</span><b>さかなへん</b><small id="aU"></small></button>
+    <button class="app" data-go="kk"><span class="ai">📝</span><b>かんけん</b><small id="aK"></small></button>
+    <a class="app" href="sansu/"><img src="sansu/icons/icon-192.png" alt=""><b>さんすう</b><small id="aS"></small></a>
+    <a class="app" href="chizu/"><img src="chizu/icons/icon-192.png" alt=""><b style="font-size:15px">ちず・こっき</b><small id="aC"></small></a>
+    <div class="app today" id="today"></div>
+  </div>
+  <button class="parent" id="goParent">おうちの人へ</button>
+</section>
+<section class="scr" id="s-home">
+  <div class="hnav" id="hnav"><button class="hb" id="goTitle"><span class="hbi" id="hbTitle">🏅</span>しょうごう</button><button class="hb" id="goZukan"><span class="hbi">📖</span>ずかん</button><button class="hb" id="goGacha"><span class="hbi">🎰</span>ガチャポン</button></div>
   <div class="hero" id="hero"><div class="bg" id="heroBg"></div><div class="empty" id="heroEmpty">ガチャで さいしょの なかまを<br>ゲットしよう！</div><div class="cap" id="heroCap"></div></div>
   <button class="btn start" id="goQuiz">きょうの もんだい！</button>
-  <div class="modes" id="modes"><button data-mode="m">むしへん</button><button data-mode="u">さかなへん</button><button data-mode="mix">まぜる</button></div>
   <div class="card">
-    <div style="display:flex;justify-content:space-between;font-weight:900"><span>むしへん</span><span id="mCm">0</span></div>
-    <div class="meter"><i id="mBm" style="width:0"></i></div>
-    <div style="display:flex;justify-content:space-between;font-weight:900;margin-top:6px"><span>さかなへん</span><span id="mCu">0</span></div>
-    <div class="meter"><i id="mBu" style="width:0;background:#2b62c9"></i></div>
+    <div style="display:flex;justify-content:space-between;font-weight:900"><span id="mLab">むしへん</span><span id="mC">0</span></div>
+    <div class="meter"><i id="mB" style="width:0"></i></div>
     <div class="mute" id="nextCoin"></div>
     <div style="font-weight:900;margin-top:8px">こんしゅうの たんけん <span class="mute" id="wkTxt"></span></div>
     <div class="week" id="week"></div>
   </div>
-  <button class="parent" id="goParent">おうちの人へ</button>
 </section>
 
 <style>
@@ -197,16 +219,25 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
 .kalb{display:flex;flex-wrap:wrap;gap:8px}.kalb div{width:72px;text-align:center;font-size:11px;color:var(--mute)}.kalb svg{width:64px;height:64px}
 .tc .bd{max-height:110px}
 .kres .eggpop{width:120px;margin:0 auto;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)}
+.gomi{position:absolute;bottom:3px;width:26px;height:26px}.gomi svg{width:100%;height:100%;display:block}
+.kbroom{position:absolute;bottom:2px;right:-60px;font-size:46px;line-height:1;z-index:4;pointer-events:none;animation:kbr 1.6s ease-in-out forwards}
+@keyframes kbr{0%{transform:translateX(0) rotate(-20deg)}25%{transform:translateX(-110px) rotate(18deg)}50%{transform:translateX(-220px) rotate(-18deg)}75%{transform:translateX(-330px) rotate(18deg)}100%{transform:translateX(-480px) rotate(-10deg)}}
+@keyframes ksweep{to{transform:translateX(-120vw) rotate(-220deg)}}
+.eggv{position:relative;width:100%;height:100%}.eggv svg{width:100%;height:100%;display:block;transform:scale(.82);transform-origin:50% 92%}
+.eggv.rare svg{transform:scale(1.06);filter:drop-shadow(0 0 5px #ffe066) drop-shadow(0 0 14px rgba(255,190,70,.75))}
+.eggv i{position:absolute;font-style:normal;color:#ffd23f;font-size:18px;line-height:1;text-shadow:0 0 6px #fff;animation:etw 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes etw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+.kpet.rare .bob{filter:drop-shadow(0 0 7px #ffe066)}
+.kitems.cat{display:block}
+.kcat{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
+.kcat>span{font-size:12px;font-weight:900;color:var(--mute);text-align:center;line-height:1.2}
+.kcat button{min-height:56px;padding:2px 0;font-size:11px;line-height:1.2;border-radius:14px}.kcat button b{font-size:22px}.kcat button small{display:block;font-size:12px}
 </style>
 <section class="scr" id="s-kk">
-  <div class="side"><button class="" data-go="home">🐞 むし・さかな</button><button class="on" data-go="kk">📝 かんけん</button></div>
-  <div class="hnav"><button class="hb" id="goKT"><span class="hbi">🎖️</span>しょうごう</button><button class="hb" id="khBtn"><span class="hbi">🥚</span>しいく</button><button class="hb" id="goKZ"><span class="hbi">📖</span>ずかん</button></div>
-  <div class="kroom mini" id="khRoom"><div class="kmet" id="khMet"></div><div class="ksay" id="khSay"></div><div id="khPoop"></div><div class="kpet" id="khPet"><div class="bob" id="khArt"></div></div><div class="kflash" id="khFlash"></div></div>
+  <div class="hnav"><button class="hb" id="goKT"><span class="hbi">🎖️</span>メダル</button><button class="hb" id="kRoomBtn"><span class="hbi">🥚</span>しいく</button><button class="hb" id="goKZ"><span class="hbi">📖</span>ペット</button></div>
   <button class="btn start" id="kGo" style="font-size:22px">▶ ステージに ちょうせん！</button>
-  <button class="btn g" id="kPrac" style="margin:-4px 0 12px">✏️ れんしゅうで ごはんゲット</button>
+  <button class="btn g" id="kPrac" style="margin:-4px 0 12px">✏️ れんしゅうで コイン ゲット</button>
   <div class="card" id="kCard"></div>
-  <div class="card" style="margin-top:12px"><div style="font-weight:900">🎒 ほかの アプリ</div><div class="mute" style="margin-bottom:10px">ここから ひらくと、ペットの ごはんが ちゃんと とどくよ</div>
-   <div class="row"><a class="btn g sm" href="sansu/" style="text-decoration:none"><img src="sansu/icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:8px">さんすう タワー</a><a class="btn g sm" href="chizu/" style="text-decoration:none"><img src="chizu/icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:8px">ちずと こっき</a></div></div>
 </section>
 <section class="scr" id="s-kroom">
   <div class="kroom" id="kRoom"><div class="kmet" id="kMet"></div><div class="ksay" id="kSay"></div><div id="kPoop"></div><div class="kpet" id="kPet"><div class="bob" id="kArt"></div></div><div class="kflash" id="kFlash"></div></div>
@@ -246,13 +277,17 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
 #capT,#capB{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .45s}
 #cap.pop #capT{transform:translate(-10px,-34px) rotate(-35deg);opacity:0}#cap.pop #capB{transform:translate(8px,22px) rotate(20deg);opacity:0}
 .cbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-weight:900}
-.cbtn svg{width:42px;height:42px}
+.cbtn svg{width:36px;height:36px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.row4 .cbtn{padding:8px 2px;font-size:14px}
+.cbtn.p{border-color:#9fb4d8;background:light-dark(#f3f7ff,#1a2233)}
 .cbtn small{font-size:12px;color:var(--mute);font-weight:700}
 .cbtn:disabled{opacity:.4}
 .reveal{position:fixed;inset:0;z-index:40;background:rgba(5,15,8,.96);display:none;overflow-y:auto;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 16px);color:#fff}
 .reveal.on{display:flex}
 .rv3d{width:min(92vw,420px);height:min(44vh,400px);flex:none;position:relative;border-radius:24px;overflow:hidden}
 .rv3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.rv3d.p{background:radial-gradient(circle,#ffffff,#a9bde6);box-shadow:0 0 60px #cfe0ff}
+.rv3d.prize{display:grid;place-items:center}.rv3d .pz{width:64%;height:64%}.rv3d .pz>svg{width:100%;height:100%;display:block}.pzi{font-size:min(36vw,150px);line-height:1;display:grid;place-items:center;height:100%}
 .rv3d.b{background:radial-gradient(circle,#e9b07d,#6b3c1c)}.rv3d.s{background:radial-gradient(circle,#ffffff,#8e99a6)}.rv3d.g{background:radial-gradient(circle,#fff6b8,#d29a00);box-shadow:0 0 60px #ffd84a}
 .rvname{font-size:24px;font-weight:900;margin:12px 0 0;text-align:center;line-height:1.3}
 .rvkj{font-size:15px;font-weight:700;opacity:.9;margin-top:2px}.rvkj b{font-size:22px;color:#ffd84a;margin:0 2px}
@@ -281,7 +316,7 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
     <rect x="44" y="214" width="212" height="176" rx="26" fill="url(#gBody)" stroke="#8f231b" stroke-width="5"/>
     <rect x="58" y="222" width="10" height="150" rx="5" fill="#fff" opacity=".22"/>
     <rect x="70" y="228" width="160" height="36" rx="12" fill="#fff3c4" stroke="#8f231b" stroke-width="3"/>
-    <text x="150" y="252" text-anchor="middle" font-size="18" font-weight="900" fill="#8f231b" font-family="Zen Maru Gothic" textLength="138" lengthAdjust="spacingAndGlyphs">こんちゅう ガチャ</text>
+    <text x="150" y="252" text-anchor="middle" font-size="20" font-weight="900" fill="#8f231b" font-family="Zen Maru Gothic">ガチャポン</text>
     <circle cx="150" cy="306" r="38" fill="#fff3c4" stroke="#8f231b" stroke-width="3"/>
     <g id="handle"><circle cx="150" cy="306" r="29" fill="url(#gKnob)" stroke="#8f231b" stroke-width="4"/><rect x="143" y="281" width="14" height="50" rx="7" fill="#8f231b"/><circle cx="150" cy="306" r="5" fill="#ffc928"/></g>
     <rect x="212" y="290" width="22" height="34" rx="7" fill="#5a1410"/><rect x="221" y="296" width="4" height="22" rx="2" fill="#e9b07d"/>
@@ -295,8 +330,9 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
     <rect id="flap" x="117" y="349" width="66" height="24" rx="10" fill="#f6b3aa" stroke="#8f231b" stroke-width="2" opacity=".92"/>
   </svg></div>
   <p class="qtitle" style="text-align:center;margin-top:10px" id="gmsg">コインを えらんで まわそう！</p>
-  <div class="row3" id="cbtns"></div>
-  <p class="mute" style="text-align:center;margin-top:12px">ブロンズ＝日本の むし ／ シルバー＝せかいの にんきもの ／ ゴールド＝ちょうレア</p>
+  <div class="row4" id="cbtns"></div>
+  <p style="text-align:center;margin:10px 0 0;font-weight:900" id="glim"></p>
+  <p class="mute" style="text-align:center;margin-top:6px">でるもの：むしの ずかん・しいくの アイテム・たまご<br>ゴールドほど レアが でやすい ／ プラチナは キラキラの レアたまご</p>
 </section>
 <div class="reveal" id="reveal">
   <div class="rv3d" id="rv3d"></div>
@@ -471,12 +507,14 @@ const SP=[
 {id:'metallifer',n:'メタリフェルホソアカクワガタ',t:'g',from:'インドネシア',size:'大きいもので やく10cm',memo:'からだより ながい 大あごを もつ。',k:'q',e:0x8a4a20,p:0x8a4a20,m:{len:1.6,cur:.4,up:.05,teeth:[[.3,.08]],th:.08}},
 {id:'rosenberg',n:'ローゼンベルグオウゴンオニクワガタ',t:'g',from:'インドネシア',size:'大きいもので やく7cm',memo:'金色に かがやく ふしぎな クワガタ。',k:'q',e:0xa08a30,p:0x6a5a20,m:{len:.8,cur:.4,up:.05,teeth:[[.4,.08]],th:.1}},
 ].sort((a,b)=>'bsg'.indexOf(a.t)-'bsg'.indexOf(b.t));
-const TIER={b:'ブロンズ',s:'シルバー',g:'ゴールド'},STAR={b:'★',s:'★★',g:'★★★'};
+const TIER={b:'ブロンズ',s:'シルバー',g:'ゴールド',p:'プラチナ'},STAR={b:'★',s:'★★',g:'★★★'};
+/* コインは 4しゅるい。プラチナは しけんに ごうかくした ときだけ。もてる まいすうに 上限 */
+const CT=['b','s','g','p'],CMAX={b:30,s:20,g:10,p:5};
 
 /* ---------- ほぞん ---------- */
-const def=()=>({v:1,it:{},queue:[],coins:{b:0,s:0,g:0},award:{b:0,s:0,g:0},col:{},log:[],per:5,last:'',mode:'m'});
+const def=()=>({v:1,it:{},queue:[],coins:{b:0,s:0,g:0,p:0},award:{b:0,s:0,g:0},col:{},log:[],per:5,last:'',mode:'m',glim:10});
 let S=def();
-function loadLocal(){try{const j=localStorage.getItem('mushihen');if(j)S={...def(),...JSON.parse(j)}}catch(e){}}
+function loadLocal(){try{const j=localStorage.getItem('mushihen');if(j)S={...def(),...JSON.parse(j)}}catch(e){}S.coins={b:0,s:0,g:0,p:0,...S.coins}}
 function save(){try{localStorage.setItem('mushihen',JSON.stringify(S))}catch(e){}}
 async function connect(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
@@ -485,10 +523,15 @@ const logN=s=>(s.log||[]).length*1000+Object.keys(s.col||{}).length;
 
 /* ---------- こまかい道具 ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* コインを もらう：上限を こえた ぶんは もらえない。きょう もらった かずも きろく（トップの「きょうの がんばり」） */
+function giveCoins(e){const got={};let full=false;CT.forEach(t=>{const n=e[t]||0;if(!n)return;const a=Math.max(0,Math.min(n,CMAX[t]-(S.coins[t]||0)));S.coins[t]=(S.coins[t]||0)+a;if(a)got[t]=a;if(a<n)full=true});
+ const d=today();if(!S.td||S.td.d!==d)S.td={d};CT.forEach(t=>{if(got[t])S.td[t]=(S.td[t]||0)+got[t]});return{got,full}}
+const coinRow=got=>CT.filter(t=>got[t]).map((t,j)=>`<div style="animation-delay:${j*.25}s">${coinSVG(t)}${TIER[t]} ×${got[t]}</div>`).join('');
+const fullMsg='<p class="mute" style="text-align:center;color:var(--red);font-weight:700">コインが いっぱいで もらえなかった ぶんが あるよ。ガチャポンを まわそう！</p>';
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const st=i=>(S.it[i]||{}).st||0;
 const mastered=()=>W.filter(w=>st(w.i)===2).length;
-function coinSVG(t){const c={b:['#f0b27a','#a8592a','#6e3410'],s:['#ffffff','#b9c2cc','#6c7680'],g:['#fff3a6','#f2b705','#9a6a00']}[t];const id='cg'+t+Math.random().toString(36).slice(2,6);
+function coinSVG(t){const c={b:['#f0b27a','#a8592a','#6e3410'],s:['#ffffff','#b9c2cc','#6c7680'],g:['#fff3a6','#f2b705','#9a6a00'],p:['#ffffff','#bcd0f2','#4d6a96']}[t];const id='cg'+t+Math.random().toString(36).slice(2,6);
  return `<svg viewBox="0 0 40 40"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#${id})" stroke="${c[2]}" stroke-width="2.5"/><path d="M20 9l3.2 6.6 7.2 1-5.2 5 1.3 7.2L20 25.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="${c[2]}" opacity=".55"/></svg>`}
 let AC=null;
 function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880,1320]:[300,220];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.15,AC.currentTime+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.09+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.2)})}catch(e){}}
@@ -557,12 +600,12 @@ function pad(host,ch,mode,done){
 
 /* ---------- がめん きりかえ ---------- */
 let screen='home';
-function show(id,title){screen=id;document.documentElement.classList.toggle('kkm',KSCR.includes(id)||((id==='quiz'||id==='res')&&!!(Q&&Q.kk)));document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=title||'かんじ博士への道';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop()}
-function renderCoins(){if(document.documentElement.classList.contains('kkm')){const I=KK().items;$('#coins').innerHTML=`<span>🍙${I.rice}</span><span>🧃${I.juice}</span><span>🍬${I.candy||0}</span><span>🍰${I.cake||0}</span><span>🧹${I.broom}</span><span>💊${I.vita}</span>`;return}$('#coins').innerHTML=['b','s','g'].map(t=>`<span>${coinSVG(t)}${S.coins[t]}</span>`).join('')}
+function show(id,title){screen=id;document.documentElement.classList.toggle('kkm',KSCR.includes(id)||((id==='quiz'||id==='res')&&!!(Q&&Q.kk)));document.documentElement.classList.toggle('sea',S.mode==='u'&&(id==='home'||((id==='quiz'||id==='res')&&!!Q&&!Q.kk&&!Q.exam)));document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='top');$('#ttl').textContent=title||'まなび たんけん';$('#prog').style.display=id==='quiz'?'block':'none';window.scrollTo(0,0);renderCoins();if(id==='home')renderHome();else live.stop();if(id==='top')renderTop()}
+function renderCoins(){$('#coins').innerHTML=CT.map(t=>`<span>${coinSVG(t)}${S.coins[t]||0}</span>`).join('')}
 
 /* ---------- ホーム ---------- */
 function weekStart(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);d.setHours(0,0,0,0);return d}
-function renderHome(){if(screen!=='home')return;renderCoins();syncTitles();{const k=topTitle();$('#hbTitle').innerHTML=k<0?'🏅':badge(k);{const b=$('#goTitle');b.querySelector('.dot')?.remove();if(nextExam()>=0)b.insertAdjacentHTML('beforeend','<span class="dot">しけん</span>')}}const m=mastered();['m','u'].forEach(g=>{const n=W.filter(w=>w.g===g&&st(w.i)===2).length,t=GC(g);$('#mC'+g).textContent=`${n} / ${t}`;$('#mB'+g).style.width=(n/t*100)+'%'});document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mode||'m')));
+function renderHome(){if(screen!=='home')return;renderCoins();syncTitles();{const k=topTitle();$('#hbTitle').innerHTML=k<0?'🏅':badge(k);{const b=$('#goTitle');b.querySelector('.dot')?.remove();if(nextExam()>=0)b.insertAdjacentHTML('beforeend','<span class="dot">しけん</span>')}}const m=mastered();{const g=S.mode==='u'?'u':'m',n=W.filter(w=>w.g===g&&st(w.i)===2).length,t=GC(g);$('#mLab').textContent=GN[g]+' おぼえた';$('#mC').textContent=`${n} / ${t}`;$('#mB').style.width=(n/t*100)+'%';$('#goTitle').style.display=g==='m'?'':'none';$('#hnav').style.gridTemplateColumns=g==='m'?'':'repeat(2,minmax(0,1fr))'}
  const nb=5-m%5,ns=10-m%10;$('#nextCoin').textContent=m>=W.length?'ぜんぶ おぼえた！ すごい！':`あと ${nb}こ おぼえると ブロンズ、あと ${ns}こで シルバー、50こで ゴールド`;
  const ws=weekStart();const days=['月','火','水','木','金','土','日'];const done=new Set(S.log.map(l=>l.d));
  $('#week').innerHTML=days.map((d,i)=>{const x=new Date(ws);x.setDate(ws.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return`<span class="${done.has(k)?'on':''}">${d}</span>`}).join('');
@@ -580,7 +623,7 @@ async function heroBg(list){const bg=$('#heroBg');const key=list.map(s=>s.id).jo
 let Q=null;
 const fs=t=>{const n=[...t].length;return n<=2?'':`font-size:min(${Math.floor(84/n)}vw,${Math.floor(400/n)}px)`};
 function startQuiz(){const rev=[...new Set(S.queue)].filter(i=>st(i)!==2).slice(0,8);const fresh=[];const ok=w=>st(w.i)===0&&!rev.includes(w.i)&&!fresh.includes(w.i);const ord=S.mode==='mix'?['m','u']:[S.mode||'m'];for(let n=0;n<S.per;n++){const g=ord[n%ord.length];const w=W.find(x=>x.g===g&&ok(x))||W.find(x=>ord.includes(x.g)&&ok(x))||W.find(ok);if(!w)break;fresh.push(w.i)}
- if(!rev.length&&!fresh.length){show('quiz','もんだい');$('#qbox').innerHTML=`<div class="card" style="text-align:center"><p class="qtitle">ぜんぶ おぼえたよ！</p><p>あたらしい かんじが ふえるまで ガチャと ずかんで あそぼう。</p><button class="btn" data-go="gacha">ガチャへ</button></div>`;return}
+ if(!rev.length&&!fresh.length){show('quiz','もんだい');$('#qbox').innerHTML=`<div class="card" style="text-align:center"><p class="qtitle">ぜんぶ おぼえたよ！</p><p>あたらしい かんじが ふえるまで ガチャと ずかんで あそぼう。</p><button class="btn" data-go="gacha">ガチャポンへ</button></div>`;return}
  const tasks=[];rev.forEach(i=>tasks.push({t:'rin',i},{t:'blank',i}));fresh.forEach(i=>tasks.push({t:'intro',i},{t:'sel',i},{t:'trace',i}));
  Q={rev,fresh,tasks,pos:0,miss:{}};show('quiz',rev.length?'まえの ふくしゅう から':'きょうの もんだい');run()}
 function miss(i){Q.miss[i]=1}
@@ -634,11 +677,11 @@ function finish(){if(Q.kk)return finishKK();if(Q.one)return finishOne();if(Q.exa
  Q.fresh.forEach(i=>{S.it[i]={st:1};res.push({i,ok:!Q.miss[i],rev:0})});
  S.queue=[...new Set([...S.queue.filter(i=>st(i)!==2),...Q.fresh])];
  const m=mastered();const perfect=res.length>0&&res.every(x=>x.ok);const earn={b:perfect?3:2,s:0,g:0};const tb=Math.floor(m/5),ts=Math.floor(m/10),tg=Math.floor(m/50);earn.b+=Math.max(0,tb-S.award.b);earn.s+=Math.max(0,ts-S.award.s);earn.g+=Math.max(0,tg-S.award.g);S.award={b:Math.max(tb,S.award.b),s:Math.max(ts,S.award.s),g:Math.max(tg,S.award.g)};
- ['b','s','g'].forEach(t=>S.coins[t]+=earn[t]);S.log.push({d:today(),n:Q.fresh.length,r:Q.rev.length,ok:res.filter(x=>x.rev&&x.ok).length});S.last=today();save();
+ const gv=giveCoins(earn);S.log.push({d:today(),n:Q.fresh.length,r:Q.rev.length,ok:res.filter(x=>x.rev&&x.ok).length});S.last=today();save();
  const newT=nextExam();
  $('#prog i').style.width='100%';show('res','けっか');
- const got=['b','s','g'].filter(t=>earn[t]).map((t,j)=>`<div style="animation-delay:${j*.25}s">${coinSVG(t)}${TIER[t]} ×${earn[t]}</div>`).join('');
- $('#rbox').innerHTML=`<div class="card res"><p class="qtitle" style="text-align:center">おつかれさま！</p>${m>before?`<p style="text-align:center;font-weight:900;color:var(--ok)">あたらしく ${m-before}こ おぼえた！（ぜんぶで ${m}こ）</p>`:''}<ul>${res.map(x=>`<li><span class="k" style="font-size:24px">${W[x.i].w}</span><span class="mute">${x.rev?'ふくしゅう':'あたらしい'}</span><span class="${x.ok?'o':'x'}">${x.ok?(x.rev?'おぼえた！':'○'):'もういちど'}</span></li>`).join('')}</ul></div>${newT>=0?`<div class="card" style="margin-top:16px;text-align:center;border-color:var(--sun2)"><div class="tget">${badge(newT,true)}<b>しょうごう しけんが うけられるよ！</b><span class="mute">「${tname(TT[newT])}」の しけん（★${stars(newT)+1}）</span></div><button class="btn" id="goExam">しけんを うける</button></div>`:''}<p class="qtitle" style="text-align:center;margin-top:18px">コイン ゲット！${perfect?'<br><span style="font-size:15px;color:var(--ok)">ぜんもん せいかい ボーナス +1まい</span>':''}</p><div class="earn">${got}</div><p class="mute" style="text-align:center">さいごまで やると ブロンズ2まい、ぜんもん せいかいなら もう1まい！ おぼえた かずで さらに もらえるよ。</p><div class="row"><button class="btn g" data-go="home">ホーム</button><button class="btn" data-go="gacha">ガチャへ</button></div>`}
+ const got=coinRow(gv.got);
+ $('#rbox').innerHTML=`<div class="card res"><p class="qtitle" style="text-align:center">おつかれさま！</p>${m>before?`<p style="text-align:center;font-weight:900;color:var(--ok)">あたらしく ${m-before}こ おぼえた！（ぜんぶで ${m}こ）</p>`:''}<ul>${res.map(x=>`<li><span class="k" style="font-size:24px">${W[x.i].w}</span><span class="mute">${x.rev?'ふくしゅう':'あたらしい'}</span><span class="${x.ok?'o':'x'}">${x.ok?(x.rev?'おぼえた！':'○'):'もういちど'}</span></li>`).join('')}</ul></div>${newT>=0?`<div class="card" style="margin-top:16px;text-align:center;border-color:var(--sun2)"><div class="tget">${badge(newT,true)}<b>しょうごう しけんが うけられるよ！</b><span class="mute">「${tname(TT[newT])}」の しけん（★${stars(newT)+1}）</span></div><button class="btn" id="goExam">しけんを うける</button></div>`:''}<p class="qtitle" style="text-align:center;margin-top:18px">コイン ゲット！${perfect?'<br><span style="font-size:15px;color:var(--ok)">ぜんもん せいかい ボーナス +1まい</span>':''}</p><div class="earn">${got}</div>${gv.full?fullMsg:''}<p class="mute" style="text-align:center">さいごまで やると ブロンズ2まい、ぜんもん せいかいなら もう1まい！ おぼえた かずで さらに もらえるよ。</p><div class="row"><button class="btn g" data-go="home">もどる</button><button class="btn" data-go="gacha">ガチャポンへ</button></div>`}
  {const ge=$('#goExam');if(ge)ge.onclick=()=>startExam(newT)}
 
 /* ---------- しょうごう ---------- */
@@ -666,12 +709,13 @@ function startExam(i){const st=stars(i)+1,n=examN(i);const pool=shuf(W.filter(w=
  const pick=pool.slice(0,n);const nw=Math.ceil(n*0.6);const tasks=[...pick.slice(0,nw).map(i=>({t:'blank',i})),...pick.slice(nw).map(i=>({t:'rin',i}))];
  Q={rev:[],fresh:[],tasks,pos:0,miss:{},exam:{i,star:st,words:pick}};show('quiz','しょうごう しけん');run()}
 function finishExam(){const {i,star,words}=Q.exam,bad=words.filter(x=>Q.miss[x]);const ok=bad.length===0;
- if(ok){S.exam[i]=star;if(star>=3)S.titles[i]=today()}else bad.forEach(x=>demote(x));save();
+ let plat=null;if(ok){S.exam[i]=star;if(star>=3){S.titles[i]=today();plat=giveCoins({p:1})}}else bad.forEach(x=>demote(x));save();
  $('#prog i').style.width='100%';show('res','しけん けっか');const got=ok&&star>=3;
  const st3=[1,2,3].map(k=>`<span class="xs ${k<=stars(i)?'on':''} ${ok&&k===star?'pop':''}">★</span>`).join('');
  $('#rbox').innerHTML=`<div class="card res" style="text-align:center"><p class="qtitle">${got?'しょうごう ゲット！':ok?'ごうかく！':'おしい！'}</p>
  <div class="tget">${badge(i,!got)}<b>${got?tname(TT[i]):tname(TT[i])+' しけん'}</b></div><div class="xstars">${st3}</div>
  <p class="mute">${got?TT[i].d:ok?`星が ${star}こ ひかった！ あと ${3-star}こで しょうごう`:`${words.length}もん中 ${words.length-bad.length}もん せいかい。ぜんぶ せいかいで 星が ひかるよ`}</p>
+ ${plat?`<p class="qtitle" style="margin:8px 0 0;font-size:18px">プラチナコイン ゲット！</p><div class="earn">${coinRow(plat.got)}</div>${plat.full?fullMsg:'<p class="mute">ガチャポンで まわすと キラキラの レアたまごが でるよ</p>'}`:''}
  ${bad.length?`<p class="mute">まちがえた かんじ：<b class="k" style="font-size:20px">${bad.map(x=>W[x].w).join('　')}</b><br>ふくしゅうに もどしたよ。おぼえなおしたら また チャレンジ！</p>`:''}</div>
  <div class="row" style="margin-top:14px"><button class="btn g" data-go="title">しょうごうへ</button>${!got&&canExam(i)?`<button class="btn" id="exAgain">${ok?'つぎの しけん':'もういちど'}</button>`:'<button class="btn" data-go="home">ホーム</button>'}</div>`;
  const ea=$('#exAgain');if(ea)ea.onclick=()=>startExam(i)}
@@ -704,12 +748,27 @@ function renderTitle(fresh=[]){syncTitles();const n=mushiN(),k=topTitle(),ex=nex
 const K1=JSON.parse(document.getElementById('k1data').textContent),K2=JSON.parse(document.getElementById('k2data').textContent),K3=JSON.parse(document.getElementById('k3data').textContent);
 const KI={...K1.items,...K2.items,...K3.items};
 const GR={10:{d:K1,key:'st',cert:'cert',lab:'10級',yr:'1年生',n:80},9:{d:K2,key:'st9',cert:'cert9',lab:'9級',yr:'2年生',n:160},8:{d:K3,key:'st8',cert:'cert8',lab:'8級',yr:'3年生',n:200}};const GL=[10,9,8];
-const PETS=['piko','moko','yura'];
+const PETS=['piko','moko','yura'],RARE_SP=['gabu']; // レアたまごの キャラは これから（いまは がぶ が うまれる）
+/* しいくの アイテム（ぜんぶ ガチャポンで でる）。c：food ごはん／snack おやつ（たべると ごみが でる）／med くすり／clean そうじ */
+const ITEMS={
+ rice:{n:'おにぎり',ic:'🍙',c:'food',d:'おなかが いっぱいに なるよ'},pan:{n:'パン',ic:'🍞',c:'food',d:'おなかが ふくれて すこし うれしい'},niku:{n:'おにく',ic:'🍖',c:'food',d:'おなかが ものすごく いっぱいに なるよ'},
+ candy:{n:'あめ',ic:'🍬',c:'snack',d:'きげんが よくなる。ごみが でるよ'},juice:{n:'ジュース',ic:'🧃',c:'snack',d:'きげんが よくなる。ごみが でるよ'},cookie:{n:'クッキー',ic:'🍪',c:'snack',d:'きげんが よくなる。ごみが でるよ'},cake:{n:'ケーキ',ic:'🍰',c:'snack',d:'きげんが とても よくなる。ごみが でるよ'},
+ vita:{n:'くすり',ic:'💊',c:'med',d:'びょうきが ぜんぶ なおる。げんき いっぱい'},eiyo:{n:'えいようざい',ic:'🧪',c:'med',d:'びょうきが はんぶん なおる。おなかも すこし ふくれる'},mask:{n:'マスク',ic:'😷',c:'med',d:'びょうきが 3ぶんの1 なおる。1日 マスクを つけるよ'},
+ flush:{n:'トイレ',ic:'🚽',c:'clean',d:'うんちを 水で ながすよ'},broom:{n:'ほうき',ic:'🧹',c:'clean',d:'おやつの ごみを すてるよ'}};
+const CATS=[['food','ごはん'],['snack','おやつ'],['med','くすり'],['clean','そうじ']],CATN=Object.fromEntries(CATS),IMAX=9;
+const GOMI=c=>`<svg viewBox="0 0 30 30"><path d="M4 19l3-10 8-4 8 4 4 9-5 8-10 1-6-4z" fill="${c}" stroke="#2b3a67" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l6 5 7-4M12 25l3-8M6 19l9-2" fill="none" stroke="#2b3a67" stroke-width="1.3" opacity=".55"/></svg>`;
+function eggArt(e){return e.r?`<div class="eggv rare">${RARE_EGG}<i style="left:4%;top:16%">✦</i><i style="left:80%;top:6%;animation-delay:.5s">✦</i><i style="left:86%;top:56%;animation-delay:1s">✦</i><i style="left:0;top:62%;animation-delay:1.4s">✦</i></div>`:`<div class="eggv">${EGG[e.sp]}</div>`}
 const AGE=[0,1,3,6,12],LIFE=18;   // ようじ1日・こども3日・おとな6日・おとしより12日・18日で てんし
+/* さんすう・ちずからの おみやげ（コイン）。むかしの おみやげ（アイテム）も うけとる */
 function takeGift(){let g;try{g=JSON.parse(localStorage.getItem('pet_inbox')||'null')}catch(e){g=null}if(!g)return false;try{localStorage.removeItem('pet_inbox')}catch(e){}
- const k=KK(),IC={rice:'🍙',juice:'🧃',candy:'🍬',cake:'🍰',broom:'🧹',vita:'💊'};let t=[];for(const x in IC)if(g[x]>0){k.items[x]=(k.items[x]||0)+g[x];t.push(IC[x]+'×'+g[x])}if(!t.length)return false;save();
- const d=document.createElement('div');d.textContent='🎁 さんすう タワーから おみやげが とどいたよ！ '+t.join(' ');d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);z-index:99;background:#fff7d6;color:#3b2b00;border:3px solid #ffc928;border-radius:16px;padding:10px 14px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);width:min(92vw,420px);text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4200);return true}
-function KK(){S.kk=S.kk||{};const k=S.kk;k.st=k.st||{};k.st9=k.st9||{};k.st8=k.st8||{};k.g=k.g||10;k.stars=k.stars||0;k.items=k.items||{rice:1,juice:0,broom:0};k.items.vita=k.items.vita||0;k.items.candy=k.items.candy||0;k.items.cake=k.items.cake||0;k.eggs=k.eggs||[];k.album=k.album||[];k.off=k.off||0;return k}
+ const k=KK(),c={},t=[];CT.forEach(x=>{if(g[x]>0)c[x]=g[x]});const gv=giveCoins(c);CT.forEach(x=>{if(gv.got[x])t.push(TIER[x]+'×'+gv.got[x])});
+ for(const x in g){const id=x==='broom'?'flush':x;if(ITEMS[id]&&g[x]>0){k.items[id]=(k.items[id]||0)+g[x];t.push(ITEMS[id].ic+'×'+g[x])}}
+ if(!t.length)return false;save();
+ const d=document.createElement('div');d.textContent='🎁 さんすう・ちずから コインが とどいたよ！ '+t.join(' ');d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);z-index:99;background:#fff7d6;color:#3b2b00;border:3px solid #ffc928;border-radius:16px;padding:10px 14px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);width:min(92vw,420px);text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4200);return true}
+function KK(){S.kk=S.kk||{};const k=S.kk;k.st=k.st||{};k.st9=k.st9||{};k.st8=k.st8||{};k.g=k.g||10;k.stars=k.stars||0;k.items=k.items||{rice:1};
+ if(!k.iv){k.items.flush=(k.items.flush||0)+(k.items.broom||0);k.items.broom=0;k.iv=2} // むかしの 🧹（うんちを ながす）は 🚽トイレに
+ for(const x in ITEMS)k.items[x]=k.items[x]||0;
+ k.eggs=(k.eggs||[]).map(e=>typeof e==='string'?{sp:e}:e);k.album=k.album||[];k.off=k.off||0;return k}
 const know=()=>Date.now()+KK().off;
 const kday=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const gst=g=>KK()[GR[g].key];
@@ -727,122 +786,149 @@ function startKK(type,s,g=10){let chars,ns;const D=GR[g].d;
  else if(type==='mock'){chars=shuf([...D.stages.join('')]).slice(0,24);ns=[12,12,6]}
  else{const op=GL.map(G=>GR[G].d.stages.filter((_,i)=>stageOpen(i,G)).join('')).join('');chars=shuf([...op]).slice(0,6);ns=[3,3,1]}
  Q={rev:[],fresh:[],tasks:kkTasks(chars,...ns),pos:0,miss:{},kk:{type,s,g}};show('quiz','かんけん');run()}
-function nextEggSp(){const k=KK(),cur=(k.pet||{}).sp,last=k.eggs[k.eggs.length-1];const c=PETS.filter(x=>x!==cur&&x!==last);return(c.length?c:PETS)[Math.random()*(c.length||PETS.length)|0]}
+function nextEggSp(){const k=KK(),cur=(k.pet||{}).sp,last=(k.eggs[k.eggs.length-1]||{}).sp;const c=PETS.filter(x=>x!==cur&&x!==last);return(c.length?c:PETS)[Math.random()*(c.length||PETS.length)|0]}
+/* かんけんの ごほうびは コイン。⭐5こで ゴールド、もぎしけん ごうかくで プラチナ */
 function finishKK(){const k=KK(),{type,s,g}=Q.kk,G=GR[g||10],ST=k[G.key],tot=Q.tasks.length,bad=Object.keys(Q.miss).length,sc=tot-bad,pass=sc/tot>=.8,perfect=!bad;
- const got={rice:1,broom:1,juice:perfect?1:0,candy:type==='stage'&&pass?1:0,vita:g<=9&&type!=='prac'&&pass?1:0};Object.keys(got).forEach(x=>k.items[x]=(k.items[x]||0)+got[x]);
- let star=false,egg=null,cert=false,unlock=false;
+ const earn={b:type==='prac'?1:pass?2:1,s:type!=='prac'&&perfect?1:0,g:0,p:0};
+ let star=false,cert=false,unlock=false;
  if(type==='stage'&&pass){const r=ST[s]=ST[s]||{};if(!r.clear){r.clear=1;unlock=s+1<G.d.stages.length}r.best=Math.max(r.best||0,sc);
-  if(r.day!==kday(know())){r.day=kday(know());k.stars++;star=true;if(k.stars%5===0){egg=nextEggSp();k.eggs.push(egg)}}}
- if(type==='mock'&&pass&&!k[G.cert]){k[G.cert]=kday(know());cert=true;egg=g<=9?nextEggSp():'gabu';k.eggs.push(egg)}
- if(egg){const c=cert?2:1;k.items.cake=(k.items.cake||0)+c;got.cake=(got.cake||0)+c} // たまごの ときは ケーキも
- save();$('#prog i').style.width='100%';show('res','かんけん けっか');
- const IT={rice:'🍙 おにぎり',juice:'🧃 ジュース',candy:'🍬 キャンディー',cake:'🍰 ケーキ',broom:'🧹 おそうじ',vita:'💊 くすり'};
+  if(r.day!==kday(know())){r.day=kday(know());k.stars++;star=true;if(k.stars%5===0)earn.g++}}
+ if(type==='mock'&&pass&&!k[G.cert]){k[G.cert]=kday(know());cert=true;earn.p++;earn.g++}
+ const gv=giveCoins(earn);save();$('#prog i').style.width='100%';show('res','かんけん けっか');
  $('#rbox').innerHTML=`<div class="card res kres" style="text-align:center"><p class="qtitle">${type==='prac'?'れんしゅう おわり！':pass?'ごうかく！':'おしい！'}</p>
  <p style="font-size:22px;font-weight:900;margin:4px 0">${tot}もん中 ${sc}もん せいかい</p>
- ${type==='prac'?`<p class="mute">れんしゅうは ごはん・おそうじが もらえるよ。つぎの ステージを ひらくには「▶ ステージに ちょうせん」で 10もん中 8もん いじょう せいかいしてね</p>`:''}${type!=='prac'?`<p class="mute">${pass?'':'8わり（'+Math.ceil(tot*.8)+'もん）いじょう せいかいで ごうかく。'}${type==='stage'&&pass&&!star?'きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう':''}</p>`:''}
- ${star?`<p style="font-size:44px;margin:0;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)">⭐</p><p class="mute">⭐ ゲット！ たまごまで ${k.stars%5?k.stars%5:5}/5</p>`:''}
+ ${type==='prac'?`<p class="mute">つぎの ステージを ひらくには「▶ ステージに ちょうせん」で 10もん中 8もん いじょう せいかいしてね</p>`:''}${type!=='prac'?`<p class="mute">${pass?'':'8わり（'+Math.ceil(tot*.8)+'もん）いじょう せいかいで ごうかく。'}${type==='stage'&&pass&&!star?'きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう':''}</p>`:''}
+ ${star?`<p style="font-size:44px;margin:0;animation:tpop .9s cubic-bezier(.3,1.6,.5,1)">⭐</p><p class="mute">⭐ ゲット！ ゴールドコインまで ${k.stars%5?k.stars%5:5}/5</p>`:''}
  ${unlock?`<p style="font-weight:900;color:var(--ok)">${G.lab} ステージ ${s+2} が ひらいた！</p>`:''}
- ${egg?`<div class="eggpop">${EGG[egg]}</div><p style="font-weight:900">たまご ゲット！ しいくで おこう</p>`:''}
- ${cert?`<p style="font-weight:900;color:#b8892a">🏆 ${G.lab} もぎしけん ごうかく！ メダルと とくべつな たまごを もらったよ</p>`:''}
- <p class="mute" style="margin-top:10px">もらった もの：${Object.keys(got).filter(x=>got[x]).map(x=>IT[x]+'×'+got[x]).join('　')}</p></div>
- <div class="row" style="margin-top:14px">${type==='stage'&&!pass?`<button class="btn g" id="kAgain">もういちど</button>`:`<button class="btn g" data-go="kk">かんけんへ</button>`}<button class="btn" data-go="kroom">しいくへ</button></div>`;
+ ${cert?`<p style="font-weight:900;color:#b8892a">🏆 ${G.lab} もぎしけん ごうかく！ メダルと プラチナコインを もらったよ<br><span style="font-size:14px">プラチナで ガチャポンを まわすと キラキラの たまごが でるよ</span></p>`:''}
+ <p class="qtitle" style="margin:10px 0 0;font-size:18px">コイン ゲット！</p><div class="earn">${coinRow(gv.got)}</div>${gv.full?fullMsg:''}</div>
+ <div class="row" style="margin-top:14px">${type==='stage'&&!pass?`<button class="btn g" id="kAgain">もういちど</button>`:`<button class="btn g" data-go="kk">かんけんへ</button>`}<button class="btn" data-go="gacha">ガチャポンへ</button></div>`;
  const a=$('#kAgain');if(a)a.onclick=()=>startKK('stage',s,g)}
 
 /* そだつ・へる（アプリを ひらいた ときに 前回からの 時間で 計算） */
 function seen(sp,st){const k=KK();k.seen=k.seen||{};k.seen[sp]=Math.max(k.seen[sp]??-1,st)}
 function petTick(){const k=KK(),p=k.pet;if(!p)return;const now=know();
- if(p.egg){if(kday(now)>p.placed){k.pet={sp:p.sp,stage:0,born:now,t:now,hunger:70,clean:100,mood:80,news:'hatch',poops:0,nextPoop:nextPoopAt(now)};seen(p.sp,0)}save();return}
+ if(p.egg){if(kday(now)>p.placed){k.pet={sp:p.sp,stage:0,born:now,t:now,hunger:70,clean:100,mood:80,news:'hatch',poops:0,trash:0,nextPoop:nextPoopAt(now),...(p.r?{rare:1}:{})};seen(p.sp,0)}save();return}
  if(p.dead)return;
  if(p.poops===undefined){p.poops=Math.min(4,Math.floor((100-(p.clean??100))/34));p.nextPoop=nextPoopAt(now)}
- const h=(now-p.t)/36e5;if(h>0){p.hunger=Math.max(0,p.hunger-h*100/72);p.mood=Math.max(0,p.mood-h*100/48*(1+p.poops*.25)*(p.sick?2:1));p.t=now}
+ p.trash=p.trash||0;if(p.sick&&p.ill==null)p.ill=100; // びょうきの つよさ（100＝いちばん つよい）
+ if(p.mask&&p.mask<=now)delete p.mask; // マスクは 1日で きえる
+ const h=(now-p.t)/36e5;if(h>0){p.hunger=Math.max(0,p.hunger-h*100/72);p.mood=Math.max(0,p.mood-h*100/48*(1+p.poops*.25+p.trash*.15)*(p.sick?2:1));p.t=now}
  // トイレ：おきている 7じ〜20じに 1日 3〜5かい
  while(p.nextPoop<=now){p.poops=Math.min(5,p.poops+1);if(p.poops>=3&&!p.dirty)p.dirty=p.nextPoop;p.nextPoop=nextPoopAt(p.nextPoop)}
- if(p.poops<3)delete p.dirty;p.clean=Math.max(0,100-p.poops*25);
+ if(p.poops<3)delete p.dirty;p.clean=Math.max(0,100-p.poops*25-p.trash*12);
  // びょうき：うんちが 3こ いじょうで 3じかん、または おなかが ぺこぺこ
- if(!p.sick&&((p.dirty&&now-p.dirty>=3*36e5)||p.hunger<20))p.sick=now;
- if(p.sick&&!p.dirty&&p.hunger>=50&&now-p.sick>=24*36e5)delete p.sick; // きれいで おなかいっぱいなら 1日で なおる
+ if(!p.sick&&((p.dirty&&now-p.dirty>=3*36e5)||p.hunger<20)){p.sick=now;p.ill=100}
+ if(p.sick&&!p.dirty&&p.hunger>=50&&now-p.sick>=24*36e5){delete p.sick;delete p.ill} // きれいで おなかいっぱいなら 1日で なおる
  const days=(now-p.born)/864e5;
  if(p.hunger<=0){p.reached=p.stage;p.dead='starve';p.stage=5;seen(p.sp,5);p.days=Math.floor(days);save();return}
  if(days>=LIFE){p.reached=4;p.dead='old';p.stage=5;seen(p.sp,5);p.days=Math.floor(days);save();return}
  let st=0;AGE.forEach((a,i)=>{if(days>=a)st=i});if(st>p.stage){p.stage=st;p.news='evo'}seen(p.sp,p.stage);save()}
 function nextPoopAt(t){let n=t+(2.6+Math.random()*1.8)*36e5;const d=new Date(n),hr=d.getHours();if(hr>=20||hr<7){if(hr>=20)d.setDate(d.getDate()+1);d.setHours(7,0,0,0);n=d.getTime()+Math.random()*90*6e4}return n}
 let kMood=null,kMoodT=0,kTap=0,kTimer=0,kBusy=false,kSayO=null;const kShown={};const KSCR=['kk','kroom','ktitle','kzukan'];
-function kRefresh(){if(kBusy)return;if(screen==='kk')renderKKHome();if(screen==='kroom')renderRoom('k')}
+function kRefresh(){if(kBusy)return;if(screen==='top')renderTop();if(screen==='kroom')renderRoom('k')}
 function kHappy(ms=2600){kMood='happy';kMoodT=Date.now()+ms;kRefresh();setTimeout(kRefresh,ms+50)}
-/* へやの え（pre='k' しいくページ / 'kh' かんけんホームの ちいさい へや） */
+/* へやの え（pre='k' しいくページ / 'kh' トップの ちいさい へや） */
 function roomView(pre){petTick();const k=KK(),p=k.pet,$$=id=>$('#'+pre+id);
  const bar=(ic,v,c)=>`<div class="km"><span>${ic}</span><i><b style="width:${Math.round(v)}%;background:${v<30?'#e0463b':c}"></b></i></div>`;
  const alive=p&&!p.egg&&!p.dead;
  $$('Met').innerHTML=alive?bar('🍙',p.hunger,'#ff9a3c')+bar('😊',p.mood,'#ffc928')+bar('✨',p.clean,'#4aa8e0'):'';
- let art='',cls='egg',say='',poop=0;
- if(!p){art=k.eggs.length?EGG[k.eggs[0]]:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="30" ry="8" fill="#a5d48a" stroke="#2b3a67" stroke-width="3"/><path d="M26 78q24 -14 48 0" fill="none" stroke="#7aa04a" stroke-width="3"/></svg>`;say=k.eggs.length?'たまごを おいてね！':'ステージで ⭐を 5こ あつめると たまごが もらえるよ'}
- else if(p.egg){art=EGG[p.sp];say='あしたに なったら うまれるよ'}
+ let art='',cls='egg',say='',poop=0,trash=0;
+ if(!p){art=k.eggs.length?eggArt(k.eggs[0]):`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="30" ry="8" fill="#a5d48a" stroke="#2b3a67" stroke-width="3"/><path d="M26 78q24 -14 48 0" fill="none" stroke="#7aa04a" stroke-width="3"/></svg>`;say=k.eggs.length?'たまごを おいてね！':'ガチャポンで たまごを あてよう！'}
+ else if(p.egg){art=eggArt(p);say=p.r?'キラキラ… あしたに なったら うまれるよ':'あしたに なったら うまれるよ'}
  else if(p.dead){art=drawPet(p.sp,5,'normal');cls='heaven';say=p.dead==='old'?'たのしかったよ。ありがとう！':'おなかが すいて… てんごくへ いっちゃった'}
- else{const hr=new Date(know()).getHours(),night=hr>=20||hr<7;poop=p.poops||0;
-  let mood='normal';if(kMood&&Date.now()<kMoodT)mood=kMood;else if(p.sick)mood='sick';else if(night)mood='sleep';else if(p.hunger<30||p.mood<25)mood='sad';else if(poop>=2)mood='angry';
-  cls={normal:'walk',happy:'jump',sleep:'sleep',sad:'sad',angry:'angry',sick:'sad'}[mood];art=drawPet(p.sp,p.stage,mood);
-  say=mood==='sick'?'ぐあいが わるい… 💊が ほしい':mood==='sleep'?'すやすや…':mood==='sad'?(p.hunger<30?'おなか すいた…':'あそんでよ…'):mood==='angry'?'くさい！ おそうじ して！':mood==='happy'?'うれしい！':PET[p.sp].say[p.stage];
+ else{const hr=new Date(know()).getHours(),night=hr>=20||hr<7;poop=p.poops||0;trash=p.trash||0;
+  let mood='normal';if(kMood&&Date.now()<kMoodT)mood=kMood;else if(p.sick)mood='sick';else if(night)mood='sleep';else if(p.hunger<30||p.mood<25)mood='sad';else if(poop>=2||trash>=3)mood='angry';
+  cls={normal:'walk',happy:'jump',sleep:'sleep',sad:'sad',angry:'angry',sick:'sad'}[mood];art=drawPet(p.sp,p.stage,mood,{mask:p.mask>know()});
+  say=mood==='sick'?'ぐあいが わるい… くすりが ほしい':mood==='sleep'?'すやすや…':mood==='sad'?(p.hunger<30?'おなか すいた…':'あそんでよ…'):mood==='angry'?(poop>=2?'くさい！ トイレを ながして！':'ごみが いっぱい！ ほうきで すてて！'):mood==='happy'?'うれしい！':PET[p.sp].say[p.stage];
   if(p.news){const f=$$('Flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');cls='evo';say=p.news==='hatch'?`うまれた！ ${PET[p.sp].n}だよ`:`おっ！？ ${STAGE[p.stage]}に なった！`;delete p.news;save();setTimeout(kRefresh,2400)}}
  const prevP=kShown[pre];kShown[pre]=poop;const fresh=prevP!=null&&poop>prevP;
  if(fresh&&alive&&!(kMood&&Date.now()<kMoodT)){say='ぷりっ！ うんち したよ';}
  if(kSayO&&Date.now()<kSayO.t&&alive)say=kSayO.s;
- $$('Poop').innerHTML=Array.from({length:poop},(_,i)=>`<span class="poop${fresh&&i>=prevP?' new':''}" style="left:${[4,15,26,72,83].at(i)}%">💩</span>`).join('');
- $$('Art').innerHTML=art;$$('Pet').className='kpet '+cls;$$('Say').textContent=say;$$('Room').className='kroom'+(pre==='kh'?' mini':'')+(cls==='sleep'?' night':cls==='heaven'?' sky':'');
+ $$('Poop').innerHTML=Array.from({length:poop},(_,i)=>`<span class="poop${fresh&&i>=prevP?' new':''}" style="left:${[4,15,26,72,83].at(i)}%">💩</span>`).join('')+Array.from({length:trash},(_,i)=>`<span class="gomi" style="left:${[37,60,48,91][i]}%">${GOMI(['#ffd6e8','#fff3b0','#d7ecff','#e3e3e3'][i])}</span>`).join('');
+ $$('Art').innerHTML=art;$$('Pet').className='kpet '+cls+(p&&p.rare&&!p.egg?' rare':'');$$('Say').textContent=say;$$('Room').className='kroom'+(pre==='kh'?' mini':'')+(cls==='sleep'?' night':cls==='heaven'?' sky':'');
  return{k,p,alive}}
 /* たべもの（5かいで たべおわる）：i=0 まるごと … 4 さいごの ひとくち、5 たべおわり */
 function foodSVG(kind,i){const O='#2b3a67',id='fm'+kind;
- const B={rice:[[72,30,15],[50,20,17],[28,42,18],[66,56,20]],candy:[[78,50,12],[64,38,13],[62,62,13],[46,50,14]],cake:[[16,60,13],[32,56,14],[50,54,15],[64,58,15]]};
+ const B={rice:[[72,30,15],[50,20,17],[28,42,18],[66,56,20]],candy:[[78,50,12],[64,38,13],[62,62,13],[46,50,14]],cake:[[16,60,13],[32,56,14],[50,54,15],[64,58,15]],pan:[[86,50,14],[72,36,14],[84,70,15],[64,58,17]],niku:[[78,40,12],[76,62,13],[60,34,13],[58,62,15]],cookie:[[80,38,13],[82,62,13],[64,28,13],[62,72,15]]};
+ const CR={rice:'#fff',cake:'#ffe7b3',candy:'#ff9ec4',pan:'#f2b45c',niku:'#c0623a',cookie:'#e0a85a'};
  const bites=(B[kind]||[]).slice(0,Math.min(i,4)).map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#000"/>`).join('');
  const crumbs=c=>`<g fill="${c}" stroke="${O}" stroke-width="1"><ellipse cx="34" cy="86" rx="3" ry="2"/><ellipse cx="52" cy="89" rx="2.5" ry="1.8"/><ellipse cx="66" cy="85" rx="2" ry="1.5"/></g>`;
  if(kind==='juice'){const lv=[56,46,36,26,16,0].at(i),y=86-lv;return`<svg viewBox="0 0 100 100"><path d="M60 10l-6 22" stroke="#ff6b8b" stroke-width="5" stroke-linecap="round"/><path d="M30 30h40l-5 56h-30z" fill="#fff" fill-opacity=".7" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><clipPath id="jc"><path d="M30 30h40l-5 56h-30z"/></clipPath><rect x="28" y="${y}" width="44" height="${lv+2}" fill="#ffa53a" clip-path="url(#jc)"/>${lv?`<path d="M${33+(30-y+30)*0} ${y}h34" stroke="#ffcf8a" stroke-width="2" clip-path="url(#jc)"/>`:''}</svg>`}
- if(i>=5)return`<svg viewBox="0 0 100 100">${crumbs(kind==='rice'?'#fff':kind==='cake'?'#ffe7b3':'#ff9ec4')}</svg>`;
+ if(i>=5)return`<svg viewBox="0 0 100 100">${crumbs(CR[kind]||'#fff')}</svg>`;
  const art={rice:`<path d="M50 12C58 12 88 62 88 72C88 84 78 88 50 88C22 88 12 84 12 72C12 62 42 12 50 12Z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M33 62h34v26h-34z" fill="#1f3b2d" stroke="${O}" stroke-width="2"/><circle cx="50" cy="44" r="6" fill="#e8546f" stroke="${O}" stroke-width="2"/>`,
   candy:`<path d="M30 50l-18-14v28z" fill="#ffd23f" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M70 50l18-14v28z" fill="#ffd23f" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="21" fill="#ff7eb6" stroke="${O}" stroke-width="3"/><path d="M36 38q14 8 6 26M50 30q12 12 2 40M62 34q8 12 -2 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  pan:`<path d="M12 72C8 44 26 28 50 28S92 44 88 72Z" fill="#e8a24a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="62" width="76" height="20" rx="5" fill="#ffe3b0" stroke="${O}" stroke-width="3"/><path d="M34 40q4 6 2 14M50 36q4 6 2 14M66 40q4 6 2 14" fill="none" stroke="#b86a1e" stroke-width="3" stroke-linecap="round"/>`,
+  niku:`<path d="M8 46a7 7 0 1 1 10 -6l8 4M8 54a7 7 0 1 0 10 6l8 -4" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="44" width="16" height="12" rx="4" fill="#fff" stroke="${O}" stroke-width="3"/><ellipse cx="58" cy="50" rx="32" ry="26" fill="#c0623a" stroke="${O}" stroke-width="3"/><path d="M42 36q10 -6 22 -2" fill="none" stroke="#f0a070" stroke-width="5" stroke-linecap="round"/>`,
+  cookie:`<circle cx="50" cy="50" r="34" fill="#e0a85a" stroke="${O}" stroke-width="3"/><g fill="#5a3418"><circle cx="38" cy="38" r="4.5"/><circle cx="60" cy="34" r="3.5"/><circle cx="64" cy="58" r="5"/><circle cx="40" cy="62" r="4"/><circle cx="52" cy="48" r="3"/></g>`,
   cake:`<path d="M12 80L88 80L88 46L12 66Z" fill="#ffe7b3" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M12 72L88 64L88 56L12 70Z" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M12 66L88 46L88 40L12 61Z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M76 42c-6 -14 12 -14 8 0c-1 4 -6 6 -8 0z" fill="#e8546f" stroke="${O}" stroke-width="2"/><path d="M78 31l2 -5l3 4" fill="none" stroke="#3a9b4a" stroke-width="2"/>`}[kind];
- return`<svg viewBox="0 0 100 100"><mask id="${id}"><rect width="100" height="100" fill="#fff"/>${bites}</mask><g mask="url(#${id})">${art}</g>${i>0?crumbs(kind==='rice'?'#fff':kind==='cake'?'#ffe7b3':'#ff9ec4'):''}</svg>`}
+ return`<svg viewBox="0 0 100 100"><mask id="${id}"><rect width="100" height="100" fill="#fff"/>${bites}</mask><g mask="url(#${id})">${art}</g>${i>0?crumbs(CR[kind]||'#fff'):''}</svg>`}
 function feedAnim(kind){const room=$('#kRoom'),k=KK(),p=k.pet;if(!room||!p)return;kBusy=true;
  const f=document.createElement('div');f.className='kfood in';room.appendChild(f);$('#kPet').className='kpet eating';
- const first={rice:'おにぎりだ！ いただきます',juice:'ジュースだ！',candy:'キャンディーだ！',cake:'ケーキだ〜！'}[kind],chew=kind==='juice'?'ごくごく…':'もぐもぐ…',done=kind==='juice'?'ぷはー！ おいしい！':'ごちそうさま！';
+ const first={rice:'おにぎりだ！ いただきます',pan:'パンだ！ いただきます',niku:'おにくだ〜！',juice:'ジュースだ！',candy:'あめだ！',cookie:'クッキーだ！',cake:'ケーキだ〜！'}[kind],chew=kind==='juice'?'ごくごく…':'もぐもぐ…',done=kind==='juice'?'ぷはー！ おいしい！':'ごちそうさま！';
  let i=0;const draw=()=>{f.innerHTML=foodSVG(kind,i);$('#kArt').innerHTML=drawPet(p.sp,p.stage,i===0?'happy':i%2?'eat':'eat2');$('#kSay').textContent=i===0?first:i<5?chew:done};
- draw();const step=()=>{i++;draw();if(i<5)setTimeout(step,650);else setTimeout(()=>{f.remove();kBusy=false;kSayO={s:done,t:Date.now()+1800};kHappy(2200)},800)};setTimeout(step,900)}
+ draw();const step=()=>{i++;draw();if(i<5)setTimeout(step,650);else setTimeout(()=>{f.remove();kBusy=false;kSayO={s:ITEMS[kind].c==='snack'?done+'（ごみが でたよ）':done,t:Date.now()+2200};kHappy(2200)},800)};setTimeout(step,900)}
+/* ほうき：右から 左へ はいて ごみを すてる */
+function sweepAnim(apply){const room=$('#kRoom');kBusy=true;$('#kSay').textContent='サッサッ！ ごみを すてるよ';
+ const b=document.createElement('div');b.className='kbroom';b.textContent='🧹';room.appendChild(b);
+ room.querySelectorAll('#kPoop .gomi').forEach((e,i)=>{e.style.animation=`ksweep .9s ${.45+(3-i)*.08}s ease-in forwards`});
+ setTimeout(()=>{b.remove();apply();kBusy=false;kSayO={s:'ごみ すっきり✨',t:Date.now()+2600};kHappy(2400)},1700)}
 function cleanAnim(apply){const room=$('#kRoom');kBusy=true;$('#kSay').textContent='ジャーッ！ ながすよ〜';
  const w=document.createElement('div');w.className='kwave';w.innerHTML='<i style="left:8%;top:18%">💧</i><i style="left:30%;top:8%">🫧</i><i style="left:55%;top:22%">💧</i><i style="left:78%;top:10%">🫧</i>';room.appendChild(w);
  room.querySelectorAll('#kPoop .poop').forEach((e,i)=>{e.style.animation=`kflush 1.1s ${.55+i*.06}s ease-in forwards`});
  setTimeout(()=>{w.remove();apply();kBusy=false;kSayO={s:'ピカピカ✨ きもちいい！',t:Date.now()+2600};kHappy(2400);
   for(let j=0;j<10;j++){const s=document.createElement('span');s.className='ksp';s.textContent='✨';s.style.left=(6+Math.random()*84)+'%';s.style.top=(30+Math.random()*58)+'%';s.style.animationDelay=(Math.random()*.6)+'s';room.appendChild(s);setTimeout(()=>s.remove(),2300)}},1900)}
 function renderRoom(){if(screen!=='kroom')return;renderCoins();const {k,p,alive}=roomView('k'),I=k.items,box=$('#kItems');
- if(alive){box.className='kitems six';const b=(id,ic,n,v)=>`<button id="${id}" ${v?'':'disabled'}><b>${ic}</b>${n} ×${v||0}</button>`;
-  box.innerHTML=b('kRice','🍙','おにぎり',I.rice)+b('kJuice','🧃','ジュース',I.juice)+b('kCandy','🍬','キャンディー',I.candy)+b('kCake','🍰','ケーキ',I.cake)+b('kBroom','🧹','そうじ',I.broom)+b('kVita','💊','くすり',I.vita);
-  const eat=(it,kind,fn)=>()=>{if(kBusy||!I[it])return;I[it]--;fn();save();feedAnim(kind)};
-  $('#kRice').onclick=eat('rice','rice',()=>{p.hunger=Math.min(100,p.hunger+50)});
-  $('#kJuice').onclick=eat('juice','juice',()=>{p.hunger=Math.min(100,p.hunger+15);p.mood=Math.min(100,p.mood+30)});
-  $('#kCandy').onclick=eat('candy','candy',()=>{p.hunger=Math.min(100,p.hunger+5);p.mood=Math.min(100,p.mood+20)});
-  $('#kCake').onclick=eat('cake','cake',()=>{p.hunger=Math.min(100,p.hunger+25);p.mood=Math.min(100,p.mood+40)});
-  $('#kBroom').onclick=()=>{if(kBusy||!I.broom)return;if(!p.poops){kSayO={s:'もう ピカピカだよ✨',t:Date.now()+2000};kRefresh();return}I.broom--;cleanAnim(()=>{p.poops=0;p.clean=100;delete p.dirty;p.mood=Math.min(100,p.mood+5);save()})};
-  $('#kVita').onclick=()=>{if(kBusy||!I.vita)return;I.vita--;const was=!!p.sick;delete p.sick;if(p.dirty)p.dirty=know();p.hunger=100;p.mood=100;save();kSayO={s:was?'なおった！ げんき いっぱい！':'げんき いっぱい！',t:Date.now()+3000};kHappy(3200)}}
+ if(alive){box.className='kitems cat';
+  box.innerHTML=CATS.map(([c,lab])=>`<div class="kcat"><span>${lab}</span>${Object.keys(ITEMS).filter(x=>ITEMS[x].c===c).map(x=>`<button data-use="${x}" id="k_${x}" ${I[x]?'':'disabled'}><b>${ITEMS[x].ic}</b>${ITEMS[x].n}<small>×${I[x]||0}</small></button>`).join('')}</div>`).join('');
+  box.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useItem(b.dataset.use))}
  else if(p&&p.dead){box.className='kitems one';box.innerHTML='<button id="kBye"><b>👼</b>てんごくへ おくって アルバムに のこす</button>';
   $('#kBye').onclick=()=>{k.album.unshift({sp:p.sp,stage:p.reached,days:p.days,cause:p.dead,end:kday(know())});k.pet=null;save();renderRoom()}}
- else if(!p&&k.eggs.length){box.className='kitems one';box.innerHTML=`<button id="kPut"><b>🥚</b>たまごを おく（もっている たまご ${k.eggs.length}こ）</button>`;$('#kPut').onclick=()=>{k.pet={sp:k.eggs.shift(),egg:1,placed:kday(know())};save();renderRoom()}}
- else{box.className='kitems one';box.innerHTML=`<button data-go="kk"><b>✏️</b>かんけんの ステージで ⭐を あつめよう</button>`}
+ else if(!p&&k.eggs.length){box.className='kitems one';box.innerHTML=`<button id="kPut"><b>${k.eggs[0].r?'✨':'🥚'}</b>たまごを おく（もっている たまご ${k.eggs.length}こ）</button>`;$('#kPut').onclick=()=>{const e=k.eggs.shift();k.pet={sp:e.sp,egg:1,placed:kday(know()),...(e.r?{r:1}:{})};save();renderRoom()}}
+ else if(!p){box.className='kitems one';box.innerHTML=`<button data-go="gacha"><b>🎰</b>ガチャポンで たまごを あてよう</button>`}
+ else{box.className='kitems one';box.innerHTML='<button disabled><b>🥚</b>あしたに なったら うまれるよ</button>'}
  $('#kPet').onclick=()=>{if(!alive||Date.now()-kTap<1500)return;kTap=Date.now();const hr=new Date(know()).getHours();if(hr>=20||hr<7){$('#kSay').textContent='しーっ… ねてるよ';return}p.mood=Math.min(100,p.mood+8);save();kHappy(2000)};
- $('#kInfo').innerHTML=alive?`<b>${PET[p.sp].n}</b>（${PET[p.sp].kind}）　${STAGE[p.stage]}・${Math.floor((know()-p.born)/864e5)+1}日め<br><span class="mute">🍙は れんしゅうや ステージで、🍬は ステージ ごうかくで、🍰は たまごと いっしょに もらえるよ。💊は 9級・8級の ごうかくで。うんちが たまると びょうきに なるよ。3日 ごはんが ないと てんごくへ いっちゃう…</span>`:`<span class="mute">もっている たまご：${k.eggs.length}こ　アイテム：🍙${I.rice} 🧃${I.juice} 🍬${I.candy||0} 🍰${I.cake||0} 🧹${I.broom} 💊${I.vita}</span>`;
+ const own=Object.keys(ITEMS).filter(x=>I[x]).map(x=>ITEMS[x].ic+I[x]).join(' ')||'なし';
+ $('#kInfo').innerHTML=alive?`<b>${PET[p.sp].n}</b>${p.rare?' ✨レア':''}（${PET[p.sp].kind}）　${STAGE[p.stage]}・${Math.floor((know()-p.born)/864e5)+1}日め${p.sick?`<br><b style="color:var(--red)">🤒 びょうき のこり ${p.ill}%</b>`:''}${p.mask>know()?'　😷 マスク ちゅう':''}<br><span class="mute">アイテムは ガチャポンで でるよ。おやつを たべると ごみが でるので 🧹ほうきで すてよう。うんちは 🚽トイレで ながそう。びょうきは 💊くすりで ぜんぶ、🧪えいようざいで はんぶん、😷マスクで 3ぶんの1 なおるよ。3日 ごはんが ないと てんごくへ いっちゃう…</span>`:`<span class="mute">もっている たまご：${k.eggs.length}こ　アイテム：${own}</span>`;
  clearTimeout(kTimer);kTimer=setTimeout(kRefresh,60000)}
-function renderKKHome(){if(screen!=='kk')return;roomView('kh');const k=KK();
- $('#khPet').onclick=$('#khRoom').onclick=()=>go('kroom');
+/* アイテムを つかう */
+function useItem(x){const k=KK(),p=k.pet,I=k.items;if(kBusy||!I[x]||!p||p.egg||p.dead)return;const say=t=>{kSayO={s:t,t:Date.now()+2200};kRefresh()};
+ const F={rice:[50,0],pan:[40,5],niku:[70,10],candy:[5,20],juice:[15,30],cookie:[10,25],cake:[25,40]};
+ if(F[x]){I[x]--;p.hunger=Math.min(100,p.hunger+F[x][0]);p.mood=Math.min(100,p.mood+F[x][1]);if(ITEMS[x].c==='snack')p.trash=Math.min(4,(p.trash||0)+1);save();feedAnim(x);return}
+ if(x==='flush'){if(!p.poops)return say('うんちは ないよ✨');I[x]--;cleanAnim(()=>{p.poops=0;delete p.dirty;p.mood=Math.min(100,p.mood+5);save()});return}
+ if(x==='broom'){if(!p.trash)return say('ごみは ないよ✨');I[x]--;sweepAnim(()=>{p.trash=0;p.mood=Math.min(100,p.mood+5);save()});return}
+ // くすり：💊くすり＝ぜんぶ なおる／🧪えいようざい＝はんぶん／😷マスク＝3ぶんの1（マスクは 1日 つける）
+ const cure={vita:100,eiyo:50,mask:34}[x];if(cure==null)return;I[x]--;const was=!!p.sick;
+ if(x==='vita'){p.hunger=100;p.mood=100}if(x==='eiyo'){p.hunger=Math.min(100,p.hunger+30);p.mood=Math.min(100,p.mood+20)}if(x==='mask')p.mask=know()+864e5;
+ if(was){p.ill=Math.max(0,(p.ill??100)-cure);if(p.ill<=0){delete p.sick;delete p.ill;if(p.dirty)p.dirty=know()}}
+ save();kSayO={s:was?(p.sick?`すこし らくに なった…（のこり ${p.ill}%）`:'なおった！ げんき いっぱい！'):x==='mask'?'マスク つけたよ！（1日）':'げんき いっぱい！',t:Date.now()+3000};
+ if(p.sick)kRefresh();else kHappy(3200)}
+function renderKKHome(){if(screen!=='kk')return;const k=KK();
  const g=k.g,G=GR[g],D=G.d,ST=k[G.key],nst=k.stars%5,cur=D.stages.findIndex((_,i)=>!(ST[i]||{}).clear),AC=allClear(g);
  $('#kCard').innerHTML=`<div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">${GL.map(x=>`<button data-kg="${x}" class="${x===g?'on':''}" style="line-height:1.15">${GR[x].lab}<small style="display:block;font-size:11px;font-weight:700">${GR[x].yr}</small></button>`).join('')}</div>
  <div style="font-weight:900;font-size:17px">かんけん ${G.lab} <span class="mute">（${G.yr}の かんじ ${G.n}字）</span></div>
- <div class="kstar">${'⭐'.repeat(nst)}${'☆'.repeat(5-nst)} <span class="mute" style="font-size:14px;letter-spacing:0">たまごまで ${nst}/5</span></div>
- <p class="mute" style="margin:0">ステージに ごうかく（8わり）すると ⭐。おなじ ステージの ⭐は 1日1こ。${g<=9?G.lab+'の ごうかくでは 💊えいようざいも もらえるよ。':''}</p>
+ <div class="kstar">${'⭐'.repeat(nst)}${'☆'.repeat(5-nst)} <span class="mute" style="font-size:14px;letter-spacing:0">ゴールドコインまで ${nst}/5</span></div>
+ <p class="mute" style="margin:0">ステージに ごうかく（8わり）すると ⭐。おなじ ステージの ⭐は 1日1こ。⭐を 5こ あつめると ゴールドコイン！</p>
  <div class="kst">${D.stages.map((c,i)=>{const r=ST[i]||{},op=stageOpen(i,g);return`<button data-ks="${i}" class="${r.clear?'clear':i===cur?'now':''}" ${op?'':'disabled'}>${op?'':'🔒 '}ステージ ${i+1} ${r.clear?'✅':''}<span>${c}</span></button>`}).join('')}</div>
  <button class="btn ${AC?'':'g'}" id="kMock" ${AC?'':'disabled'}>🏆 ${G.lab} もぎしけん（30もん）</button>
- <p class="mute" style="margin:6px 0 0">${AC?`ほんばんと おなじ「よみ・かき・ひつじゅん」。ごうかくで ${G.lab}メダルと とくべつな たまご！`:`ステージ 1〜${D.stages.length}を ぜんぶ クリアすると うけられるよ`}</p>`;
+ <p class="mute" style="margin:6px 0 0">${AC?`ほんばんと おなじ「よみ・かき・ひつじゅん」。ごうかくで ${G.lab}メダルと プラチナコイン！`:`ステージ 1〜${D.stages.length}を ぜんぶ クリアすると うけられるよ`}</p>`;
  $('#kCard').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>startKK('stage',+b.dataset.ks,g));
  $('#kCard').querySelectorAll('[data-kg]').forEach(b=>b.onclick=()=>{k.g=+b.dataset.kg;save();renderKKHome()});
  const mk=$('#kMock');if(mk)mk.onclick=()=>{if(allClear(g))startKK('mock',0,g)};
  $('#kPrac').onclick=()=>startKK('prac');
  {const kg=$('#kGo');if(cur>=0){kg.innerHTML=`▶ ${G.lab} ステージ${cur+1}に ちょうせん！`;kg.onclick=()=>startKK('stage',cur,g)}else if(!k[G.cert]){kg.innerHTML=`🏆 ${G.lab} もぎしけんに ちょうせん！`;kg.onclick=()=>startKK('mock',0,g)}else{kg.innerHTML='⭐ すきな ステージで ⭐を あつめよう';kg.onclick=()=>$('#kCard').scrollIntoView({behavior:'smooth'})}}
- const p=k.pet;$('#khBtn').innerHTML=`<span class="hbi">🥚</span>しいく${p&&!p.egg&&!p.dead&&(p.hunger<30||p.clean<50||p.sick)?'<span class="dot">!</span>':''}`;
+ $('#kRoomBtn').innerHTML=`<span class="hbi">🥚</span>しいく${petAlert()?'<span class="dot">!</span>':''}`}
+const petAlert=()=>{const p=KK().pet;return!!(p&&!p.egg&&!p.dead&&(p.hunger<30||p.clean<50||p.sick))};
+/* トップ：ペットの へや・アプリの ボタン・きょうの がんばり */
+function renderTop(){if(screen!=='top')return;roomView('kh');const k=KK();$('#khRoom').onclick=()=>go('kroom');
+ $('#khBtn').innerHTML=`<span class="hbi">🥚</span>しいく${petAlert()?'<span class="dot">!</span>':''}`;
+ const cnt=g=>W.filter(w=>w.g===g&&st(w.i)===2).length;$('#aM').textContent=`おぼえた ${cnt('m')}/${GC('m')}`;$('#aU').textContent=`おぼえた ${cnt('u')}/${GC('u')}`;
+ {const G=GR[k.g]||GR[10],ST=k[G.key],c=G.d.stages.findIndex((_,i)=>!(ST[i]||{}).clear);$('#aK').textContent=c>=0?`${G.lab} ステージ${c+1}`:`${G.lab} ${k[G.cert]?'ごうかく！':'もぎしけん'}`}
+ const ls=key=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return{}}};
+ $('#aS').textContent='⭐ '+Object.values(ls('kakewari').rec||{}).reduce((a,r)=>a+((r&&r.s)||0),0);
+ $('#aC').textContent='⭐ '+Object.values(ls('chizu').rec||{}).reduce((a,n)=>a+(+n||0),0);
+ const td=S.td&&S.td.d===today()?S.td:{},got=CT.filter(t=>td[t]).map(t=>`<span>${coinSVG(t)}${td[t]}</span>`).join('');
+ $('#today').innerHTML=`<b>きょうの がんばり</b><div class="tcoins">${got||'<span class="mute" style="font-size:12px">まだ コイン なし</span>'}</div><small>ガチャ あと ${spinsLeft()}かい</small>`;
  clearTimeout(kTimer);kTimer=setTimeout(kRefresh,60000)}
 /* けんてい メダル */
 const KYU=[['10級','1年生'],['9級','2年生'],['8級','3年生'],['7級','4年生'],['6級','5年生'],['5級','6年生']];
@@ -930,19 +1016,50 @@ async function thumb(sp){if(imgOf(sp))return imgOf(sp);if(THUMB[sp.id])return TH
  const was=live.raf;if(was){cancelAnimationFrame(live.raf);live.raf=0}const ow=R.domElement.width,oh=R.domElement.height;R.setSize(240,240,false);R.render(scene,cam);const url=R.domElement.toDataURL('image/png');R.setSize(ow/R.getPixelRatio(),oh/R.getPixelRatio(),false);
  scene.traverse(o=>o.geometry&&o.geometry.dispose());if(was&&live.scene){const l=live;const loop=()=>{l.raf=requestAnimationFrame(loop);l.ctl.update();R.render(l.scene,l.cam)};loop()}return THUMB[sp.id]=url}
 
-/* ---------- ガチャ ---------- */
+/* ---------- ガチャポン ----------
+   ブロンズ・シルバー・ゴールド：むしの ずかん／しいくの アイテム／たまご（ゴールドほど レアが でやすい）
+   プラチナ：キラキラの レアたまご。まわせる かいすうは 1日 S.glim かい（プラチナは べつ）。
+   たまごは 25かい でなければ かならず でる（てんじょう）。もてる たまごは 3こまで。アイテムは 1しゅるい 9こまで */
+const GT={b:{bug:30,egg:4},s:{bug:40,egg:8},g:{bug:50,egg:12}},EPITY=25,EMAX=3;
+const IW={b:{rice:14,pan:12,niku:4,candy:10,juice:10,cookie:8,cake:2,vita:2,eiyo:5,mask:8,flush:14,broom:11},
+ s:{rice:10,pan:10,niku:8,candy:8,juice:8,cookie:10,cake:5,vita:4,eiyo:7,mask:6,flush:12,broom:10},
+ g:{rice:6,pan:6,niku:12,candy:5,juice:6,cookie:10,cake:10,vita:8,eiyo:8,mask:4,flush:10,broom:8}};
+const FOOD=['rice','pan','niku','candy','juice','cookie','cake'];
+const wpick=w=>{let t=0;for(const x in w)t+=w[x];let r=Math.random()*t;for(const x in w){r-=w[x];if(r<0)return x}return Object.keys(w)[0]};
+const spinsLeft=()=>Math.max(0,(S.glim||10)-(S.gd&&S.gd.d===today()?S.gd.n:0));
+const eggsHeld=()=>{const k=KK();return k.eggs.length+(k.pet&&k.pet.egg?1:0)};
+function bugPick(t){const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);return{kind:'bug',sp:(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0]}}
+function gachaDraw(t){const k=KK();
+ if(t==='p')return{kind:'egg',e:{sp:RARE_SP[Math.random()*RARE_SP.length|0],r:1}};
+ const T=GT[t],r=Math.random()*100;S.gp=(S.gp||0)+1;
+ if((r<T.egg||S.gp>=EPITY)&&eggsHeld()<EMAX){S.gp=0;return{kind:'egg',e:{sp:nextEggSp()}}}
+ if(r<T.egg+T.bug)return bugPick(t);
+ const w={};for(const x in IW[t])if((k.items[x]||0)<IMAX)w[x]=IW[t][x];
+ return Object.keys(w).length?{kind:'item',id:wpick(w)}:bugPick(t)}
 function renderGacha(){const cols=['#e0463b','#3b6fd8','#ffc928','#1f9d55','#c77b3b','#cfd6de','#ff8fb1','#8a5cd6'];let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(11);
  const pos=[];for(let row=0;row<3;row++){const y=202-row*34,n=[5,6,5][row];for(let k=0;k<n;k++){pos.push([150+(k-(n-1)/2)*38+(rnd()-.5)*8,y+(rnd()-.5)*8])}}
  pos.forEach(([x,y],i)=>{const r=20,a=(rnd()-.5)*80,c=cols[i%cols.length];balls+=`<g transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#fff" stroke="#35424e" stroke-width="2"/><path d="M${(x-r).toFixed(0)} ${y.toFixed(0)}a${r} ${r} 0 0 1 ${2*r} 0z" fill="${c}" stroke="#35424e" stroke-width="2"/><ellipse cx="${(x-7).toFixed(0)}" cy="${(y-9).toFixed(0)}" rx="5" ry="3" fill="#fff" opacity=".7"/></g>`});
- $('#balls').innerHTML=balls;$('#cbtns').innerHTML=['b','s','g'].map(t=>`<button class="cbtn" data-coin="${t}" ${S.coins[t]?'':'disabled'}>${coinSVG(t)}${TIER[t]}<small>のこり ${S.coins[t]}まい</small></button>`).join('');$('#gmsg').textContent='コインを えらんで まわそう！';
+ const left=spinsLeft();$('#balls').innerHTML=balls;$('#cbtns').innerHTML=CT.map(t=>`<button class="cbtn ${t}" data-coin="${t}" ${S.coins[t]&&(t==='p'||left)?'':'disabled'}>${coinSVG(t)}${TIER[t]}<small>${S.coins[t]||0}まい</small></button>`).join('');
+ $('#gmsg').textContent=left?'コインを えらんで まわそう！':'きょうは ここまで！ また あした';$('#glim').textContent=`きょう まわせるのは あと ${left}かい`+(S.coins.p?'（プラチナは べつ）':'');
  const c=$('#cap');c.className.baseVal='';c.onclick=null;const h=$('#handle');h.style.transition='none';h.style.transform='';void h.getBoundingClientRect();h.style.transition='';$('#balls').className.baseVal='';$('#flap').className.baseVal=''}
 let spinning=false;
-function spin(t){if(spinning||!S.coins[t])return;spinning=true;S.coins[t]--;const pool=SP.filter(s=>s.t===t);const fresh=pool.filter(s=>!S.col[s.id]);const pick=(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0];const isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id];save();renderCoins();
- beep(true);$('#gmsg').textContent='ガチャ ガチャ…';$('#handle').style.transform='rotate(360deg)';$('#balls').className.baseVal='shake';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200'}[t]);three().catch(()=>{});
+function spin(t){if(spinning||!S.coins[t])return;if(t!=='p'&&!spinsLeft()){$('#gmsg').textContent='きょうは ここまで！ また あした';return}
+ spinning=true;S.coins[t]--;if(t!=='p'){const d=today();if(!S.gd||S.gd.d!==d)S.gd={d,n:0};S.gd.n++}
+ const R=gachaDraw(t),k=KK();let isNew=false;
+ if(R.kind==='bug'){const pick=R.sp;isNew=!S.col[pick.id];S.col[pick.id]=(S.col[pick.id]||0)+1;S.recent=[...(S.recent||[]).filter(x=>x!==pick.id),pick.id]}
+ if(R.kind==='item')k.items[R.id]=(k.items[R.id]||0)+1;
+ if(R.kind==='egg')k.eggs.push(R.e);
+ save();renderCoins();$('#glim').textContent=`きょう まわせるのは あと ${spinsLeft()}かい`;
+ beep(true);$('#gmsg').textContent='ガチャ ガチャ…';$('#handle').style.transform='rotate(360deg)';$('#balls').className.baseVal='shake';$('#capTop').setAttribute('fill',{b:'#c77b3b',s:'#cfd6de',g:'#f2c200',p:'#dce6f7'}[t]);if(R.kind==='bug')three().catch(()=>{});
  const c=$('#cap'),f=$('#flap');c.className.baseVal='';f.className.baseVal='';
  setTimeout(()=>{void c.getBoundingClientRect();f.className.baseVal='open';c.className.baseVal='out'},900);
- setTimeout(()=>{c.className.baseVal='wob';$('#gmsg').textContent='カプセルを タップして あけよう！';c.onclick=()=>{c.onclick=null;beep(true);c.className.baseVal='pop';setTimeout(()=>open(pick,isNew),420)}},2050)}
-function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'')+(sp.kj?`<div class="rvkj">かんじで かくと「<b class="k">${sp.kj}</b>」</div>`:'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)&&!REL[sp.id]?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
+ setTimeout(()=>{c.className.baseVal='wob';$('#gmsg').textContent='カプセルを タップして あけよう！';c.onclick=()=>{c.onclick=null;beep(true);c.className.baseVal='pop';setTimeout(()=>R.kind==='bug'?open(R.sp,isNew):openPrize(R,t),420)}},2050)}
+/* アイテム・たまごの とき */
+function openPrize(R,t){beep(true);$('#reveal').classList.add('on');const v=$('#rv3d');v.className='rv3d prize '+t;v.querySelectorAll('.pz').forEach(e=>e.remove());
+ if(R.kind==='egg'){v.insertAdjacentHTML('beforeend',`<div class="pz">${eggArt(R.e)}</div>`);$('#rvname').innerHTML=R.e.r?'キラキラの レアたまご！':'たまご ゲット！';$('#rvstars').textContent=R.e.r?'✨✨✨':'';$('#rvinfo').textContent='しいくで おくと、つぎの 日に うまれるよ。'+(R.e.r?'なにが うまれるかな？':'');$('#rvclose').textContent='やったー！'}
+ else{const it=ITEMS[R.id];v.insertAdjacentHTML('beforeend',`<div class="pz">${FOOD.includes(R.id)?foodSVG(R.id,0):`<span class="pzi">${it.ic}</span>`}</div>`);$('#rvname').innerHTML=`${it.n} ゲット！`;$('#rvstars').textContent='';$('#rvinfo').textContent=`${CATN[it.c]}：${it.d}（もっている かず ${KK().items[R.id]}こ）`;$('#rvclose').textContent='しいくで つかおう'}
+ $('#reveal .hint').textContent=''}
+function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$('#rv3d').querySelectorAll('.pz').forEach(e=>e.remove());$('#rv3d').className='rv3d '+sp.t;$('#rvname').innerHTML=sp.n+(isNew?'<span class="new">NEW</span>':'')+(sp.kj?`<div class="rvkj">かんじで かくと「<b class="k">${sp.kj}</b>」</div>`:'');$('#rvstars').textContent=STAR[sp.t];$('#rvinfo').textContent=`${sp.from}／${sp.size}　${sp.memo}`;$('#rvclose').textContent=isNew?'ずかんに とうろく！':'とじる';showBug($('#rv3d'),sp,{auto:2.5,ctl:true});$('#reveal .hint').textContent=imgOf(sp)&&!REL[sp.id]?'ゆびで さわって かたむけてみよう':'ゆびで まわせるよ'}
 $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();spinning=false;if(screen==='zukan')renderZukan();else renderGacha()};
 
 /* ---------- ずかん ---------- */
@@ -958,17 +1075,19 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>進み具合</label><p style="margin:4px 0">覚えた ${m}／練習中 ${W.filter(w=>st(w.i)===1).length}／未出題 ${W.filter(w=>!st(w.i)).length}　（全${W.length}語）</p></div>
  <div><label>学習記録（新しい順）</label><table class="log">${S.log.slice(-12).reverse().map(l=>`<tr><td>${l.d}</td><td>新${l.n}語</td><td>復習 ${l.ok}/${l.r}</td></tr>`).join('')||'<tr><td>まだ記録がありません</td></tr>'}</table></div>
  <div><label>しいく（テスト用）</label><div class="seg"><button id="kAdv">1日 すすめる</button><button id="kItm">アイテム+3</button><button id="kRst">しいく リセット</button></div></div>
- <div><label>ガチャのお試し用コイン</label><div class="seg">${['b','s','g'].map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
+ <div><label>ガチャポンを回せる回数（1日）</label><div class="seg">${[5,10,15].map(n=>`<button data-glim="${n}" class="${(S.glim||10)===n?'on':''}">${n}回</button>`).join('')}</div><p class="mute" style="margin:4px 0 0">プラチナコインは回数に数えません。持てるコインの上限：ブロンズ${CMAX.b}・シルバー${CMAX.s}・ゴールド${CMAX.g}・プラチナ${CMAX.p}枚。アイテムは1種類${IMAX}個、たまごは${EMAX}個まで。</p></div>
+ <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.14-1</p>
- <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
+ <p class="mute">バージョン 2026.12.14-2</p>
+ <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p></div>`;
  $('#bkOpen').onclick=()=>window.Backup&&Backup.open();{let t=null;try{t=localStorage.getItem('backup_at')}catch(e){}$('#bkLast').textContent=t?'さいごの バックアップ：'+new Date(t).toLocaleString('ja-JP'):'まだ バックアップして いません'}
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
- box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]++;save();renderCoins();b.textContent='追加しました'});
+ box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]=(S.coins[b.dataset.add]||0)+1;save();renderCoins();b.textContent='追加しました'});
+ box.querySelectorAll('[data-glim]').forEach(b=>b.onclick=()=>{S.glim=+b.dataset.glim;save();renderParent(true)});
  $('#kAdv').onclick=()=>{KK().off+=864e5;save();$('#kAdv').textContent='すすめた（+'+Math.round(KK().off/864e5)+'日）'};
- $('#kItm').onclick=()=>{const I=KK().items;['rice','juice','broom'].forEach(x=>I[x]+=3);KK().stars+=0;save();$('#kItm').textContent='ついか しました'};
+ $('#kItm').onclick=()=>{const I=KK().items;for(const x in ITEMS)I[x]=(I[x]||0)+3;save();$('#kItm').textContent='ついか しました'};
  let armK=false;$('#kRst').onclick=()=>{if(!armK){armK=true;$('#kRst').textContent='もう一度で リセット';return}delete S.kk;save();$('#kRst').textContent='リセット しました'};
  let arm=false;$('#rst').onclick=()=>{if(!arm){arm=true;$('#rst').textContent='もう一度押すと全部消えます';return}S=def();save();renderParent(true);$('#rmsg').textContent='リセットしました'}}
 
@@ -981,10 +1100,12 @@ document.addEventListener('click',e=>{const kp=e.target.closest('[data-kp]');if(
  if(t.dataset.coin)spin(t.dataset.coin);
  if(t.dataset.sp&&S.col[t.dataset.sp])open(SP.find(s=>s.id===t.dataset.sp),false);
  if(t.dataset.tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#zbug').style.display=t.dataset.tab==='bug'?'':'none';$('#zkan').style.display=t.dataset.tab==='kan'?'':'none'}});
-function go(id){if(id==='home'){S.side='m';save();show('home')}if(id==='kk'){S.side='k';save();show('kk','かんけん');renderKKHome()}if(id==='kroom'){show('kroom','しいく');renderRoom()}if(id==='ktitle'){show('ktitle','けんてい メダル');renderKTitle()}if(id==='kzukan'){show('kzukan','しいく ずかん');renderKZukan()}if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','こんちゅう ガチャ');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
-$('#homeBtn').onclick=()=>{if(KSCR.includes(screen)&&screen!=='kk'||((screen==='quiz'||screen==='res')&&Q&&Q.kk))go('kk');else go('home')};$('#goKT').onclick=()=>go('ktitle');$('#khBtn').onclick=()=>go('kroom');$('#goKZ').onclick=()=>go('kzukan');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
-loadLocal();takeGift();show('home');if(S.side==='k')go('kk');
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&takeGift()){if(screen==='kk')renderKKHome();if(screen==='kroom')renderRoom()}});
+function go(id){if(id==='top')show('top');if(id==='mushi'||id==='sakana'){S.mode=id==='mushi'?'m':'u';save();id='home'}if(id==='home')show('home',S.mode==='u'?'さかなへん':'むしへん');if(id==='kk'){show('kk','かんけん');renderKKHome()}if(id==='kroom'){show('kroom','しいく');renderRoom()}if(id==='ktitle'){show('ktitle','けんてい メダル');renderKTitle()}if(id==='kzukan'){show('kzukan','しいく ずかん');renderKZukan()}if(id==='title'){show('title','しょうごう');renderTitle()}if(id==='gacha'){show('gacha','ガチャポン');renderGacha()}if(id==='zukan'){show('zukan','ずかん');renderZukan()}}
+/* もどる：トップ ← 各アプリ ← その中の がめん */
+const BACK={home:'top',kk:'top',kroom:'top',gacha:'top',zukan:'top',parent:'top',title:'home',ktitle:'kk',kzukan:'kk'};
+$('#homeBtn').onclick=()=>{if(screen==='quiz'||screen==='res')go(Q&&Q.kk?'kk':'home');else go(BACK[screen]||'top')};$('#goKT').onclick=()=>go('ktitle');$('#khBtn').onclick=()=>go('kroom');$('#kRoomBtn').onclick=()=>go('kroom');$('#goKZ').onclick=()=>go('kzukan');$('#goQuiz').onclick=startQuiz;$('#goGacha').onclick=()=>go('gacha');$('#goZukan').onclick=()=>go('zukan');$('#goTitle').onclick=()=>go('title');$('#goParent').onclick=()=>{show('parent','おうちの人へ');renderParent(false)};
+loadLocal();KK();save();takeGift();go('top'); // さいしょに ほぞん（さんすう・ちずが「つながっている」と わかるように）
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&takeGift()){renderCoins();if(screen==='top')renderTop();if(screen==='gacha')renderGacha()}});
 const ready=connect();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 async function route(){if(location.hash==='#mondai'){show('quiz','じゅんびちゅう');$('#qbox').innerHTML='<p class="qtitle" style="text-align:center">じゅんびちゅう…</p>';await Promise.race([ready,new Promise(r=>setTimeout(r,11000))]);startQuiz()}}

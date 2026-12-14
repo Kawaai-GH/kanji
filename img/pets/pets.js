@@ -1,9 +1,10 @@
 // かんけん飼育キャラ（オリジナル）
 // PET[種類].stages[段階](きもち) が SVG 文字列を返す。段階：0あかちゃん 1ようじ 2こども 3おとな 4おとしより 5てんし
 // きもち：normal ふつう / happy よろこぶ / sad かなしい / angry おこる / sleep ねる / sick びょうき / eat・eat2 たべる（もぐもぐ）
+// drawPet(種類,段階,きもち,{mask:true}) で マスクを つける（たべている かおの ときは はずす）
 (function(){
 const O='#2b3a67',SW=3;
-let M='normal';
+let M='normal',MK=false;
 const st=`stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"`;
 const svg=b=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
 
@@ -26,7 +27,10 @@ const gloom=(x,y,s)=>`<path d="${[0,1,2,3].map(i=>`M${(x-5.4*s+i*3.6*s).toFixed(
 const kuma=(x,y,s)=>`<path d="M${x-4*s} ${y}q${4*s} ${3.2*s} ${8*s} 0" fill="none" stroke="#6e5ca8" stroke-width="${(2.6*s).toFixed(2)}" stroke-linecap="round" opacity=".85"/>`;
 const sweat=(x,y,s)=>`<path d="M${x} ${y}c${1.2*s} ${2*s} ${2*s} ${3*s} ${2*s} ${4*s}a${2*s} ${2*s} 0 0 1 ${-4*s} 0c0 ${-1*s} ${.8*s} ${-2*s} ${2*s} ${-4*s}z" fill="#bfe6ff" stroke="${O}" stroke-width="1.2"/>`;
 // o.base:'happy' は ふだんから にっこり目（おとしより・てんし）, o.open: ふだん口をあける
-function face(cx,cy,s=1,o={}){const d=7*s,r=3.2*s,my=cy+6*s,w=4*s;
+/* マスク：口と ほっぺを おおう。ひもは 耳の ほうへ */
+const maskAt=(cx,cy,s)=>{const y=cy+6.5*s,w=11*s,h=8.5*s;return`<path d="M${cx-w-5*s} ${cy-1*s}Q${cx-w-3*s} ${y+h*.6} ${cx-w} ${y+h*.5}M${cx+w+5*s} ${cy-1*s}Q${cx+w+3*s} ${y+h*.6} ${cx+w} ${y+h*.5}" fill="none" stroke="${O}" stroke-width="1.4"/><rect x="${cx-w}" y="${y}" width="${2*w}" height="${h}" rx="${3.5*s}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M${cx-w+2.5*s} ${y+3*s}h${2*w-5*s}M${cx-w+2.5*s} ${y+5.8*s}h${2*w-5*s}" stroke="#b8c7d9" stroke-width="1.3"/>`};
+const face=(cx,cy,s=1,o={})=>face0(cx,cy,s,o)+(MK&&M!=='eat'&&M!=='eat2'?maskAt(cx,cy,s):'');
+function face0(cx,cy,s=1,o={}){const d=7*s,r=3.2*s,my=cy+6*s,w=4*s;
  const ch=cheeks(cx,cy+6*s,12*s,3.6*s);
  if(M==='happy')return arcEyes(cx,cy,d,s)+ch+openM(cx,my,w*1.2)+sparkle(cx+20*s,cy-10*s,4*s)+sparkle(cx-21*s,cy-6*s,3*s);
  if(M==='sad')return dotEyes(cx,cy+1*s,d,r*.85)+`<path d="M${cx-d-4*s} ${cy-5*s}l${6*s} ${-2.5*s}M${cx+d+4*s} ${cy-5*s}l${-6*s} ${-2.5*s}" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`+frown(cx,my+1*s,w*.8)+tear(cx+d+1*s,cy+3*s,s);
@@ -43,9 +47,9 @@ const blob=(cx,cy,rx,ry,seed=1,fill='#fff',extra='')=>{const n=12,pts=[];for(let
  return`<path d="${d}z" fill="${fill}" ${st} ${extra}/>`};
 const feet=(cx,cy,dx,fill)=>`<ellipse cx="${cx-dx}" cy="${cy}" rx="6" ry="4" fill="${fill}" ${st}/><ellipse cx="${cx+dx}" cy="${cy}" rx="6" ry="4" fill="${fill}" ${st}/>`;
 const star=(cx,cy,r,fill='#ffd23f',sw=2.2)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;d+=(k?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}return`<path d="${d}z" fill="${fill}" stroke="${O}" stroke-width="${sw}" stroke-linejoin="round"/>`};
-const beard=(cx,cy,s=1)=>`<path d="M${cx-10*s} ${cy}q${5*s} ${-4*s} ${10*s} 0q${5*s} ${-4*s} ${10*s} 0q${-2*s} ${7*s} ${-10*s} ${5*s}q${-8*s} ${2*s} ${-10*s} ${-5*s}z" fill="#fff" ${st}/>`;
+const beard=(cx,cy,s=1)=>MK?'':`<path d="M${cx-10*s} ${cy}q${5*s} ${-4*s} ${10*s} 0q${5*s} ${-4*s} ${10*s} 0q${-2*s} ${7*s} ${-10*s} ${5*s}q${-8*s} ${2*s} ${-10*s} ${-5*s}z" fill="#fff" ${st}/>`;
 const glasses=(cx,cy,s=1)=>`<circle cx="${cx-7*s}" cy="${cy}" r="${6*s}" fill="#fff" fill-opacity=".35" stroke="${O}" stroke-width="2"/><circle cx="${cx+7*s}" cy="${cy}" r="${6*s}" fill="#fff" fill-opacity=".35" stroke="${O}" stroke-width="2"/><path d="M${cx-1*s} ${cy}h${2*s}" stroke="${O}" stroke-width="2"/>`;
-const oldFace=(cx,cy,s=1)=>{const keep=M;if(M==='normal')M='_old';const f=M==='_old'?arcEyes(cx,cy,7*s,s)+cheeks(cx,cy+6*s,12*s,3.4*s):face(cx,cy,s);M=keep;return f};
+const oldFace=(cx,cy,s=1)=>{const keep=M;if(M==='normal')M='_old';const f=M==='_old'?arcEyes(cx,cy,7*s,s)+cheeks(cx,cy+6*s,12*s,3.4*s)+(MK?maskAt(cx,cy,s):''):face(cx,cy,s);M=keep;return f};
 
 /* ---------- ① ぴこ：うちゅうの子（UFO → うちゅうひこうし → 星の せいれい） ---------- */
 const PC='#8fe3c8',PC2='#5cc9a7';
@@ -125,7 +129,8 @@ function dino(o){const k=o.s,bx=o.x,by=o.y,hx=bx+13*k,hy=by-17*k,c=o.c,c2=o.c2,b
  const brow=o.brow&&mood==='normal'?`<path d="M${hx-3*k} ${hy-9*k}l${9*k} ${2*k}" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`:'';
  const nose=`<circle cx="${hx+15*k}" cy="${hy-5*k}" r="${1.1*k}" fill="${O}"/>`;
  const cheek=`<ellipse cx="${hx+9*k}" cy="${hy+1*k}" rx="${3.2*k}" ry="${2.2*k}" fill="${mood==='angry'?'#ff7a7a':'#f6a5b8'}" opacity=".85"/>`;
- return tail+legs+body+sp+arm+head+cheek+eye+brow+nose+mouth+(o.extra||'')+fx}
+ const dmask=MK&&mood!=='eat'&&mood!=='eat2'?`<path d="M${hx+3*k} ${hy+2*k}Q${hx-3*k} ${hy+1*k} ${hx-6*k} ${hy-3*k}" fill="none" stroke="${O}" stroke-width="1.4"/><rect x="${hx+2*k}" y="${hy+1*k}" width="${17*k}" height="${9*k}" rx="${3.5*k}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M${hx+4.5*k} ${hy+4*k}h${12*k}M${hx+4.5*k} ${hy+7*k}h${12*k}" stroke="#b8c7d9" stroke-width="1.3"/>`:'';
+ return tail+legs+body+sp+arm+head+cheek+eye+brow+nose+mouth+dmask+(o.extra||'')+fx}
 const shellBot=`<path d="M28 64h44l-2 16q-20 12 -40 0z" fill="#fffaf0" ${st}/><path d="M28 64l6 6 6 -6 6 7 6 -7 6 6 6 -6 8 0" fill="none" ${st}/>`;
 const GC='#9ad66b',GC2='#74b84a',GB='#fff2b8';
 const fire=(x,y)=>`<path d="M${x} ${y}c6 -6 14 -4 18 -10c-1 6 4 8 8 6c-3 6 -1 10 4 10c-8 6 -20 6 -30 -6z" fill="#ffb347" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/><path d="M${x+6} ${y-1}c4 -3 8 -2 10 -5c0 4 3 5 6 4c-2 3 0 6 3 6c-6 3 -12 2 -19 -5z" fill="#ffe680"/>`;
@@ -148,6 +153,8 @@ const EGG={
  yura:egg('#fff1e6',`<path d="M24 60q7 -6 13 0t13 0t13 0t13 0" fill="none" stroke="#ff8a5c" stroke-width="4"/>`+dots(['#ffb07a','#ffd23f'])),
  gabu:egg('#eef9e4',`<path d="M26 60l8 -6 8 6 8 -6 8 6 8 -6 8 6" fill="none" stroke="#74b84a" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="38" r="4" fill="#ff9a3c"/><circle cx="60" cy="76" r="5" fill="#9ad66b"/><circle cx="58" cy="36" r="3" fill="#9ad66b"/>`),
 };
+/* レアたまご（プラチナコインの ガチャから。少し大きく キラキラ。なかの キャラは これから きめる） */
+const RARE_EGG=svg(`<defs><linearGradient id="reG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ffb3dc"/></linearGradient><clipPath id="reC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#reG)"/><g clip-path="url(#reC)" fill="none" stroke-width="5"><path d="M18 58q32 -12 64 0" stroke="#ff8fb1"/><path d="M18 64q32 -12 64 0" stroke="#7fd3ff"/><path d="M18 70q32 -12 64 0" stroke="#b28cff"/></g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/>${star(40,38,6,'#fff',1.8)}${star(63,80,4.5,'#fff',1.6)}${star(62,34,3.5,'#fff7b0',1.4)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`);
 const PET={
  piko:{n:'ぴこ',kind:'うちゅうの子',stages:PIKO,say:['ピコッ？','UFOで きたよ！','とびだした！','うちゅうへ しゅっぱつ！','むかしは よく とんだのう','ほしに なったよ']},
  moko:{n:'もこ',kind:'ゆめの けもの',stages:MOKO,say:['もこ…','ツノが はえた！','つばさが でた！','そらを とべる！','ふわぁ…ねむいのう','ゆめの せかいへ']},
@@ -156,6 +163,6 @@ const PET={
 };
 const STAGE=['あかちゃん','ようじ','こども','おとな','おとしより','てんし'];
 const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる',sick:'びょうき',eat:'たべる'};
-function drawPet(id,stage,mood='normal'){M=mood;const s=PET[id].stages[stage]();M='normal';return s}
-const api={PET,STAGE,EGG,MOODS,drawPet};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
+function drawPet(id,stage,mood='normal',o={}){M=mood;MK=!!o.mask;const s=PET[id].stages[stage]();M='normal';MK=false;return s}
+const api={PET,STAGE,EGG,RARE_EGG,MOODS,drawPet};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
 })();
