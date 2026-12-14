@@ -29,7 +29,7 @@ const sweat=(x,y,s)=>`<path d="M${x} ${y}c${1.2*s} ${2*s} ${2*s} ${3*s} ${2*s} $
 // o.base:'happy' は ふだんから にっこり目（おとしより・てんし）, o.open: ふだん口をあける
 /* マスク：口と ほっぺを おおう。ひもは 耳の ほうへ */
 const maskAt=(cx,cy,s)=>{const y=cy+6.5*s,w=11*s,h=8.5*s;return`<path d="M${cx-w-5*s} ${cy-1*s}Q${cx-w-3*s} ${y+h*.6} ${cx-w} ${y+h*.5}M${cx+w+5*s} ${cy-1*s}Q${cx+w+3*s} ${y+h*.6} ${cx+w} ${y+h*.5}" fill="none" stroke="${O}" stroke-width="1.4"/><rect x="${cx-w}" y="${y}" width="${2*w}" height="${h}" rx="${3.5*s}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M${cx-w+2.5*s} ${y+3*s}h${2*w-5*s}M${cx-w+2.5*s} ${y+5.8*s}h${2*w-5*s}" stroke="#b8c7d9" stroke-width="1.3"/>`};
-const face=(cx,cy,s=1,o={})=>face0(cx,cy,s,o)+(MK&&M!=='eat'&&M!=='eat2'?maskAt(cx,cy,s):'');
+const face=(cx,cy,s=1,o={})=>M==='back'?'':face0(cx,cy,s,o)+(MK&&M!=='eat'&&M!=='eat2'?maskAt(cx,cy,s):'');
 function face0(cx,cy,s=1,o={}){const d=7*s,r=3.2*s,my=cy+6*s,w=4*s;
  const ch=cheeks(cx,cy+6*s,12*s,3.6*s);
  if(M==='happy')return arcEyes(cx,cy,d,s)+ch+openM(cx,my,w*1.2)+sparkle(cx+20*s,cy-10*s,4*s)+sparkle(cx-21*s,cy-6*s,3*s);
@@ -47,7 +47,7 @@ const blob=(cx,cy,rx,ry,seed=1,fill='#fff',extra='')=>{const n=12,pts=[];for(let
  return`<path d="${d}z" fill="${fill}" ${st} ${extra}/>`};
 const feet=(cx,cy,dx,fill)=>`<ellipse cx="${cx-dx}" cy="${cy}" rx="6" ry="4" fill="${fill}" ${st}/><ellipse cx="${cx+dx}" cy="${cy}" rx="6" ry="4" fill="${fill}" ${st}/>`;
 const star=(cx,cy,r,fill='#ffd23f',sw=2.2)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;d+=(k?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}return`<path d="${d}z" fill="${fill}" stroke="${O}" stroke-width="${sw}" stroke-linejoin="round"/>`};
-const beard=(cx,cy,s=1)=>MK?'':`<path d="M${cx-10*s} ${cy}q${5*s} ${-4*s} ${10*s} 0q${5*s} ${-4*s} ${10*s} 0q${-2*s} ${7*s} ${-10*s} ${5*s}q${-8*s} ${2*s} ${-10*s} ${-5*s}z" fill="#fff" ${st}/>`;
+const beard=(cx,cy,s=1)=>MK||M==='back'?'':`<path d="M${cx-10*s} ${cy}q${5*s} ${-4*s} ${10*s} 0q${5*s} ${-4*s} ${10*s} 0q${-2*s} ${7*s} ${-10*s} ${5*s}q${-8*s} ${2*s} ${-10*s} ${-5*s}z" fill="#fff" ${st}/>`;
 const glasses=(cx,cy,s=1)=>`<circle cx="${cx-7*s}" cy="${cy}" r="${6*s}" fill="#fff" fill-opacity=".35" stroke="${O}" stroke-width="2"/><circle cx="${cx+7*s}" cy="${cy}" r="${6*s}" fill="#fff" fill-opacity=".35" stroke="${O}" stroke-width="2"/><path d="M${cx-1*s} ${cy}h${2*s}" stroke="${O}" stroke-width="2"/>`;
 const oldFace=(cx,cy,s=1)=>{const keep=M;if(M==='normal')M='_old';const f=M==='_old'?arcEyes(cx,cy,7*s,s)+cheeks(cx,cy+6*s,12*s,3.4*s)+(MK?maskAt(cx,cy,s):''):face(cx,cy,s);M=keep;return f};
 
@@ -130,6 +130,7 @@ function dino(o){const k=o.s,bx=o.x,by=o.y,hx=bx+13*k,hy=by-17*k,c=o.c,c2=o.c2,b
  const nose=`<circle cx="${hx+15*k}" cy="${hy-5*k}" r="${1.1*k}" fill="${O}"/>`;
  const cheek=`<ellipse cx="${hx+9*k}" cy="${hy+1*k}" rx="${3.2*k}" ry="${2.2*k}" fill="${mood==='angry'?'#ff7a7a':'#f6a5b8'}" opacity=".85"/>`;
  const dmask=MK&&mood!=='eat'&&mood!=='eat2'?`<path d="M${hx+3*k} ${hy+2*k}Q${hx-3*k} ${hy+1*k} ${hx-6*k} ${hy-3*k}" fill="none" stroke="${O}" stroke-width="1.4"/><rect x="${hx+2*k}" y="${hy+1*k}" width="${17*k}" height="${9*k}" rx="${3.5*k}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M${hx+4.5*k} ${hy+4*k}h${12*k}M${hx+4.5*k} ${hy+7*k}h${12*k}" stroke="#b8c7d9" stroke-width="1.3"/>`:'';
+ if(M==='back')return tail+legs+body+sp+arm+head+(o.extra||'');
  return tail+legs+body+sp+arm+head+cheek+eye+brow+nose+mouth+dmask+(o.extra||'')+fx}
 const shellBot=`<path d="M28 64h44l-2 16q-20 12 -40 0z" fill="#fffaf0" ${st}/><path d="M28 64l6 6 6 -6 6 7 6 -7 6 6 6 -6 8 0" fill="none" ${st}/>`;
 const GC='#9ad66b',GC2='#74b84a',GB='#fff2b8';
@@ -144,6 +145,53 @@ const GABU=[
  ()=>svg(wings(48,60,40)+halo(64,22,10)+dino({s:.88,x:50,y:64,c:'#fff3ee',c2:'#f5ddd5',belly:'#fffbe8',spikes:5,sc:'#e9dcff',old:1})),
 ];
 
+/* ---------- ⑤ りゅう：ドラゴン（プラチナの レアたまごから）。デザイン案 a/b/c ---------- */
+const RYU_ST={
+ a:{n:'ころりゅう',kind:'まるい ドラゴン',c:'#86d97c',c2:'#4fae54',belly:'#fff4c2',horn:'#fff0cc',wm:'#c9f2a6',acc:'#ff9ec4'},
+ b:{n:'ほのりゅう',kind:'ほのおの ドラゴン',c:'#ff7a5c',c2:'#d9493a',belly:'#ffe2a0',horn:'#fff6e0',wm:'#ffb347',acc:'#ffd23f'},
+ c:{n:'ほしりゅう',kind:'ほしぞらの ドラゴン',c:'#7484e6',c2:'#4a56b8',belly:'#e2eaff',horn:'#a8f2ff',wm:'#c3b2f7',acc:'#ffe066'}};
+const GOLD={c:'#ffd84d',c2:'#e0a51f',belly:'#fff8d6',horn:'#ffffff',wm:'#ffeb99',acc:'#ff8fb1'};
+const ANGEL={c:'#fff6f0',c2:'#f1ddd5',belly:'#fffbe8',horn:'#fff',wm:'#fff',acc:'#e9dcff'};
+let RS='a',RO={};
+const f1=n=>+n.toFixed(1);
+// こうもりの はね（s:-1 ひだり／1 みぎ）
+const batWing=(x,y,z,s,fill)=>{const X=d=>f1(x+s*d*z),Y=d=>f1(y+d*z);
+ return`<path d="M${x} ${y}Q${X(8)} ${Y(-24)} ${X(30)} ${Y(-26)}L${X(31)} ${Y(1)}Q${X(26)} ${Y(-4)} ${X(21)} ${Y(4)}Q${X(16)} ${Y(-1)} ${X(11)} ${Y(7)}Q${X(6)} ${Y(2)} ${x} ${Y(6)}z" fill="${fill}" ${st}/><path d="M${X(2)} ${y}L${X(21)} ${Y(3)}M${X(2)} ${y}L${X(11)} ${Y(6)}M${X(3)} ${Y(-2)}L${X(30)} ${Y(-24)}" fill="none" stroke="${O}" stroke-width="1.3" opacity=".45"/>`};
+const tri=(x,y,w,h,fill)=>`<path d="M${f1(x-w)} ${f1(y)}L${f1(x)} ${f1(y-h)}L${f1(x+w)} ${f1(y)}z" fill="${fill}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`;
+// あたま（つの・かお）。k：おおきさ
+function ryuHead(hx,hy,k,P,stg){const back=M==='back';let h='';
+ const hs=Math.min(1,.55+stg*.15)*k; // つのは そだつと のびる
+ if(RS==='a'){h+=[-1,1].map(s=>`<ellipse cx="${f1(hx+s*9*k)}" cy="${f1(hy-14*k)}" rx="${f1(3.6*hs)}" ry="${f1(6.5*hs)}" transform="rotate(${s*22} ${f1(hx+s*9*k)} ${f1(hy-14*k)})" fill="${P.horn}" ${st}/>`).join('')+`<path d="M${f1(hx-2*k)} ${f1(hy-16*k)}q${f1(3*k)} ${f1(-10*k)} ${f1(10*k)} ${f1(-7*k)}q${f1(-6*k)} ${f1(1*k)} ${f1(-6*k)} ${f1(7*k)}z" fill="${P.acc}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`}
+ if(RS==='b'){h+=[-1,1].map(s=>`<path d="M${f1(hx+s*6*k)} ${f1(hy-13*k)}Q${f1(hx+s*15*k)} ${f1(hy-16*k-6*hs)} ${f1(hx+s*19*k)} ${f1(hy-13*k-17*hs)}Q${f1(hx+s*13*k)} ${f1(hy-16*k)} ${f1(hx+s*13*k)} ${f1(hy-9*k)}z" fill="${P.horn}" ${st}/>`+`<path d="M${f1(hx+s*18*k)} ${f1(hy-2*k)}l${f1(s*10*k)} ${f1(-7*k)}l${f1(-s*3*k)} ${f1(11*k)}z" fill="${P.wm}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`).join('')+tri(hx,hy-16*k,3.2*k,7*hs,P.acc)}
+ if(RS==='c'){h+=[-1,1].map(s=>`<path d="M${f1(hx+s*6*k)} ${f1(hy-12*k)}L${f1(hx+s*11*k)} ${f1(hy-12*k-18*hs)}L${f1(hx+s*15*k)} ${f1(hy-11*k)}z" fill="${P.horn}" ${st}/><path d="M${f1(hx+s*9*k)} ${f1(hy-14*k)}L${f1(hx+s*11*k)} ${f1(hy-10*k-16*hs)}" stroke="#fff" stroke-width="1.6" opacity=".9"/>`).join('')}
+ h+=blob(hx,hy,20*k,17*k,2,P.c);
+ if(back)return h+tri(hx,hy-12*k,3*k,5*k,P.acc)+tri(hx,hy-3*k,3*k,5*k,P.acc);
+ if(RS==='c')h+=`<path d="M${f1(hx)} ${f1(hy-15*k)}l${f1(3*k)} ${f1(3.5*k)}l${f1(-3*k)} ${f1(3.5*k)}l${f1(-3*k)} ${f1(-3.5*k)}z" fill="${P.acc}" stroke="${O}" stroke-width="1.6"/>`;
+ h+=`<ellipse cx="${hx}" cy="${f1(hy+6.5*k)}" rx="${f1(10*k)}" ry="${f1(6.5*k)}" fill="${P.belly}" stroke="${O}" stroke-width="2"/><circle cx="${f1(hx-3*k)}" cy="${f1(hy+2.6*k)}" r="${f1(1*k)}" fill="${O}"/><circle cx="${f1(hx+3*k)}" cy="${f1(hy+2.6*k)}" r="${f1(1*k)}" fill="${O}"/>`;
+ h+=stg===4?oldFace(hx,hy-1.5*k,.85*k)+`<path d="M${f1(hx-12*k)} ${f1(hy-9*k)}l${f1(7*k)} ${f1(2*k)}M${f1(hx+12*k)} ${f1(hy-9*k)}l${f1(-7*k)} ${f1(2*k)}" stroke="#fff" stroke-width="${f1(3*k)}" stroke-linecap="round"/>`+beard(hx,hy+12*k,.9*k):face(hx,hy-1.5*k,.85*k);
+ return h}
+function ryu(stg){const P=stg===5?ANGEL:RO.gold?GOLD:RYU_ST[RS],back=M==='back',n=Math.max(1,Math.min(3,RO.heads||1));
+ const z=[.6,.66,.78,.9,.88,.8][stg],wz=[0,.35,.55,.92,.8,0][stg];
+ let wingsS=wz?batWing(40,64,wz,-1,P.wm)+batWing(60,64,wz,1,P.wm):'';
+ let tail=`<path d="M60 80Q80 88 82 68" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M60 80Q80 88 82 68" fill="none" stroke="${P.c}" stroke-width="6" stroke-linecap="round"/>`;
+ tail+=RS==='a'?`<path d="M82 68c-6 -4 -6 -12 0 -14c6 2 6 10 0 14z" fill="${P.acc}" stroke="${O}" stroke-width="2"/>`:RS==='b'?`<path d="M82 69c-6 -2 -8 -10 -2 -16c0 4 3 5 4 2c3 4 5 10 -2 14z" fill="#ffb347" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M82 66c-2 -1 -3 -4 -1 -7c1 2 3 3 3 2c1 2 0 4 -2 5z" fill="#ffe680"/>`:star(82,64,6,P.acc,2);
+ let body=blob(50,70,19,17,3,P.c);
+ if(!back){body+=`<ellipse cx="50" cy="73" rx="11" ry="12" fill="${P.belly}" stroke="none"/><path d="M42 68q8 3 16 0M41 74q9 3 18 0M42 80q8 3 16 0" fill="none" stroke="${P.c2}" stroke-width="1.6" opacity=".55"/>`;
+  if(RS==='c')body+=`<circle cx="37" cy="66" r="1.6" fill="#fff"/><circle cx="64" cy="76" r="1.3" fill="#fff"/><circle cx="62" cy="63" r="1" fill="#fff"/>`}
+ else body+=[62,70,78].map(y=>tri(50,y+3,3.4,6,P.acc)).join('');
+ const arms=back?'':`<ellipse cx="33" cy="72" rx="4.5" ry="6" transform="rotate(25 33 72)" fill="${P.c}" ${st}/><ellipse cx="67" cy="72" rx="4.5" ry="6" transform="rotate(-25 67 72)" fill="${P.c}" ${st}/>`;
+ const H=n===1?[[50,45,1]]:n===2?[[36,44,.8],[64,44,.8]]:[[50,38,.78],[27,50,.66],[73,50,.66]];
+ const necks=n===1?'':H.map(([x,y])=>`<path d="M50 62L${x} ${y}" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="M50 62L${x} ${y}" stroke="${P.c}" stroke-width="8" stroke-linecap="round"/>`).join('');
+ const heads=H.slice().reverse().map(([x,y,k])=>ryuHead(x,y,k,P,stg)).join('');
+ let out=back?tail+body+necks+heads+wingsS+feet(50,86,10,P.c2):wingsS+tail+feet(50,86,10,P.c2)+body+arms+necks+heads;
+ if(stg===0)out+=`<path d="M26 74h48l-2 12q-22 10 -44 0z" fill="${RO.gold?'#ffe98a':'#fff3c4'}" ${st}/><path d="M26 74l6 6 6 -6 6 7 6 -7 6 6 6 -6 6 6 6 -6" fill="none" ${st}/>`;
+ if(stg===3&&RS==='c'&&!back)out+=sparkle(14,30,4)+sparkle(86,24,3.5)+sparkle(90,52,2.6);
+ if(stg===4&&!back)out+=`<path d="M86 56l-3 34" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/><path d="M86 56q4 -4 8 0" fill="none" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/>`;
+ let g=`<g transform="translate(50 90) scale(${z}) translate(-50 -90)">${out}</g>`;
+ if(stg===5)g=wings(50,58,38)+halo(50,16,12)+g;
+ return svg(g)}
+const RYU=[0,1,2,3,4,5].map(i=>()=>ryu(i));
+
 /* ---------- たまご ---------- */
 const egg=(fill,deco)=>svg(`<ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="${fill}" ${st}/>${deco}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`);
 const dots=c=>[[38,40,5],[60,34,3.5],[64,62,6],[40,70,4],[52,52,3]].map(([x,y,r],k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c[k%c.length]}"/>`).join('');
@@ -155,14 +203,28 @@ const EGG={
 };
 /* レアたまご（プラチナコインの ガチャから。少し大きく キラキラ。なかの キャラは これから きめる） */
 const RARE_EGG=svg(`<defs><linearGradient id="reG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ffb3dc"/></linearGradient><clipPath id="reC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#reG)"/><g clip-path="url(#reC)" fill="none" stroke-width="5"><path d="M18 58q32 -12 64 0" stroke="#ff8fb1"/><path d="M18 64q32 -12 64 0" stroke="#7fd3ff"/><path d="M18 70q32 -12 64 0" stroke="#b28cff"/></g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/>${star(40,38,6,'#fff',1.8)}${star(63,80,4.5,'#fff',1.6)}${star(62,34,3.5,'#fff7b0',1.4)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`);
+/* きんの ドラゴンの たまご */
+const GOLD_EGG=svg(`<defs><linearGradient id="goG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#e0a51f"/></linearGradient><clipPath id="goC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#goG)"/><g clip-path="url(#goC)" fill="none" stroke="#c98a12" stroke-width="2" opacity=".55">${[44,56,68,80].map((y,i)=>[0,1,2,3,4,5].map(j=>`<path d="M${16+j*12+(i%2)*6} ${y}q6 -7 12 0"/>`).join('')).join('')}</g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/><path d="M50 30l6 8l-6 8l-6 -8z" fill="#ff8fb1" stroke="${O}" stroke-width="2"/>${star(64,70,4.5,'#fff',1.6)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`);
+/* うまれる 6じかん まえの ヒビ */
+const CRACK=`<path d="M24 52l7 5l5 -7l6 8l5 -6l6 7l5 -7l6 6l6 -5l6 4" fill="none" stroke="${O}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 59l-2 7M60 57l3 6" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`;
+// たまごの え：e={sp, r:レア, g:きん, w:はね つき}。cr でヒビ
+function eggSVG(e,cr){let s=e.sp==='ryu'?(e.g?GOLD_EGG:RARE_EGG):e.r?RARE_EGG:(EGG[e.sp]||EGG.piko);
+ if(e.w)s=s.replace(/(<svg[^>]*>)/,'$1'+batWing(28,56,.55,-1,'#d8c8ff')+batWing(72,56,.55,1,'#d8c8ff'));
+ if(cr)s=s.replace(/<\/svg>$/,CRACK+'</svg>');return s}
 const PET={
  piko:{n:'ぴこ',kind:'うちゅうの子',stages:PIKO,say:['ピコッ？','UFOで きたよ！','とびだした！','うちゅうへ しゅっぱつ！','むかしは よく とんだのう','ほしに なったよ']},
  moko:{n:'もこ',kind:'ゆめの けもの',stages:MOKO,say:['もこ…','ツノが はえた！','つばさが でた！','そらを とべる！','ふわぁ…ねむいのう','ゆめの せかいへ']},
  yura:{n:'ゆら',kind:'ゼリーの いきもの',stages:YURA,say:['ぷるん','はっぱ はえた！','トサカ じまん！','クラゲの おうさま！','ぷるぷる…のう','すけすけ てんし']},
  gabu:{n:'がぶ',kind:'ちびティラノ',stages:GABU,say:['ピィ！','がおっ','ガオー！','おうさまだ！ ゴォォ','がお…（はが ぬけた）','てんごくへ ガオ']},
+ ryu:{get n(){return RYU_ST[RS].n},get kind(){return RYU_ST[RS].kind},stages:RYU,say:['ピギャ？','はねが ある！','ちょっと とべた！','ドラゴンの おとなだ！ ガォォ','わしも むかしは よく とんだのう','そらの かなたへ']},
 };
 const STAGE=['あかちゃん','ようじ','こども','おとな','おとしより','てんし'];
 const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる',sick:'びょうき',eat:'たべる'};
-function drawPet(id,stage,mood='normal',o={}){M=mood;MK=!!o.mask;const s=PET[id].stages[stage]();M='normal';MK=false;return s}
-const api={PET,STAGE,EGG,RARE_EGG,MOODS,drawPet};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
+// o：{mask:マスク, back:うしろむき, wing:はね（ドラゴンとの こ）, gold:きんいろ, heads:くびの かず（ドラゴン）}
+const WZ=[.45,.55,.7,.85,.85,.7],WY=[66,58,58,56,56,58];
+function drawPet(id,stage,mood='normal',o={}){M=o.back?'back':mood;MK=!!o.mask;RO={gold:o.gold,heads:o.heads};let s=PET[id].stages[stage]();M='normal';MK=false;RO={};
+ if(o.wing&&id!=='ryu'){const w=WZ[stage],y=WY[stage],P=stage===5?'#fff':'#d8c8ff';s=o.back?s.replace(/<\/svg>$/,batWing(40,y,w,-1,P)+batWing(60,y,w,1,P)+'</svg>'):s.replace(/(<svg[^>]*>)/,'$1'+batWing(40,y,w,-1,P)+batWing(60,y,w,1,P))}
+ return s}
+const setRyuStyle=x=>{if(RYU_ST[x])RS=x};
+const api={PET,STAGE,EGG,RARE_EGG,GOLD_EGG,MOODS,drawPet,eggSVG,RYU_ST,setRyuStyle};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
 })();

@@ -35,7 +35,7 @@ function apply(o){for(const x of KEYS){if(!(x in o.k))continue;const nv=JSON.par
   LS.set(x,JSON.stringify(v))}
  LS.set('backup_restored_at',new Date().toISOString())}
 function summary(o){const lines=Object.keys(o.k).filter(x=>KEYS.includes(x)).map(x=>{let extra='';try{const d=JSON.parse(o.k[x]);
-  if(x==='mushihen'){const n=Object.keys(d.col||{}).length,kk=d.kk||{};extra=`（ずかん ${n}しゅ・かんけん⭐${kk.stars||0}${kk.pet?'・ペット あり':''}）`}
+  if(x==='mushihen'){const n=Object.keys(d.col||{}).length,kk=d.kk||{};extra=`（ずかん ${n}しゅ・かんけん⭐${kk.stars||0}${kk.pet||(kk.pets&&kk.pets.length)?'・ペット あり':''}）`}
   if(x==='kakewari')extra=`（⭐${Object.values(d.rec||{}).reduce((a,r)=>a+(r.s||0),0)}）`;
   if(x==='chizu')extra=`（ぬった県 ${Object.values(d.mp||{}).filter(n=>n>=2).length}・国旗 ${Object.values(d.mw||{}).filter(n=>n>=2).length}）`;
  }catch(e){}return`・${NAMES[x]}${extra}`});return lines.join('<br>')}

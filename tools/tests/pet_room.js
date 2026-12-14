@@ -13,22 +13,22 @@ await p.click('#khBtn');await p.waitForTimeout(500);await p.screenshot({path:O+'
 await p.click('#k_rice');for(const t of [300,1000,1700,2400,3700]){await p.waitForTimeout(t===300?300:700);await p.screenshot({path:O+`_eat${t}.png`,...C})}
 await p.waitForTimeout(2500);
 for(const x of ['pan','niku','cookie','cake']){await p.click('#k_'+x);await p.waitForTimeout(2000);await p.screenshot({path:O+`_${x}.png`,...C});await p.waitForTimeout(3800)}
-const tr=await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pet.trash);console.log('trash after cookie+cake',tr);
+const tr=await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pets[0].trash);console.log('trash after cookie+cake',tr);
 await p.screenshot({path:O+'_trash.png',...C});
 // ほうきで ごみを すてる
 await p.click('#k_broom');await p.waitForTimeout(800);await p.screenshot({path:O+'_sweep.png',...C});await p.waitForTimeout(3400);
-console.log('trash after broom',await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pet.trash));
+console.log('trash after broom',await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pets[0].trash));
 // トイレで うんちを ながす
 await p.click('#k_flush');await p.waitForTimeout(800);await p.screenshot({path:O+'_wave1.png',...C});await p.waitForTimeout(700);await p.screenshot({path:O+'_wave2.png',...C});await p.waitForTimeout(3400);
-console.log('poops after flush',await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pet.poops));
+console.log('poops after flush',await p.evaluate(()=>JSON.parse(localStorage.getItem('mushihen')).kk.pets[0].poops));
 // びょうき → マスク（1/3）→ えいようざい（1/2）→ なおる
-await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));const n=Date.now()+s.kk.off;Object.assign(s.kk.pet,{poops:3,dirty:n-4*36e5,nextPoop:n+36e5});localStorage.setItem('mushihen',JSON.stringify(s))});await p.reload();await p.waitForTimeout(400);await p.click('#khBtn');await p.waitForTimeout(400);await p.screenshot({path:O+'_sick.png',...C});
-const ill=()=>p.evaluate(()=>{const q=JSON.parse(localStorage.getItem('mushihen')).kk.pet;return{sick:!!q.sick,ill:q.ill,mask:!!q.mask}});
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));const n=Date.now()+s.kk.off;Object.assign(s.kk.pets[0],{poops:3,dirty:n-4*36e5,nextPoop:n+36e5});localStorage.setItem('mushihen',JSON.stringify(s))});await p.reload();await p.waitForTimeout(400);await p.click('#khBtn');await p.waitForTimeout(400);await p.screenshot({path:O+'_sick.png',...C});
+const ill=()=>p.evaluate(()=>{const q=JSON.parse(localStorage.getItem('mushihen')).kk.pets[0];return{sick:!!q.sick,ill:q.ill,mask:!!q.mask}});
 console.log('sick',JSON.stringify(await ill()));
 await p.click('#k_mask');await p.waitForTimeout(700);await p.screenshot({path:O+'_mask.png',...C});console.log('after mask',JSON.stringify(await ill()));
 await p.click('#k_eiyo');await p.waitForTimeout(700);console.log('after eiyo',JSON.stringify(await ill()));
 await p.waitForTimeout(3000);await p.screenshot({path:O+'_cured.png',...C});
 // マスクは 1日で きえる
-await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.kk.off+=864e5+1000;s.kk.pet.hunger=90;s.kk.pet.poops=0;delete s.kk.pet.dirty;localStorage.setItem('mushihen',JSON.stringify(s))});await p.reload();await p.waitForTimeout(400);
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.kk.off+=864e5+1000;s.kk.pets[0].hunger=90;s.kk.pets[0].poops=0;delete s.kk.pets[0].dirty;localStorage.setItem('mushihen',JSON.stringify(s))});await p.reload();await p.waitForTimeout(400);
 console.log('next day',JSON.stringify(await ill()));
 console.log(errs);await b.close()})();
