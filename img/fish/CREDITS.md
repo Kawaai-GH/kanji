@@ -1,0 +1,20 @@
+# 深海魚の画像のクレジット
+
+元の写真（または パブリックドメインの 絵）を切り抜き、イラスト風のタッチに加工しています（`python3 tools/stylize.py --fish`、加工前は `tools/fish_src/`）。加工後の画像も 元と同じ ライセンスで 提供します。
+
+| ファイル | なまえ | 元画像 | 作者 | ライセンス |
+|---|---|---|---|---|
+| kinme.webp | キンメダイ | https://commons.wikimedia.org/wiki/File:Beryx_long_(Beryx_splendens)_(Ifremer_00763-87519).jpg | Hugues Evano / Ifremer | CC BY 4.0 |
+| hadaka.webp | ハダカイワシ | https://commons.wikimedia.org/wiki/File:Myctophum_punctatum1.jpg | Emma Kissling（むかしの 図鑑の 絵） | パブリックドメイン |
+| ginzame.webp | ギンザメ | https://commons.wikimedia.org/wiki/File:Chimaera_phantasma_in_an_aquarium(2).jpg | 出羽雀台 | CC BY-SA 4.0 |
+| mizuuo.webp | ミズウオ | https://commons.wikimedia.org/wiki/File:Alepisaurus_ferox_on_deck.jpg | Allen Shimada / NOAA | パブリックドメイン |
+| muneeso.webp | ハチェットフィッシュ | https://commons.wikimedia.org/wiki/File:ArgyropelecusAculeatus.jpg | NOAA/NMFS/SEFSC Pascagoula Laboratory | パブリックドメイン |
+| houraieso.webp | ホウライエソ | https://commons.wikimedia.org/wiki/File:Grand_croc_petit_fil_(Chauliodus_sloani)_de_Méditerranée_(Ifremer_00676-78846_-_32279).jpg | Isabelle Cheret / Ifremer | CC BY 4.0 |
+| onikinme.webp | オニキンメ | https://commons.wikimedia.org/wiki/File:Anoplogaster_cornuta_iceland.jpg | Brian Suda | CC BY-SA 2.0 |
+| fukurounagi.webp | フクロウナギ | https://commons.wikimedia.org/wiki/File:Eurypharynx.jpg | Alexei Orlov（FishBase） | CC BY 3.0 |
+| rabuka.webp | ラブカ | https://commons.wikimedia.org/wiki/File:Chlamydoselachus_anguineus2.jpg | Citron | CC BY-SA 3.0 |
+| chochin.webp | チョウチンアンコウ | https://commons.wikimedia.org/wiki/File:Specimen_of_Atlantic_Footballfish_(the_Port_of_Nagoya_Public_Aquarium).jpg | KKPCW（名古屋港水族館の 標本） | CC BY-SA 4.0 |
+| ryugu.webp | リュウグウノツカイ | https://commons.wikimedia.org/wiki/File:Regalecus_glesne,_Naturhistorisches_Museum_Wien.jpg | Sandstein（ウィーン自然史博物館の標本） | CC BY 3.0 |
+| coela.webp | シーラカンス | https://commons.wikimedia.org/wiki/File:Coelacanth_off_Pumula_on_the_KwaZulu-Natal_South_Coast,_South_Africa,_on_22_November_2019.png | Bruce A.S. Henderson | CC BY 4.0 |
+| mitsukuri.webp | ミツクリザメ | https://commons.wikimedia.org/wiki/File:Mistukurina_owstoni_museum_victoria.jpg | Dianne Bray / Museum Victoria | CC BY 3.0 AU |
+| megamouth.webp | メガマウス | https://commons.wikimedia.org/wiki/File:Megachasma_pelagios.jpg | CSIRO National Fish Collection | CC BY 3.0 |

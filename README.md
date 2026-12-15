@@ -31,6 +31,7 @@
 
 - 書き順データ：KanjiVG（Ulrich Apel, CC BY-SA 3.0）http://kanjivg.tagaini.net
 - 虫の写真：Wikimedia Commons の各作者（`img/bugs/CREDITS.md`）
+- 深海魚の写真：Wikimedia Commons の各作者・NOAA など（`img/fish/CREDITS.md`）
 - 都道府県の形：地球地図日本（国土地理院）を jpn-atlas（BSD-3-Clause）で変換
 - 国旗：flag-icons（MIT）／国名・地域：world-countries（ODbL）／人口：世界銀行
 - three.js（MIT）
