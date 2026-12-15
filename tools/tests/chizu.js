@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const O=process.argv[2];const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('TUNNEL'))errs.push(m.text())});
 await p.goto('http://localhost:8765/chizu/');await p.waitForTimeout(600);await p.screenshot({path:O+'_home.png',fullPage:true});
-async function play(menuSel,lvSel,wrong=0,shotName){await p.click('#homeBtn').catch(()=>{});await p.evaluate(()=>home());await p.click(menuSel);await p.waitForTimeout(150);await p.click(lvSel);await p.waitForTimeout(300);let n=0;
+async function play(menuSel,lvSel,wrong=0,shotName){await p.evaluate(()=>home());await p.click(menuSel);await p.waitForTimeout(150);await p.click(lvSel);await p.waitForTimeout(300);let n=0;
  for(let k=0;k<40;k++){if(await p.evaluate(()=>scr)!=='quiz')break;
   const q=await p.evaluate(()=>{const q=Q.list[Q.i];return{type:q.type,c:correctOf(q),opts:q.opts,lock:Q.lock}});
   if(q.lock){const nx=await p.$('#nx');if(nx)await nx.click();await p.waitForTimeout(150);continue}
