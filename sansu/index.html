@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 </head>
 <body>
 <header class="top">
-  <button class="hb" id="homeBtn" aria-label="ホームへ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+  <button class="hb show" id="homeBtn" aria-label="トップへ もどる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
   <h1 id="ttl">さんすう タワー</h1>
   <div class="tstat" id="tstat"></div>
 </header>
@@ -252,8 +252,9 @@ const stageOpen=s=>worldOpen(s.w)&&(s.isBoss?s.w.st.every(x=>stars(x.id)>0):s.j=
 
 /* ===== がめん ===== */
 let scr='home';
-function show(id,t){scr=id;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));$('#homeBtn').classList.toggle('show',id!=='home');$('#ttl').textContent=t||'さんすう タワー';window.scrollTo(0,0)}
-$('#homeBtn').onclick=()=>{stopT();home()};
+function show(id,t){scr=id;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));$('#homeBtn').setAttribute('aria-label',id==='home'?'トップへ もどる':'ホームへ');$('#ttl').textContent=t||'さんすう タワー';window.scrollTo(0,0)}
+// 🏠：アプリの ホームでは あつドラの トップへ、ほかの がめんでは アプリの ホームへ
+$('#homeBtn').onclick=()=>{if(scr==='home'){location.href='../';return}stopT();home()};
 
 function home(){show('home');
  const tot=ALL.reduce((a,s)=>a+stars(s.id),0),max=ALL.length*3;
