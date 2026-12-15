@@ -1,0 +1,246 @@
+{
+ "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
+ "next": "bug",
+ "bug_candidates": [
+  [
+   "Dynastes tityus",
+   "ヒガシヘラクレス（ティティウスシロカブト）"
+  ],
+  [
+   "Chalcosoma moellenkampi",
+   "モーレンカンプオオカブト"
+  ],
+  [
+   "Odontolabis",
+   "オウゴンオニクワガタの なかま（ツヤクワガタ）"
+  ],
+  [
+   "Prosopocoilus savagei",
+   "サバゲノコギリクワガタ"
+  ],
+  [
+   "Trypoxylus dichotomus tsunobosonis",
+   "タイワンカブト（コカブト Eophileurus chinensis でも よい）"
+  ],
+  [
+   "Eophileurus chinensis",
+   "コカブト"
+  ],
+  [
+   "Pseudotorynorrhina japonica",
+   "シロテンハナムグリ（ハナムグリの なかまでも よい）"
+  ],
+  [
+   "Popillia japonica",
+   "マメコガネ"
+  ],
+  [
+   "Anomala cuprea",
+   "ドウガネブイブイ"
+  ],
+  [
+   "Coccinella septempunctata",
+   "ナナホシテントウ"
+  ],
+  [
+   "Harmonia axyridis",
+   "ナミテントウ"
+  ],
+  [
+   "Cybister chinensis",
+   "ゲンゴロウ"
+  ],
+  [
+   "Lethocerus deyrollei",
+   "タガメ"
+  ],
+  [
+   "Ranatra chinensis",
+   "ミズカマキリ"
+  ],
+  [
+   "Tenodera sinensis",
+   "オオカマキリ"
+  ],
+  [
+   "Mantis religiosa",
+   "ウスバカマキリ"
+  ],
+  [
+   "Locusta migratoria",
+   "トノサマバッタ"
+  ],
+  [
+   "Acrida cinerea",
+   "ショウリョウバッタ"
+  ],
+  [
+   "Teleogryllus emma",
+   "エンマコオロギ"
+  ],
+  [
+   "Meimuna opalifera",
+   "ツクツクボウシ"
+  ],
+  [
+   "Graptopsaltria nigrofuscata",
+   "アブラゼミ"
+  ],
+  [
+   "Cryptotympana facialis",
+   "クマゼミ"
+  ],
+  [
+   "Anax parthenope",
+   "ギンヤンマ"
+  ],
+  [
+   "Anotogaster sieboldii",
+   "オニヤンマ"
+  ],
+  [
+   "Sasakia charonda",
+   "オオムラサキ"
+  ],
+  [
+   "Ornithoptera alexandrae",
+   "アレクサンドラトリバネアゲハ"
+  ],
+  [
+   "Morpho menelaus",
+   "モルフォチョウ"
+  ],
+  [
+   "Attacus atlas",
+   "ヨナグニサン（アトラスガ）"
+  ],
+  [
+   "Phyllium",
+   "コノハムシ"
+  ],
+  [
+   "Phobaeticus",
+   "ナナフシの なかま"
+  ],
+  [
+   "Titanus giganteus",
+   "タイタンオオウスバカミキリ"
+  ],
+  [
+   "Batocera lineolata",
+   "シロスジカミキリ"
+  ],
+  [
+   "Carabus blaptoides",
+   "マイマイカブリ"
+  ],
+  [
+   "Dynastes satanas",
+   "サタンオオカブト（真上の 標本写真が 見つかったら）"
+  ]
+ ],
+ "fish_candidates": [
+  [
+   "Psychrolutes marcidus",
+   "ニュウドウカジカ（写真が あれば。絵は つかわない）"
+  ],
+  [
+   "Macropinna microstoma",
+   "デメニギス"
+  ],
+  [
+   "Halieutaea stellata",
+   "アカグツ"
+  ],
+  [
+   "Chaunax",
+   "ミドリフサアンコウ（フサアンコウの なかま）"
+  ],
+  [
+   "Malacosteus niger",
+   "オオクチホシエソ"
+  ],
+  [
+   "Gigantura",
+   "ボウエンギョ"
+  ],
+  [
+   "Bathypterois grallator",
+   "ナガヅエエソ"
+  ],
+  [
+   "Coryphaenoides",
+   "ソコダラの なかま"
+  ],
+  [
+   "Eptatretus burgeri",
+   "ヌタウナギ"
+  ],
+  [
+   "Somniosus",
+   "オンデンザメ"
+  ],
+  [
+   "Hexanchus griseus",
+   "カグラザメ"
+  ],
+  [
+   "Dalatias licha",
+   "ヨロイザメ"
+  ],
+  [
+   "Centroscymnus",
+   "ユメザメ"
+  ],
+  [
+   "Liparidae",
+   "クサウオの なかま（シンカイクサウオ）"
+  ],
+  [
+   "Idiacanthus",
+   "ホテイエソの なかま"
+  ],
+  [
+   "Saccopharynx",
+   "フクロウナギの なかま（フウセンウナギ）"
+  ],
+  [
+   "Cyclothone",
+   "ヨコエソの なかま"
+  ],
+  [
+   "Opisthoproctus",
+   "デメニギスの なかま（ヒナデメニギス）"
+  ],
+  [
+   "Polyipnus",
+   "ホウネンエソ"
+  ],
+  [
+   "Diretmus argenteus",
+   "ギンメダイの なかま"
+  ],
+  [
+   "Zenopsis nebulosa",
+   "マトウダイの なかま（カガミダイ）"
+  ],
+  [
+   "Lophiomus setigerus",
+   "アンコウ（キアンコウ）"
+  ],
+  [
+   "Ateleopus japonicus",
+   "シャチブリ"
+  ],
+  [
+   "Zu cristatus",
+   "サケガシラの なかま（ユキフリソデウオ）"
+  ],
+  [
+   "Trachipterus",
+   "サケガシラ"
+  ]
+ ],
+ "log": [],
+ "skipped": []
+}
