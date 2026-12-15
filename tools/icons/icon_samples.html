@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>あつドラ アイコン案</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+<style>body{font-family:"Zen Maru Gothic",sans-serif;background:#fdf8ef;color:#2b3a67;margin:16px;width:1000px}
+h1{font-size:26px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:2px solid #e6dcc8;border-radius:18px;padding:12px;text-align:center}
+.ic{width:200px;height:200px;border-radius:44px;overflow:hidden;margin:0 auto;box-shadow:0 4px 12px rgba(0,0,0,.18)}.ic svg{width:100%;height:100%;display:block}
+.card b{display:block;font-size:20px;margin-top:8px}.card p{margin:4px 0 0;font-size:13px}
+.home{margin-top:22px;padding:26px;border-radius:30px;background:linear-gradient(160deg,#5b7fd6,#8f6fd0 55%,#f0a0b8);display:flex;gap:34px;justify-content:center}
+.app{width:84px;text-align:center;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.4)}.app .ic{width:84px;height:84px;border-radius:19px;margin-bottom:6px}</style>
+<h1>あつドラ アイコン案（ずかんの 上に ドラゴン）</h1>
+<div class="grid" id="g"></div>
+<div class="home" id="h"></div>
+<script src="../../img/pets/pets.js"></script>
+<script>
+const O='#2b3a67';
+const put=(s,x,y,w)=>s.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+const bug=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="4.2" fill="#e0463b" stroke="${O}" stroke-width="1"/><path d="M0 -4.2v8.4" stroke="${O}" stroke-width="1"/><circle cx="-1.8" cy="-.8" r=".9" fill="${O}"/><circle cx="1.8" cy="1.4" r=".9" fill="${O}"/><circle cy="-4.6" r="1.8" fill="${O}"/></g>`;
+const fish=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-5 0q4-4 8 0q-4 4-8 0zM3 0l3-2.6v5.2z" fill="#4aa8e0" stroke="${O}" stroke-width="1" stroke-linejoin="round"/><circle cx="-2.6" cy="-.4" r=".7" fill="${O}"/></g>`;
+const openBook=(c='#e0463b',pg='#fffaf0')=>`<path d="M6 74L6 95Q28 89 50 95Q72 89 94 95L94 74z" fill="${c}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 70Q30 63 50 71L50 92Q30 85 9 91z" fill="${pg}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M91 70Q70 63 50 71L50 92Q70 85 91 91z" fill="${pg}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M14 76q14-4 30 1M14 81q14-4 30 1M56 77q14-5 30-1M56 82q14-5 30-1" stroke="#d9cfb8" stroke-width="1.2" fill="none"/>${bug(22,85)}${fish(73,85)}`;
+const closedBook=(c='#3b6fd8')=>`<path d="M10 72h80v20h-80z" fill="#fffaf0" stroke="${O}" stroke-width="2.2"/><path d="M10 76h80M10 80h80M10 84h80M10 88h80" stroke="#d9cfb8" stroke-width="1"/><path d="M6 66h88l-4 8h-82z" fill="${c}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 92h86v5h-86z" fill="${c}" stroke="${O}" stroke-width="2.2"/><rect x="34" y="67.5" width="32" height="5" rx="2" fill="#ffd23f" stroke="${O}" stroke-width="1.2"/>`;
+const stars=(c='#fff')=>[[12,14,3],[86,12,2.4],[90,40,2],[8,44,1.8]].map(([x,y,r])=>`<path d="M${x} ${y-r*2}Q${x} ${y} ${x+r*2} ${y}Q${x} ${y} ${x} ${y+r*2}Q${x} ${y} ${x-r*2} ${y}Q${x} ${y} ${x} ${y-r*2}z" fill="${c}" opacity=".9"/>`).join('');
+const ICONS=[
+ {n:'1. ころりゅう と ひらいた ずかん',d:'みどりの ドラゴンが ずかんの 上で にっこり。むし と さかなの ページ',svg:`<rect width="100" height="100" fill="#bfe8ff"/><circle cx="50" cy="44" r="34" fill="#e3f6ff"/>${stars()}${openBook()}${put(drawPet('ryu',3,'happy'),12,-2,76)}`},
+ {n:'2. ずかんに すわる ドラゴン',d:'あつい ずかんの 本に こどもの ころりゅうが すわる',svg:`<rect width="100" height="100" fill="#ffe9a8"/><circle cx="50" cy="40" r="32" fill="#fff4cf"/>${stars('#fff')}${closedBook()}${put(drawPet('ryu',2,'happy'),12,4,76)}`},
+ {n:'3. きんの ドラゴン',d:'よぞらの いろに きんの ドラゴン。とくべつ かんが でる',svg:`<rect width="100" height="100" fill="#2b3a67"/><circle cx="50" cy="44" r="34" fill="#3d4f8a"/>${stars('#ffe680')}${openBook('#8a5cd6')}${put(drawPet('ryu',3,'happy',{gold:1}),12,-2,76)}`},
+ {n:'4. 3びきの ドラゴン',d:'ころりゅう・ほのりゅう・ほしりゅうが ずかんから かおを だす',svg:`<rect width="100" height="100" fill="#d8f0c8"/>${stars()}${put(drawPet('ryub',1,'happy'),-4,14,52)}${put(drawPet('ryuc',1,'normal'),52,14,52)}${put(drawPet('ryu',2,'happy'),20,-2,62)}${openBook('#ff8a3c')}`},
+];
+document.getElementById('g').innerHTML=ICONS.map(i=>`<div class="card"><div class="ic"><svg viewBox="0 0 100 100">${i.svg}</svg></div><b>${i.n}</b><p>${i.d}</p></div>`).join('');
+document.getElementById('h').innerHTML=ICONS.map(i=>`<div class="app"><div class="ic"><svg viewBox="0 0 100 100">${i.svg}</svg></div>あつドラ</div>`).join('');
+</script>
