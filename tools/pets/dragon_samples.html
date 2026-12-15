@@ -1,17 +1,18 @@
-<!doctype html><meta charset="utf-8"><title>ドラゴン デザイン案</title>
+<!doctype html><meta charset="utf-8"><title>ドラゴン（3しゅるい）</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
 <style>body{font-family:"Zen Maru Gothic",sans-serif;background:#fdf8ef;color:#2b3a67;margin:16px;width:1100px}
 h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:18px 0 4px}.row{display:flex;gap:6px;align-items:flex-end;background:#fff;border:2px solid #e6dcc8;border-radius:16px;padding:8px}
-.c{width:118px;text-align:center;font-size:12px;font-weight:900}.c svg{width:110px;height:110px;display:block;margin:auto}.sep{width:2px;align-self:stretch;background:#eee}</style>
-<h1>ドラゴン デザイン案（A・B・C から えらんでね）</h1>
+.c{width:118px;text-align:center;font-size:12px;font-weight:900}.c svg{width:110px;height:110px;display:block;margin:auto}.sep{width:2px;align-self:stretch;background:#eee}
+.g svg{filter:drop-shadow(0 0 4px #fff3a0) drop-shadow(0 0 10px rgba(255,196,20,.8))}</style>
+<h1>ドラゴン（レアたまごから うまれる 3しゅるい）</h1>
 <div id="out"></div>
 <script src="../../img/pets/pets.js"></script>
 <script>
-const out=document.getElementById('out'),C=(svg,t)=>`<div class="c">${svg}${t}</div>`;
+const out=document.getElementById('out'),C=(svg,t,g)=>`<div class="c${g?' g':''}">${svg}${t}</div>`;
 let h='';
-for(const [s,lab] of [['a','A'],['b','B'],['c','C']]){setRyuStyle(s);const N=RYU_ST[s];
- h+=`<h2>${lab}：${N.n}（${N.kind}）</h2><div class="row">${C(eggSVG({sp:'ryu',r:1}),'たまご')+C(eggSVG({sp:'ryu',r:1},1),'ヒビ（6じかん まえ）')+[0,1,2,3,4,5].map(i=>C(drawPet('ryu',i),STAGE[i])).join('')}</div>
- <div class="row">${C(drawPet('ryu',3,'happy'),'よろこぶ')+C(drawPet('ryu',2,'sick'),'びょうき')+C(drawPet('ryu',3,'normal',{back:1}),'うしろむき')+'<span class="sep"></span>'+C(eggSVG({sp:'ryu',g:1,r:1}),'きんの たまご')+C(drawPet('ryu',1,'normal',{gold:1,heads:2}),'きん 2くび ようじ')+C(drawPet('ryu',3,'normal',{gold:1,heads:2}),'きん 2くび おとな')+C(drawPet('ryu',3,'happy',{gold:1,heads:3}),'きん 3くび おとな')+C(drawPet('ryu',3,'normal',{gold:1}),'きん 1くび')}</div>`}
+for(const sp of ['ryu','ryub','ryuc']){const N=PET[sp];
+ h+=`<h2>${N.n}（${N.kind}）</h2><div class="row">${C(eggSVG({sp,r:1}),'たまご')+C(eggSVG({sp,r:1},1),'ヒビ（6じかん まえ）')+[0,1,2,3,4,5].map(i=>C(drawPet(sp,i),STAGE[i])).join('')}</div>
+ <div class="row">${C(drawPet(sp,3,'happy'),'よろこぶ')+C(drawPet(sp,2,'sick'),'びょうき')+C(drawPet(sp,3,'normal',{back:1}),'うしろむき')+'<span class="sep"></span>'+C(eggSVG({sp,g:1,r:1}),'きんの たまご',1)+C(drawPet(sp,1,'normal',{gold:1,heads:2}),'きん 2くび ようじ',1)+C(drawPet(sp,3,'normal',{gold:1,heads:2}),'きん 2くび おとな',1)+C(drawPet(sp,3,'happy',{gold:1,heads:3}),'きん 3くび おとな',1)+C(drawPet(sp,3,'normal',{gold:1}),'きん 1くび',1)}</div>`}
 h+=`<h2>ドラゴン × ほかの キャラ → はねが つく</h2><div class="row">${['piko','moko','yura','gabu'].map(sp=>C(eggSVG({sp,w:1}),'はねつき たまご')+C(drawPet(sp,3,'normal',{wing:1}),PET[sp].n+' おとな')).join('')}</div>`;
 out.innerHTML=h;
 </script>

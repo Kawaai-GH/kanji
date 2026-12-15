@@ -24,6 +24,7 @@ await p.click('#k_gem');await p.waitForTimeout(700);await p.screenshot({path:O+'
 let k=await kk();console.log('gem → eggs',JSON.stringify(k.eggs),'gem left',k.items.gem);
 // 3) ドラゴン どうし → きん 2くび、2くびと → 3くび（さいだい）
 await setup(adult('ryu')+','+adult('ryu'));await p.click('#k_gem');await p.waitForTimeout(2600);k=await kk();console.log('ryu×ryu',JSON.stringify(k.eggs));
+await setup(adult('ryub')+','+adult('ryuc'));await p.click('#k_gem');await p.waitForTimeout(2600);k=await kk();console.log('ほのりゅう×ほしりゅう',JSON.stringify(k.eggs));
 await setup(adult('ryu',{g:1,h:2})+','+adult('ryu'));await p.click('#k_gem');await p.waitForTimeout(2600);k=await kk();console.log('2くび×ryu',JSON.stringify(k.eggs));
 await setup(adult('ryu',{g:1,h:3})+','+adult('ryu',{g:1,h:3}));await p.click('#k_gem');await p.waitForTimeout(2600);k=await kk();console.log('3くび×3くび',JSON.stringify(k.eggs));
 await p.screenshot({path:O+'_gold3.png',...C});

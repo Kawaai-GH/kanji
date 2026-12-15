@@ -150,7 +150,11 @@ const RYU_ST={
  a:{n:'ころりゅう',kind:'まるい ドラゴン',c:'#86d97c',c2:'#4fae54',belly:'#fff4c2',horn:'#fff0cc',wm:'#c9f2a6',acc:'#ff9ec4'},
  b:{n:'ほのりゅう',kind:'ほのおの ドラゴン',c:'#ff7a5c',c2:'#d9493a',belly:'#ffe2a0',horn:'#fff6e0',wm:'#ffb347',acc:'#ffd23f'},
  c:{n:'ほしりゅう',kind:'ほしぞらの ドラゴン',c:'#7484e6',c2:'#4a56b8',belly:'#e2eaff',horn:'#a8f2ff',wm:'#c3b2f7',acc:'#ffe066'}};
-const GOLD={c:'#ffd84d',c2:'#e0a51f',belly:'#fff8d6',horn:'#ffffff',wm:'#ffeb99',acc:'#ff8fb1'};
+// きんいろ：グラデーションで きんぞくの ように ひかる（userSpaceOnUse なので まっすぐな くびにも つく）
+const GOLD={c:'url(#rgG)',c2:'#b97a00',belly:'url(#rgB)',horn:'#fffbe8',wm:'url(#rgW)',acc:'#ff6fa8'};
+const GOLD_DEFS=`<defs><linearGradient id="rgG" gradientUnits="userSpaceOnUse" x1="22" y1="14" x2="78" y2="96"><stop offset="0" stop-color="#fff7c8"/><stop offset=".26" stop-color="#ffc414"/><stop offset=".42" stop-color="#fff3a6"/><stop offset=".58" stop-color="#eba800"/><stop offset=".8" stop-color="#c98500"/><stop offset="1" stop-color="#ffd84a"/></linearGradient><linearGradient id="rgB" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="60" y2="90"><stop offset="0" stop-color="#fffdf0"/><stop offset=".55" stop-color="#ffe88a"/><stop offset="1" stop-color="#f7c53a"/></linearGradient><linearGradient id="rgW" gradientUnits="userSpaceOnUse" x1="10" y1="36" x2="90" y2="72"><stop offset="0" stop-color="#f0b000"/><stop offset=".3" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc414"/><stop offset=".72" stop-color="#fff0a0"/><stop offset="1" stop-color="#d99000"/></linearGradient></defs>`;
+// ちかちか ひかる ほし
+const twk=(x,y,r,d,c='#fff8c8')=>`<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="${d}s" repeatCount="indefinite"/><path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="#d99a00" stroke-width="1"/></g>`;
 const ANGEL={c:'#fff6f0',c2:'#f1ddd5',belly:'#fffbe8',horn:'#fff',wm:'#fff',acc:'#e9dcff'};
 let RS='a',RO={};
 const f1=n=>+n.toFixed(1);
@@ -164,7 +168,7 @@ function ryuHead(hx,hy,k,P,stg){const back=M==='back';let h='';
  if(RS==='a'){h+=[-1,1].map(s=>`<ellipse cx="${f1(hx+s*9*k)}" cy="${f1(hy-14*k)}" rx="${f1(3.6*hs)}" ry="${f1(6.5*hs)}" transform="rotate(${s*22} ${f1(hx+s*9*k)} ${f1(hy-14*k)})" fill="${P.horn}" ${st}/>`).join('')+`<path d="M${f1(hx-2*k)} ${f1(hy-16*k)}q${f1(3*k)} ${f1(-10*k)} ${f1(10*k)} ${f1(-7*k)}q${f1(-6*k)} ${f1(1*k)} ${f1(-6*k)} ${f1(7*k)}z" fill="${P.acc}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`}
  if(RS==='b'){h+=[-1,1].map(s=>`<path d="M${f1(hx+s*6*k)} ${f1(hy-13*k)}Q${f1(hx+s*15*k)} ${f1(hy-16*k-6*hs)} ${f1(hx+s*19*k)} ${f1(hy-13*k-17*hs)}Q${f1(hx+s*13*k)} ${f1(hy-16*k)} ${f1(hx+s*13*k)} ${f1(hy-9*k)}z" fill="${P.horn}" ${st}/>`+`<path d="M${f1(hx+s*18*k)} ${f1(hy-2*k)}l${f1(s*10*k)} ${f1(-7*k)}l${f1(-s*3*k)} ${f1(11*k)}z" fill="${P.wm}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`).join('')+tri(hx,hy-16*k,3.2*k,7*hs,P.acc)}
  if(RS==='c'){h+=[-1,1].map(s=>`<path d="M${f1(hx+s*6*k)} ${f1(hy-12*k)}L${f1(hx+s*11*k)} ${f1(hy-12*k-18*hs)}L${f1(hx+s*15*k)} ${f1(hy-11*k)}z" fill="${P.horn}" ${st}/><path d="M${f1(hx+s*9*k)} ${f1(hy-14*k)}L${f1(hx+s*11*k)} ${f1(hy-10*k-16*hs)}" stroke="#fff" stroke-width="1.6" opacity=".9"/>`).join('')}
- h+=blob(hx,hy,20*k,17*k,2,P.c);
+ h+=blob(hx,hy,20*k,17*k,2,P.c);if(RO.gold&&stg<5)h+=`<path d="M${f1(hx-14*k)} ${f1(hy-4*k)}q${f1(2*k)} ${f1(-9*k)} ${f1(11*k)} ${f1(-11*k)}" fill="none" stroke="#fff" stroke-width="${f1(2.8*k)}" stroke-linecap="round" opacity=".9"/>`;
  if(back)return h+tri(hx,hy-12*k,3*k,5*k,P.acc)+tri(hx,hy-3*k,3*k,5*k,P.acc);
  if(RS==='c')h+=`<path d="M${f1(hx)} ${f1(hy-15*k)}l${f1(3*k)} ${f1(3.5*k)}l${f1(-3*k)} ${f1(3.5*k)}l${f1(-3*k)} ${f1(-3.5*k)}z" fill="${P.acc}" stroke="${O}" stroke-width="1.6"/>`;
  h+=`<ellipse cx="${hx}" cy="${f1(hy+6.5*k)}" rx="${f1(10*k)}" ry="${f1(6.5*k)}" fill="${P.belly}" stroke="${O}" stroke-width="2"/><circle cx="${f1(hx-3*k)}" cy="${f1(hy+2.6*k)}" r="${f1(1*k)}" fill="${O}"/><circle cx="${f1(hx+3*k)}" cy="${f1(hy+2.6*k)}" r="${f1(1*k)}" fill="${O}"/>`;
@@ -185,12 +189,14 @@ function ryu(stg){const P=stg===5?ANGEL:RO.gold?GOLD:RYU_ST[RS],back=M==='back',
  const heads=H.slice().reverse().map(([x,y,k])=>ryuHead(x,y,k,P,stg)).join('');
  let out=back?tail+body+necks+heads+wingsS+feet(50,86,10,P.c2):wingsS+tail+feet(50,86,10,P.c2)+body+arms+necks+heads;
  if(stg===0)out+=`<path d="M26 74h48l-2 12q-22 10 -44 0z" fill="${RO.gold?'#ffe98a':'#fff3c4'}" ${st}/><path d="M26 74l6 6 6 -6 6 7 6 -7 6 6 6 -6 6 6 6 -6" fill="none" ${st}/>`;
- if(stg===3&&RS==='c'&&!back)out+=sparkle(14,30,4)+sparkle(86,24,3.5)+sparkle(90,52,2.6);
+ if(stg===3&&RS==='c'&&!back&&!RO.gold)out+=sparkle(14,30,4)+sparkle(86,24,3.5)+sparkle(90,52,2.6);
+ if(RO.gold&&stg<5){if(!back)out+=`<path d="M37 62q-4 6 -2 15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>`;out=GOLD_DEFS+out+twk(14,34,5,0)+twk(88,26,4,.6)+twk(86,62,3.5,1.2)+twk(18,66,3,.9)}
  if(stg===4&&!back)out+=`<path d="M86 56l-3 34" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/><path d="M86 56q4 -4 8 0" fill="none" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/>`;
  let g=`<g transform="translate(50 90) scale(${z}) translate(-50 -90)">${out}</g>`;
  if(stg===5)g=wings(50,58,38)+halo(50,16,12)+g;
  return svg(g)}
-const RYU=[0,1,2,3,4,5].map(i=>()=>ryu(i));
+const RYU=v=>[0,1,2,3,4,5].map(i=>()=>{RS=v;return ryu(i)});
+const isDragon=sp=>/^ryu/.test(sp||'');
 
 /* ---------- たまご ---------- */
 const egg=(fill,deco)=>svg(`<ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="${fill}" ${st}/>${deco}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`);
@@ -204,27 +210,30 @@ const EGG={
 /* レアたまご（プラチナコインの ガチャから。少し大きく キラキラ。なかの キャラは これから きめる） */
 const RARE_EGG=svg(`<defs><linearGradient id="reG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ffb3dc"/></linearGradient><clipPath id="reC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#reG)"/><g clip-path="url(#reC)" fill="none" stroke-width="5"><path d="M18 58q32 -12 64 0" stroke="#ff8fb1"/><path d="M18 64q32 -12 64 0" stroke="#7fd3ff"/><path d="M18 70q32 -12 64 0" stroke="#b28cff"/></g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/>${star(40,38,6,'#fff',1.8)}${star(63,80,4.5,'#fff',1.6)}${star(62,34,3.5,'#fff7b0',1.4)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`);
 /* きんの ドラゴンの たまご */
-const GOLD_EGG=svg(`<defs><linearGradient id="goG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#e0a51f"/></linearGradient><clipPath id="goC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#goG)"/><g clip-path="url(#goC)" fill="none" stroke="#c98a12" stroke-width="2" opacity=".55">${[44,56,68,80].map((y,i)=>[0,1,2,3,4,5].map(j=>`<path d="M${16+j*12+(i%2)*6} ${y}q6 -7 12 0"/>`).join('')).join('')}</g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/><path d="M50 30l6 8l-6 8l-6 -8z" fill="#ff8fb1" stroke="${O}" stroke-width="2"/>${star(64,70,4.5,'#fff',1.6)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`);
+const GOLD_EGG=svg(`<defs><linearGradient id="goG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".3" stop-color="#ffc414"/><stop offset=".46" stop-color="#fff3a6"/><stop offset=".64" stop-color="#eba800"/><stop offset="1" stop-color="#a86c00"/></linearGradient><clipPath id="goC"><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z"/></clipPath></defs><ellipse cx="50" cy="90" rx="22" ry="4" fill="#000" opacity=".1"/><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="url(#goG)"/><g clip-path="url(#goC)" fill="none" stroke="#c98a12" stroke-width="2" opacity=".55">${[44,56,68,80].map((y,i)=>[0,1,2,3,4,5].map(j=>`<path d="M${16+j*12+(i%2)*6} ${y}q6 -7 12 0"/>`).join('')).join('')}</g><path d="M50 14C68 14 78 44 78 62C78 80 66 90 50 90C34 90 22 80 22 62C22 44 32 14 50 14z" fill="none" ${st}/><path d="M50 30l6 8l-6 8l-6 -8z" fill="#ff8fb1" stroke="${O}" stroke-width="2"/>${star(64,70,4.5,'#fff',1.6)}<path d="M34 40q4 -12 12 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>${twk(30,30,5,0)}${twk(72,48,4,.7)}${twk(36,78,3.5,1.3)}`);
 /* うまれる 6じかん まえの ヒビ */
 const CRACK=`<path d="M24 52l7 5l5 -7l6 8l5 -6l6 7l5 -7l6 6l6 -5l6 4" fill="none" stroke="${O}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 59l-2 7M60 57l3 6" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`;
 // たまごの え：e={sp, r:レア, g:きん, w:はね つき}。cr でヒビ
-function eggSVG(e,cr){let s=e.sp==='ryu'?(e.g?GOLD_EGG:RARE_EGG):e.r?RARE_EGG:(EGG[e.sp]||EGG.piko);
+function eggSVG(e,cr){let s=isDragon(e.sp)?(e.g?GOLD_EGG:RARE_EGG):e.r?RARE_EGG:(EGG[e.sp]||EGG.piko);
  if(e.w)s=s.replace(/(<svg[^>]*>)/,'$1'+batWing(28,56,.55,-1,'#d8c8ff')+batWing(72,56,.55,1,'#d8c8ff'));
- if(cr)s=s.replace(/<\/svg>$/,CRACK+'</svg>');return s}
+ if(cr)s=s.replace(/<\/svg>$/,CRACK+'</svg>');return uniq(s)}
 const PET={
  piko:{n:'ぴこ',kind:'うちゅうの子',stages:PIKO,say:['ピコッ？','UFOで きたよ！','とびだした！','うちゅうへ しゅっぱつ！','むかしは よく とんだのう','ほしに なったよ']},
  moko:{n:'もこ',kind:'ゆめの けもの',stages:MOKO,say:['もこ…','ツノが はえた！','つばさが でた！','そらを とべる！','ふわぁ…ねむいのう','ゆめの せかいへ']},
  yura:{n:'ゆら',kind:'ゼリーの いきもの',stages:YURA,say:['ぷるん','はっぱ はえた！','トサカ じまん！','クラゲの おうさま！','ぷるぷる…のう','すけすけ てんし']},
  gabu:{n:'がぶ',kind:'ちびティラノ',stages:GABU,say:['ピィ！','がおっ','ガオー！','おうさまだ！ ゴォォ','がお…（はが ぬけた）','てんごくへ ガオ']},
- ryu:{get n(){return RYU_ST[RS].n},get kind(){return RYU_ST[RS].kind},stages:RYU,say:['ピギャ？','はねが ある！','ちょっと とべた！','ドラゴンの おとなだ！ ガォォ','わしも むかしは よく とんだのう','そらの かなたへ']},
+ ryu:{n:RYU_ST.a.n,kind:RYU_ST.a.kind,stages:RYU('a'),say:['ピギャ？','はねが ある！','ちょっと とべた！','ドラゴンの おとなだ！ ガォォ','わしも むかしは よく とんだのう','そらの かなたへ']},
+ ryub:{n:RYU_ST.b.n,kind:RYU_ST.b.kind,stages:RYU('b'),say:['ピギャ？','はねが ある！','ちょっと とべた！','ドラゴンの おとなだ！ ガォォ','わしも むかしは よく とんだのう','そらの かなたへ']},
+ ryuc:{n:RYU_ST.c.n,kind:RYU_ST.c.kind,stages:RYU('c'),say:['ピギャ？','はねが ある！','ちょっと とべた！','ドラゴンの おとなだ！ ガォォ','わしも むかしは よく とんだのう','そらの かなたへ']},
 };
 const STAGE=['あかちゃん','ようじ','こども','おとな','おとしより','てんし'];
 const MOODS={normal:'ふつう',happy:'よろこぶ',sad:'かなしい',angry:'おこる',sleep:'ねる',sick:'びょうき',eat:'たべる'};
+// グラデーションの id を 絵ごとに かえる（かくれた がめんに おなじ id が あると 色が きえるため）
+let UID=0;const uniq=t=>{if(!t.includes(' id="'))return t;const n=++UID;return t.replace(/ id="([\w-]+)"/g,(_,x)=>` id="${x}_${n}"`).replace(/url\(#([\w-]+)\)/g,(_,x)=>`url(#${x}_${n})`)};
 // o：{mask:マスク, back:うしろむき, wing:はね（ドラゴンとの こ）, gold:きんいろ, heads:くびの かず（ドラゴン）}
 const WZ=[.45,.55,.7,.85,.85,.7],WY=[66,58,58,56,56,58];
 function drawPet(id,stage,mood='normal',o={}){M=o.back?'back':mood;MK=!!o.mask;RO={gold:o.gold,heads:o.heads};let s=PET[id].stages[stage]();M='normal';MK=false;RO={};
- if(o.wing&&id!=='ryu'){const w=WZ[stage],y=WY[stage],P=stage===5?'#fff':'#d8c8ff';s=o.back?s.replace(/<\/svg>$/,batWing(40,y,w,-1,P)+batWing(60,y,w,1,P)+'</svg>'):s.replace(/(<svg[^>]*>)/,'$1'+batWing(40,y,w,-1,P)+batWing(60,y,w,1,P))}
- return s}
-const setRyuStyle=x=>{if(RYU_ST[x])RS=x};
-const api={PET,STAGE,EGG,RARE_EGG,GOLD_EGG,MOODS,drawPet,eggSVG,RYU_ST,setRyuStyle};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
+ if(o.wing&&!isDragon(id)){const w=WZ[stage],y=WY[stage],P=stage===5?'#fff':'#d8c8ff';s=o.back?s.replace(/<\/svg>$/,batWing(40,y,w,-1,P)+batWing(60,y,w,1,P)+'</svg>'):s.replace(/(<svg[^>]*>)/,'$1'+batWing(40,y,w,-1,P)+batWing(60,y,w,1,P))}
+ return uniq(s)}
+const api={PET,STAGE,EGG,RARE_EGG,GOLD_EGG,MOODS,drawPet,eggSVG,RYU_ST,isDragon};if(typeof module!=='undefined')module.exports=api;else Object.assign(window,api);
 })();
