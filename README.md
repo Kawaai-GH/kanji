@@ -1,10 +1,10 @@
-# むしへん かんじ たんけん ほか（PWA）
+# あつめて ドラゴン（あつドラ）ほか（PWA）
 
 小学生向けの学習アプリ群です。iPhone のホーム画面に追加して使います。
 
 | アプリ | URL |
 | --- | --- |
-| まなび たんけん（トップ：むしへん・さかなへん・かんけん・ガチャポン・しいく） | https://kawaai-gh.github.io/kanji/ |
+| あつめて ドラゴン（トップ：むしへん・さかなへん・かんけん・ガチャポン・しいく） | https://kawaai-gh.github.io/kanji/ |
 | さんすう タワー（九九・わり算・2けた） | https://kawaai-gh.github.io/kanji/sansu/ |
 | ちず と こっき たんけん（都道府県・世界の国旗） | https://kawaai-gh.github.io/kanji/chizu/ |
 

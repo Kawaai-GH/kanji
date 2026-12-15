@@ -195,7 +195,7 @@ const KEY='chizu';let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.mp=S.mp||{};S.mw=S.mw||{};S.day=S.day||{};if(S.furi===undefined)S.furi=1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-/* ガチャポンの コイン（トップ＝むしへんかんじを ひらいた ときに うけとる）。
+/* ガチャポンの コイン（トップ＝あつドラを ひらいた ときに うけとる）。
    クリアの ごほうびを コインに かえる：🍙・🧹→ブロンズ、🍬→シルバー、💊（ボスを はじめて たおす）→ゴールド */
 const toCoins=g=>{const c={b:(g.rice||0)+(g.broom||0),s:g.candy||0,g:g.vita||0};for(const k in c)if(!c[k])delete c[k];return c};
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
@@ -248,7 +248,7 @@ function home(){Q=null;show('home');const np=PIDS.filter(pDone).length,nw=WL.fil
  <div class="card sec"><h2>🌏 せかいの こっき</h2>
   <div class="mute">あつめた 国旗 <b>${nw}</b> / ${WL.length}</div><div class="meter"><i style="width:${nw/WL.length*100}%"></i></div>
   <div class="modes">${MODES.w.map(m=>mode('w',m)).join('')}<button class="mode wide" data-z="w"><b>📖 こっき ずかん</b><span>あつめた 国旗を 見る</span></button></div></div>
- <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ガチャポンの コイン：${g}`:'🪙 クリアすると、ガチャポンの コインが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">トップ ›</a>`:`🪙 ガチャポンの コインを とどけるには、「むしへんかんじ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}</div>
+ <div class="card sec" style="padding:12px 14px;font-weight:700;font-size:14px">${linked?`${g?`🎁 ガチャポンの コイン：${g}`:'🪙 クリアすると、ガチャポンの コインが もらえるよ'}　<a href="../" style="color:var(--main);font-weight:900">トップ ›</a>`:`🪙 ガチャポンの コインを とどけるには、「あつドラ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}</div>
  <button class="btn g sm" onclick="Backup.open()" style="margin-top:14px">💾 データの ひっこし（バックアップ）</button>
  <div class="src">出典：都道府県の かたち＝「地球地図日本」（国土地理院）をもとに jpn-atlas で作成／国旗＝flag-icons（MIT）／国名・地域＝world-countries（ODbL）／国の人口＝世界銀行（2024年）／ランキング＝農林水産省「作物統計」・総務省「国勢調査」ほか（それぞれの 年を もんだいに 書いて います）</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu(b.dataset.m));

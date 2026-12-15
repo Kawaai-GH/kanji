@@ -238,7 +238,7 @@ const KEY='kakewari';let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.miss=S.miss||{};S.day=S.day||{};S.total=S.total||0}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-/* ガチャポンの コイン（トップ＝むしへんかんじを ひらいた ときに うけとる）。
+/* ガチャポンの コイン（トップ＝あつドラを ひらいた ときに うけとる）。
    クリアの ごほうびを コインに かえる：🍙・🧹→ブロンズ、🍬→シルバー、💊（ボスを はじめて たおす）→ゴールド */
 const toCoins=g=>{const c={b:(g.rice||0)+(g.broom||0),s:g.candy||0,g:g.vita||0};for(const k in c)if(!c[k])delete c[k];return c};
 function sendGift(g){try{const j=JSON.parse(localStorage.getItem('pet_inbox')||'{}');for(const k in g)if(g[k])j[k]=(j[k]||0)+g[k];localStorage.setItem('pet_inbox',JSON.stringify(j))}catch(e){}}
@@ -261,7 +261,7 @@ function home(){show('home');
  $('#hSub').textContent=`⭐ ${tot} / ${max}　ボス ${WORLDS.filter(w=>stars(w.boss.id)).length} / ${WORLDS.length}`;
  const ib=inbox(),g=Object.keys(ITEM).filter(k=>ib[k]).map(k=>ITEM[k]+'×'+ib[k]).join(' ');
  const linked=(()=>{try{return!!localStorage.getItem('mushihen')}catch(e){return false}})();
- if(!linked){$('#gift').innerHTML=`🪙 ガチャポンの コインを とどけるには、「むしへんかんじ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}else $('#gift').innerHTML=g?`🎁 ガチャポンの コイン：${g}<a href="../">🏠 トップへ とどける ›</a>`:`🪙 クリアすると、ガチャポンの コインが もらえるよ<a href="../">トップ ›</a>`;
+ if(!linked){$('#gift').innerHTML=`🪙 ガチャポンの コインを とどけるには、「あつドラ」アプリの トップから ひらいてね${g?'<br>（たまっている コイン：'+g+'）':''}`}else $('#gift').innerHTML=g?`🎁 ガチャポンの コイン：${g}<a href="../">🏠 トップへ とどける ›</a>`:`🪙 クリアすると、ガチャポンの コインが もらえるよ<a href="../">トップ ›</a>`;
  const nx=nextStage();$('#goNext').textContent=nx?`▶ ${nx.isBoss?nx.name:'ステージ '+nx.id}`:'▶ ぜんぶ クリア！';
  const nm=Object.values(S.miss).reduce((a,l)=>a+l.length,0);$('#goMiss').textContent=`🔁 にがて ${nm?'('+nm+')':''}`;$('#goMiss').disabled=!nm;$('#goMiss').style.opacity=nm?1:.5;
  $('#worlds').innerHTML=WORLDS.map(w=>{const op=worldOpen(w),bs=stars(w.boss.id);
