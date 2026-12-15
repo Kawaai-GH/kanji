@@ -1,5 +1,5 @@
 // あつめて ドラゴン（あつドラ） service worker
-const VER='2026.12.15-4';
+const VER='2026.12.15-5';
 const CACHE='mushihen-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',
  './vendor/three.module.min.js','./img/bugs/hercules.webp','./img/bugs/kokuwa.webp','./img/bugs/noko.webp','./img/bugs/hirata.webp','./img/pets/pets.js?v='+VER,'./backup.js?v='+VER,'./img/bugs/kera.webp','./img/bugs/kurooari.webp','./img/bugs/oosuzume.webp','./img/bugs/gomadara.webp','./img/bugs/tamamushi.webp','./img/bugs/ageha.webp','./img/bugs/akaashi.webp','./img/bugs/rosenberg.webp','./img/bugs/metallifer.webp','./img/bugs/granti.webp','./img/bugs/antaeus.webp','./img/bugs/cervus.webp','./img/bugs/goliath.webp','./img/bugs/elephas.webp','./img/bugs/higurashi.webp','./img/bugs/monshiro.webp','./img/bugs/palawan.webp','./img/bugs/ookuwa.webp','./img/bugs/miyama.webp','./img/bugs/neptune.webp','./img/bugs/tarandus.webp','./img/bugs/niji.webp','./img/bugs/giraffa.webp','./img/bugs/actaeon.webp','./img/bugs/mandi.webp','./img/bugs/gohon.webp','./img/bugs/atlas.webp','./img/bugs/caucasus.webp','./img/bugs/kabuto.webp','./vendor/addons/controls/OrbitControls.js','./vendor/addons/environments/RoomEnvironment.js'];
@@ -10,8 +10,8 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   // べつの アプリ（さんすう タワー・ちず）は それぞれの service worker に まかせる
   if(url.origin===location.origin&&/\/(sansu|chizu)(\/|$)/.test(url.pathname))return;
-  // ページ本体：ネット優先（更新をすぐ反映）、だめならキャッシュ
-  if(req.mode==='navigate'){e.respondWith(fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}
+  // ページ本体：ネット優先（ブラウザの キャッシュも 通さず 更新をすぐ反映）、だめならキャッシュ
+  if(req.mode==='navigate'){e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}
   // フォント：使ったものを保存してオフラインでも表示
   if(url.host.includes('fonts.googleapis.com')||url.host.includes('fonts.gstatic.com')){
     e.respondWith(caches.open('mushihen-fonts').then(async c=>{const hit=await c.match(req);const net=fetch(req).then(r=>{c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));return}
