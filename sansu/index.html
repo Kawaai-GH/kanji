@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun2)}
 .btn.g{background:var(--main2);color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .btn.sm{min-height:46px;font-size:16px;border-radius:14px}
+.btn:disabled{opacity:.4;box-shadow:none}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .card{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line)}
 .mute{color:var(--mute);font-size:14px}
@@ -461,16 +462,19 @@ function knext(){if(KQ.i>=KQ.list.length){skFinish();return}kcur=KQ.list[KQ.i];k
  const plain=!kcur.long&&!kcur.ch&&!kcur.fig&&!/<|？/.test(kcur.q);
  $('#kqText').className='qtext'+(plain?'':' long');$('#kqText').innerHTML=(plain?kcur.q+' ＝':kcur.q)+(kcur.fig?`<div class="figw">${kcur.fig}</div>`:'');
  $('#kqFb').innerHTML='';$('#kqMark').className='mark';
- if(kcur.ch){$('#kqAns').innerHTML=`<div class="chs">${kcur.ch.map((c,i)=>`<button class="chb" data-c="${i}">${c}</button>`).join('')}</div>`;$('#kqAns').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(klock)return;kin=[b.dataset.c];b.classList.add('sel');ksubmit()});$('#kpad').style.display='none'}
+ if(kcur.ch){$('#kqAns').innerHTML=`<div class="chs">${kcur.ch.map((c,i)=>`<button class="chb" data-c="${i}">${c}</button>`).join('')}</div><button class="btn" id="kChOk" disabled style="margin-top:12px">こたえる</button>`;
+  $('#kqAns').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(klock)return;kin=[b.dataset.c];$('#kqAns').querySelectorAll('.chb').forEach(x=>x.classList.toggle('sel',x===b));$('#kChOk').disabled=false});
+  $('#kChOk').onclick=()=>{if(!klock&&kin[0]!=='')ksubmit()};$('#kpad').style.display='none'}
  else{$('#kpad').style.display='';kdraw()}}
 function kdraw(){const f=kcur.f||[{post:kcur.unit||''}];
  $('#kqAns').innerHTML=f.map((x,i)=>`${x.pre?`<span>${x.pre}</span>`:''}<div class="af ${kf===i?'on':''} ${f.length>1?'r':''}" data-f="${i}">${kin[i]||''}</div>${x.post?`<span>${x.post}</span>`:''}`).join('');
- $('#kqAns').querySelectorAll('.af').forEach(e=>e.onclick=()=>{kf=+e.dataset.f;kdraw()})}
+ $('#kqAns').querySelectorAll('.af').forEach(e=>e.onclick=()=>{kf=+e.dataset.f;kdraw()});
+ const ok=$('#kpad [data-k="ok"]');if(ok)ok.textContent=kf<kin.length-1&&kin[kf]!==''&&kin.slice(kf+1).some(x=>x==='')?'つぎの らんへ':'こたえる'}
 function kkey(k){if(klock||!kcur||kcur.ch)return;
- if(k==='del')kin[kf]=kin[kf].slice(0,-1);
- else if(k==='ok'){ksubmit();return}
- else{if(kin[kf].length>=6)return;if(k==='.'&&kin[kf].includes('.'))return;kin[kf]=(kin[kf]==='0'&&k!=='.'?'':kin[kf])+(k==='.'&&!kin[kf]?'0.':k);
-  if(kin[kf].length===kcur.a[kf].length){if(kf<kin.length-1)kf++;else if(kin.every(x=>x!=='')){kdraw();ksubmit();return}}}
+ if(k==='del'){if(!kin[kf]&&kf>0)kf--;else kin[kf]=kin[kf].slice(0,-1)}
+ else if(k==='ok'){if(kf<kin.length-1&&kin[kf]!==''&&kin.slice(kf+1).some(x=>x==='')){kf=kin.findIndex((x,i)=>i>kf&&x==='');kdraw();return}ksubmit();return}
+ else{if(kin[kf].length>=6)return;if(k==='.'&&kin[kf].includes('.'))return;kin[kf]=(kin[kf]==='0'&&k!=='.'?'':kin[kf])+(k==='.'&&!kin[kf]?'0.':k)}
+ /* 入れただけでは はんていしない。「こたえる」を おしたら はんてい（らんが 2つ いじょうなら「つぎの らんへ」） */
  kdraw()}
 const same=(a,b)=>a===b||(/^[0-9.]+$/.test(a)&&/^[0-9.]+$/.test(b)&&a!==''&&+a===+b);
 function ksubmit(){if(klock)return;if(kin.some(x=>x==='')){const e=kin.findIndex(x=>x==='');kf=e;kdraw();return}
@@ -604,15 +608,12 @@ function next(){if(scr!=='quiz')return;if(!Q.ta&&Q.i>=Q.list.length){finish();re
 function drawAns(){const u=cur.unit||'';
  if(cur.rem)$('#ans').innerHTML=`<div class="af ${fld===0?'on':''}" data-f="0">${inp[0]||''}</div>${cur.long?u:''}<span>あまり</span><div class="af r ${fld===1?'on':''}" data-f="1">${inp[1]||''}</div>${cur.long?u:''}`;
  else $('#ans').innerHTML=`${cur.box?'<span>□＝</span>':''}<div class="af on" data-f="0">${inp[0]||''}</div>${u?'<span>'+u+'</span>':''}${cur.a2?'<span class="mute" style="font-size:13px;width:100%">わりきれる もんだいだよ</span>':''}`;
- document.querySelectorAll('.af').forEach(e=>e.onclick=()=>{fld=+e.dataset.f;drawAns()})}
+ document.querySelectorAll('.af').forEach(e=>e.onclick=()=>{fld=+e.dataset.f;drawAns()});const ok=document.querySelector('#pad [data-k="ok"]');if(ok)ok.textContent=cur.rem&&fld===0?'あまりへ':'こたえる'}
 function key(k){if(lock)return;
- if(k==='del'){inp[fld]=inp[fld].slice(0,-1)}
- else if(k==='ok'){submit();return}
- else{if(inp[fld].length>=4)return;inp[fld]=(inp[fld]==='0'?'':inp[fld])+k;
-  /* じどう こたえあわせ：けたが そろったら */
-  if(!cur.rem&&inp[0].length===cur.a[0].length){drawAns();submit();return}
-  if(cur.rem&&fld===0&&inp[0].length===cur.a[0].length){fld=1}
-  else if(cur.rem&&fld===1&&inp[0]&&inp[1].length===cur.a[1].length){drawAns();submit();return}}
+ if(k==='del'){if(cur.rem&&fld===1&&!inp[1])fld=0;else inp[fld]=inp[fld].slice(0,-1)}
+ else if(k==='ok'){if(cur.rem&&fld===0&&inp[0]&&!inp[1]){fld=1;drawAns();return}submit();return}
+ else{if(inp[fld].length>=4)return;inp[fld]=(inp[fld]==='0'?'':inp[fld])+k}
+ /* 入れただけでは はんていしない。「こたえる」を おしたら はんてい */
  drawAns()}
 function submit(){if(lock)return;if(inp.some(x=>x==='')){if(cur.rem&&inp[0]&&!inp[1]){fld=1;drawAns()}return}
  const ok=cur.a.every((x,i)=>x===inp[i]);lock=true;const s=Q.s;
