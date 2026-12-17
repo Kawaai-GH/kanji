@@ -1266,11 +1266,11 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>進み具合</label><p style="margin:4px 0">覚えた ${m}／練習中 ${W.filter(w=>st(w.i)===1).length}／未出題 ${W.filter(w=>!st(w.i)).length}　（全${W.length}語）</p></div>
  <div><label>学習記録（新しい順）</label><table class="log">${S.log.slice(-12).reverse().map(l=>`<tr><td>${l.d}</td><td>新${l.n}語</td><td>復習 ${l.ok}/${l.r}</td></tr>`).join('')||'<tr><td>まだ記録がありません</td></tr>'}</table></div>
  <div><label>しいく（テスト用）</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button id="kAdv6">6時間 すすめる</button><button id="kAdv">1日 すすめる</button><button id="kItm">アイテム+3</button><button id="kRst">しいく リセット</button></div></div>
- <div><label>ガチャポンを回せる回数（1日）</label><div class="seg">${[5,10,15].map(n=>`<button data-glim="${n}" class="${(S.glim||10)===n?'on':''}">${n}回</button>`).join('')}</div><p class="mute" style="margin:4px 0 0">プラチナコインは回数に数えません。持てるコインの上限：ブロンズ${CMAX.b}・シルバー${CMAX.s}・ゴールド${CMAX.g}・プラチナ${CMAX.p}枚。アイテムは1種類${IMAX}個、たまごは${EMAX}個まで。</p></div>
+ <div><label>ガチャポンを回せる回数（1日）</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[5,10,15].map(n=>`<button data-glim="${n}" class="${(S.glim||10)===n?'on':''}">${n}回</button>`).join('')}<button id="gRst">リセット</button></div><p class="mute" style="margin:4px 0 0" id="gToday">今日まわした回数：${S.gd&&S.gd.d===today()?S.gd.n:0}回（あと${spinsLeft()}回）。リセットを押すと今日の回数が0回にもどります。</p><p class="mute" style="margin:4px 0 0">プラチナコインは回数に数えません。持てるコインの上限：ブロンズ${CMAX.b}・シルバー${CMAX.s}・ゴールド${CMAX.g}・プラチナ${CMAX.p}枚。アイテムは1種類${IMAX}個、たまごは${EMAX}個まで。</p></div>
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.17-7</p>
+ <p class="mute">バージョン 2026.12.17-9</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
@@ -1278,6 +1278,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();renderParent(true)});
  box.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.coins[b.dataset.add]=(S.coins[b.dataset.add]||0)+1;save();renderCoins();b.textContent='追加しました'});
  box.querySelectorAll('[data-glim]').forEach(b=>b.onclick=()=>{S.glim=+b.dataset.glim;save();renderParent(true)});
+ $('#gRst').onclick=()=>{S.gd={d:today(),n:0};save();$('#gToday').textContent=`今日まわした回数：0回（あと${spinsLeft()}回）。リセットしました。`};
  $('#kAdv6').onclick=()=>{KK().off+=6*36e5;save();$('#kAdv6').textContent='すすめた（+'+Math.round(KK().off/36e5)+'時間）'};
  $('#kAdv').onclick=()=>{KK().off+=864e5;save();$('#kAdv').textContent='すすめた（+'+Math.round(KK().off/864e5)+'日）'};
  $('#kItm').onclick=()=>{const I=KK().items;for(const x in ITEMS)I[x]=(I[x]||0)+3;save();$('#kItm').textContent='ついか しました'};
