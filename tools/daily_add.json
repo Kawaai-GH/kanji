@@ -1,6 +1,6 @@
 {
  "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
- "next": "bug",
+ "next": "fish",
  "bug_candidates": [
   [
    "Dynastes tityus",
@@ -241,6 +241,14 @@
    "サケガシラ"
   ]
  ],
- "log": [],
+ "log": [
+  {
+   "date": "2026-12-17",
+   "kind": "bug",
+   "id": "tityus",
+   "name": "ヒガシヘラクレス",
+   "source": "Judy Gallagher, CC BY 2.0, commons.wikimedia.org/wiki/File:Eastern_Hercules_Beetle_-_Dynastes_tityus,_Woodbridge,_Virginia_-_9403239825.jpg"
+  }
+ ],
  "skipped": []
 }
