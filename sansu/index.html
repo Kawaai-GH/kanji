@@ -133,8 +133,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .chb{min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:17px;padding:6px}.chb svg.shp{width:100%;max-width:110px;height:auto}
 .chb.sel{border-color:var(--main)}.chb.right{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}.chb.right::after{content:'○';color:var(--ok);font-size:20px;margin-left:4px}
 .pad .wide{grid-column:1/-1}
-.certov{position:fixed;inset:0;z-index:200;background:light-dark(#f7f1e3,#1d1a12);overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 16px)}
-.certov .row{max-width:520px;margin:16px auto 0}
+.certov{position:fixed;inset:0;z-index:200;background:light-dark(#f7f1e3,#1d1a12);overflow:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 64px) 12px calc(env(safe-area-inset-bottom) + 20px)}.certov[hidden]{display:none}
+.certov>:first-child{margin-top:auto;flex:none}.certov>:last-child{margin-bottom:auto}.certov>*{width:100%}
+.certov .row{max-width:520px;margin:16px auto auto}
 .spaper{max-width:520px;margin:0 auto;background:#fffbe8;color:#2a2218;padding:12px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);background-image:repeating-linear-gradient(45deg,#6b4fa0 0 6px,#c9a33d 6px 9px,#a05a7a 9px 15px,#fffbe8 15px 18px);container-type:inline-size}
 .sp-in{background:#fffbe8;padding:5cqw 5cqw 4cqw;text-align:center;font-family:"Zen Maru Gothic",serif;position:relative}
 .sp-ban{font-weight:900;font-size:6.5cqw;color:#2b62c9;letter-spacing:.05em}.sp-ban::first-letter{color:#e8590c}

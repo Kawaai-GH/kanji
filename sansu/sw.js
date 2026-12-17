@@ -1,5 +1,5 @@
 // さんすう タワー service worker
-const VER='2026.12.17-1';
+const VER='2026.12.17-2';
 const CACHE='kakewari-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','../backup.js','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
