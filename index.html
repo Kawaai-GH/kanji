@@ -1205,9 +1205,9 @@ async function thumb(sp){if(imgOf(sp))return imgOf(sp);if(THUMB[sp.id])return TH
    プラチナ：キラキラの レアたまご。まわせる かいすうは 1日 S.glim かい（プラチナは べつ）。
    たまごは 25かい でなければ かならず でる（てんじょう）。もてる たまごは 3こまで。アイテムは 1しゅるい 9こまで */
 const GT={b:{bug:30,egg:4},s:{bug:40,egg:8},g:{bug:50,egg:12}},EPITY=25,EMAX=3;
-const IW={b:{rice:14,pan:12,niku:4,candy:10,juice:10,cookie:8,cake:2,vita:2,eiyo:5,mask:8,flush:14,broom:11},
- s:{rice:10,pan:10,niku:8,candy:8,juice:8,cookie:10,cake:5,vita:4,eiyo:7,mask:6,flush:12,broom:10},
- g:{rice:6,pan:6,niku:12,candy:5,juice:6,cookie:10,cake:10,vita:8,eiyo:8,mask:4,flush:10,broom:8}};
+const IW={b:{rice:14,pan:12,niku:4,candy:10,juice:10,cookie:8,cake:2,vita:2,eiyo:5,mask:8,flush:14,broom:20},
+ s:{rice:10,pan:10,niku:8,candy:8,juice:8,cookie:10,cake:5,vita:4,eiyo:7,mask:6,flush:12,broom:21},
+ g:{rice:6,pan:6,niku:12,candy:5,juice:6,cookie:10,cake:10,vita:8,eiyo:8,mask:4,flush:10,broom:19}};
 const FOOD=['rice','pan','niku','candy','juice','cookie','cake'];
 const wpick=w=>{let t=0;for(const x in w)t+=w[x];let r=Math.random()*t;for(const x in w){r-=w[x];if(r<0)return x}return Object.keys(w)[0]};
 const spinsLeft=()=>Math.max(0,(S.glim||10)-(S.gd&&S.gd.d===today()?S.gd.n:0));
