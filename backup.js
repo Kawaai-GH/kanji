@@ -5,8 +5,8 @@
    むかしの コード（むしへんかんじ だけの base64）も もどせる。 */
 (function(){
 'use strict';
-const KEYS=['mushihen','kakewari','chizu','pet_inbox'];
-const NAMES={mushihen:'むしへん かんじ・かんけん（ペット）',kakewari:'さんすう タワー',chizu:'ちず と こっき',pet_inbox:'ガチャポンの コイン（とどく まえ）'};
+const KEYS=['mushihen','kakewari','suken','chizu','pet_inbox'];
+const NAMES={mushihen:'むしへん かんじ・かんけん（ペット）',kakewari:'けいさん タワー（さんすう）',suken:'すうけん（さんすうけんてい）',chizu:'ちず と こっき',pet_inbox:'ガチャポンの コイン（とどく まえ）'};
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
@@ -31,11 +31,15 @@ function mergeMax(a,b){const out={...a};for(const k in b){if(typeof b[k]==='numb
 function apply(o){for(const x of KEYS){if(!(x in o.k))continue;const nv=JSON.parse(o.k[x]);const cur=(()=>{try{return JSON.parse(LS.get(x)||'null')}catch(e){return null}})();let v=nv;
   if(x==='pet_inbox'&&cur){v={...cur};for(const i in nv)v[i]=(v[i]||0)+nv[i]}
   else if(x==='kakewari'&&cur){v={...cur,...nv,rec:{...cur.rec}};for(const id in nv.rec||{}){const a=(cur.rec||{})[id]||{},b=nv.rec[id];v.rec[id]={s:Math.max(a.s||0,b.s||0),...(a.t||b.t?{t:Math.min(a.t||1e9,b.t||1e9)}:{}),...(a.best||b.best?{best:Math.max(a.best||0,b.best||0)}:{})}}v.miss={...(cur.miss||{}),...(nv.miss||{})};v.total=Math.max(cur.total||0,nv.total||0)}
+  else if(x==='suken'&&cur){v={...cur,...nv,st:{...(cur.st||{})},cert:{...(cur.cert||{})},stars:Math.max(cur.stars||0,nv.stars||0)}; // クリアと ごうかくは どちらかに あれば のこす
+   for(const g in nv.st||{}){const A=(cur.st||{})[g]||{},B=nv.st[g];v.st[g]={...A};for(const i in B){const a=A[i]||{},b=B[i];v.st[g][i]={...a,...b,clear:a.clear||b.clear?1:0,best:Math.max(a.best||0,b.best||0)}}}
+   for(const g in nv.cert||{})v.cert[g]=v.cert[g]&&v.cert[g]<nv.cert[g]?v.cert[g]:nv.cert[g]}
   else if(x==='chizu'&&cur){v={...cur,...nv,rec:mergeMax(cur.rec||{},nv.rec||{}),mp:mergeMax(cur.mp||{},nv.mp||{}),mw:mergeMax(cur.mw||{},nv.mw||{})}}
   LS.set(x,JSON.stringify(v))}
  LS.set('backup_restored_at',new Date().toISOString())}
 function summary(o){const lines=Object.keys(o.k).filter(x=>KEYS.includes(x)).map(x=>{let extra='';try{const d=JSON.parse(o.k[x]);
   if(x==='mushihen'){const n=Object.keys(d.col||{}).length,kk=d.kk||{};extra=`（ずかん ${n}しゅ・かんけん⭐${kk.stars||0}${kk.pet||(kk.pets&&kk.pets.length)?'・ペット あり':''}）`}
+  if(x==='suken')extra=`（ごうかく ${Object.keys(d.cert||{}).map(g=>g+'級').join('・')||'まだ'}）`;
   if(x==='kakewari')extra=`（⭐${Object.values(d.rec||{}).reduce((a,r)=>a+(r.s||0),0)}）`;
   if(x==='chizu')extra=`（ぬった県 ${Object.values(d.mp||{}).filter(n=>n>=2).length}・国旗 ${Object.values(d.mw||{}).filter(n=>n>=2).length}）`;
  }catch(e){}return`・${NAMES[x]}${extra}`});return lines.join('<br>')}

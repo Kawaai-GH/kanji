@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>さんすう タワー</title>
+<title>すうけん（さんすうけんてい）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -103,6 +103,54 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .intro summary{font-weight:900;cursor:pointer}
 .medals{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:30px}
 .medals span.off{filter:grayscale(1);opacity:.3}
+/* すうけん（かんけんと おなじ かたち） */
+.kkname{margin:0 0 8px;text-align:center;font-weight:900;font-size:22px;letter-spacing:4px;color:var(--main)}
+.hnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.nb{display:flex;align-items:center;justify-content:center;gap:4px;min-height:50px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:15px;white-space:nowrap;padding:0 4px;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.start{font-size:21px;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink);line-height:1.15}.seg button small{display:block;font-size:11px;font-weight:700}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.kstar{font-size:20px;letter-spacing:2px;margin:4px 0}.kstar .mute{letter-spacing:0}
+.kst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.kst button{min-height:62px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:14px;text-align:left;padding:4px 10px;line-height:1.3}
+.kst button span{display:block;font-size:13px;font-weight:700}
+.kst button.clear{border-color:var(--ok);background:light-dark(#e6f7ec,#123020)}.kst button.now{border-color:var(--sun2);background:light-dark(#fff6d6,#2c2a14)}.kst button:disabled{opacity:.45}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tc{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 8px 12px;text-align:center}.tc .bd{width:84px;margin:0 auto}
+.tc b{display:block;font-size:16px;line-height:1.35}.tc p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.tc.got{border-color:var(--sun2);cursor:pointer}.tc.lock .bd{filter:grayscale(1) opacity(.45)}
+.tc .tap{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;background:var(--sun);color:#3b2b00}
+.kmed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kmed div{text-align:center;font-size:11px;color:var(--mute)}.kmed .bd{width:100%}
+.mgr{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
+.mgr>button{display:flex;width:100%;align-items:center;gap:8px;min-height:56px;padding:8px 14px;border:0;background:none;text-align:left;font-weight:900;font-size:17px;color:var(--ink)}
+.mgr>button small{display:block;font-size:12.5px;color:var(--mute);font-weight:700}.mgr>button .ar{margin-left:auto;font-size:18px;color:var(--mute)}
+.mgr .mbody{padding:0 14px 14px}.mgr .mbody h4{margin:10px 0 4px;font-size:14px}
+.mdone{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:700;font-size:14px}.mdone li.no{color:var(--mute)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px;font-weight:900}.frac i{font-style:normal}.frac i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.figw{text-align:center;margin-top:8px}.figw svg.fig{width:100%;max-width:320px;height:auto}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;width:100%}
+.chb{min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:17px;padding:6px}.chb svg.shp{width:100%;max-width:110px;height:auto}
+.chb.sel{border-color:var(--main)}.chb.right{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}.chb.right::after{content:'○';color:var(--ok);font-size:20px;margin-left:4px}
+.pad .wide{grid-column:1/-1}
+.certov{position:fixed;inset:0;z-index:200;background:light-dark(#f7f1e3,#1d1a12);overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+.certov .row{max-width:520px;margin:16px auto 0}
+.spaper{max-width:520px;margin:0 auto;background:#fffbe8;color:#2a2218;padding:12px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);background-image:repeating-linear-gradient(45deg,#6b4fa0 0 6px,#c9a33d 6px 9px,#a05a7a 9px 15px,#fffbe8 15px 18px);container-type:inline-size}
+.sp-in{background:#fffbe8;padding:5cqw 5cqw 4cqw;text-align:center;font-family:"Zen Maru Gothic",serif;position:relative}
+.sp-ban{font-weight:900;font-size:6.5cqw;color:#2b62c9;letter-spacing:.05em}.sp-ban::first-letter{color:#e8590c}
+.sp-no{position:absolute;right:4cqw;top:12cqw;font-size:2.8cqw;color:#5a4a2a}
+.sp-sub{margin-top:7cqw;font-size:3.4cqw;letter-spacing:.12em;font-weight:700;white-space:nowrap}
+.sp-ttl{font-size:11cqw;font-weight:900;letter-spacing:.2em;line-height:1.2}
+.sp-en{font:italic 7.5cqw/1.1 Georgia,"Times New Roman",serif;color:#8a7fb0;margin-top:-1cqw}
+.sp-row{display:flex;align-items:flex-end;gap:3cqw;margin:5cqw 0 3cqw;text-align:left}.sp-kyu{font-size:6cqw;font-weight:900;white-space:nowrap}
+.sp-nm{flex:1;font-size:6.5cqw;font-weight:900;border-bottom:2px solid #2a2218;padding:0 2cqw;text-align:center}.sp-sama{font-size:5cqw;font-weight:900}
+.sp-tx{font-size:3.6cqw;margin:4cqw 0 1cqw;line-height:1.8}.sp-tx rt{font-size:.5em}
+.sp-en2{font:italic 3.6cqw/1.4 Georgia,serif;margin:0}
+.sp-dt{text-align:right;font-size:3.6cqw;margin:3cqw 2cqw 2cqw}
+.sp-sign{display:flex;justify-content:space-around;font-size:3.6cqw;margin:2cqw 0}.sp-sign i{font-weight:900;font-size:3.2cqw}.sp-sign b{font-family:"Klee One",serif;font-size:4.4cqw;border-bottom:1px solid #2a2218}
+.sp-foot{display:flex;align-items:center;justify-content:center;gap:3cqw;margin-top:4cqw;text-align:left;font-size:4cqw;line-height:1.3}.sp-foot small{font-size:3cqw}
+.sp-logo{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:7cqw;background:conic-gradient(#e8590c,#c9a33d,#2b8a3e,#2b62c9,#6b4fa0,#e8590c)}
+.sp-seal{width:12cqw;height:12cqw;border:.7cqw solid #d0362b;border-radius:1.5cqw;color:#d0362b;display:grid;place-items:center;font-size:3.8cqw;line-height:1.1;font-weight:900;transform:rotate(-4deg)}
 </style>
 </head>
 <body>
@@ -113,6 +161,28 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 </header>
 <main class="wrap">
   <section class="scr on" id="s-home">
+    <p class="kkname">さんすうけんてい</p>
+    <div class="hnav"><button class="nb" id="goKT">🎖️ しょうごう</button><button class="nb" id="goKM">📘 さんすうマスター帳</button></div>
+    <div class="gift" id="skGift" hidden style="margin:0 0 10px"></div>
+    <button class="btn start" id="skGo">▶ ちょうせん！</button>
+    <button class="btn g" id="skPrac" style="margin:-2px 0 12px">✏️ れんしゅうで コイン ゲット</button>
+    <div class="card" id="skCard"></div>
+    <button class="btn g" id="goTower" style="margin-top:14px">🗼 けいさん タワー（れんしゅう）</button>
+    <p class="mute" style="text-align:center;margin:4px 0 0">九九・わり算・2けたの 計算を はやく とく れんしゅう。いままでの ⭐も ここに のこっているよ</p>
+    <button class="btn g sm" onclick="Backup.open()" style="margin-top:14px">💾 データの ひっこし（バックアップ）</button>
+    <p class="mute" style="font-size:12px;margin-top:10px">すうけんの もんだいの はんいは、日本数学検定協会「算数検定」10級・9級・8級の 検定内容（2026年に かくにん）に あわせて つくった オリジナルです。</p>
+  </section>
+  <section class="scr" id="s-kq">
+    <div class="qhead"><span id="kqInfo"></span><span id="kqTime">0びょう</span></div>
+    <div class="bar"><i id="kqBar"></i></div>
+    <div class="qbox"><div class="qtext" id="kqText"></div><div class="ans" id="kqAns"></div><div class="fb" id="kqFb"></div><div class="mark" id="kqMark"></div></div>
+    <div class="tools"><button id="kMemo">📝 メモ（ひっさん）</button></div>
+    <div id="kqSlot"></div>
+    <div class="pad" id="kpad"></div>
+  </section>
+  <section class="scr" id="s-ktitle"><div id="ktBox"></div></section>
+  <section class="scr" id="s-kmaster"><div id="kmBox"></div></section>
+  <section class="scr" id="s-tower">
     <div class="card">
       <div class="hero"><img src="icons/icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><div><b id="hName">さんすう タワー</b><div class="mute" id="hSub"></div></div></div>
       <div class="gift" id="gift"></div>
@@ -136,6 +206,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   </section>
   <section class="scr" id="s-res"><div class="card res" id="rbox"></div></section>
 </main>
+<div class="certov" id="certOv" hidden></div>
 <script src="../backup.js"></script>
 <script>
 'use strict';
@@ -233,6 +304,233 @@ const WORLDS=[
 WORLDS.forEach((w,i)=>{w.st.forEach((s,j)=>{s.w=w;s.j=j});w.boss.id=w.id+'-B';w.boss.w=w;w.boss.isBoss=1;w.i=i});
 const ALL=WORLDS.flatMap(w=>[...w.st,w.boss]);const SID=Object.fromEntries(ALL.map(s=>[s.id,s]));
 
+/* ===== すうけん（さんすうけんてい） =====
+   数検（日本数学検定協会）の 級べつの 内容に あわせた ステージ。10級＝小2・9級＝小3・8級＝小4。
+   1もん = {q:もんだい文(html), fig?:え(svg), a:[こたえ…], f?:[{pre,post}]（こたえの わくの まえ・うしろ）, ch?:[えらぶ…]（a[0]は せいかいの ばんごう）} */
+const SK_KEY='suken';
+const fr=(n,d)=>`<span class="frac"><i>${n}</i><i>${d}</i></span>`;
+const F1=(post,pre)=>[{pre:pre||'',post:post||''}];
+const nf=n=>n.toLocaleString('ja-JP').replace(/,/g,'');
+/* え */
+function clockSVG(h,m){let s=`<svg viewBox="0 0 160 160" class="fig" style="max-width:180px"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#3a2108" stroke-width="4"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?68:62;s+=`<line x1="${80+Math.sin(a)*r1}" y1="${80-Math.cos(a)*r1}" x2="${80+Math.sin(a)*71}" y2="${80-Math.cos(a)*71}" stroke="#3a2108" stroke-width="${i%5?1:2.5}"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${80+Math.sin(a)*50}" y="${80-Math.cos(a)*50+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#3a2108">${i}</text>`}
+ const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+ s+=`<line x1="80" y1="80" x2="${80+Math.sin(ha)*34}" y2="${80-Math.cos(ha)*34}" stroke="#3a2108" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="80" x2="${80+Math.sin(ma)*56}" y2="${80-Math.cos(ma)*56}" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="#3a2108"/></svg>`;return s}
+const poly=(pts,fill='#ffe3c2')=>`<svg viewBox="0 0 100 80" class="shp"><polygon points="${pts}" fill="${fill}" stroke="#3a2108" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const SH={rtri:['10,70 10,10 85,70','直角三角形'],tri:['10,70 45,8 90,70','三角形'],rect:['8,16 92,16 92,66 8,66','長方形'],sq:['22,8 78,8 78,64 22,64','正方形'],para:['22,14 94,14 78,66 6,66','平行四辺形'],trap:['30,14 70,14 94,66 6,66','台形'],rhom:['50,4 92,40 50,76 8,40','ひし形'],eq:['10,72 50,4 90,72','正三角形'],iso:['22,72 50,6 78,72','二等辺三角形']};
+function pie(n,k){let s=`<svg viewBox="0 0 100 100" class="fig" style="max-width:130px">`;for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2;s+=`<path d="M50 50L${50+44*Math.cos(a0)} ${50+44*Math.sin(a0)}A44 44 0 0 1 ${50+44*Math.cos(a1)} ${50+44*Math.sin(a1)}Z" fill="${i<k?'#ffc928':'#fff'}" stroke="#3a2108" stroke-width="2.5"/>`}return s+'</svg>'}
+function tape(n,k){let s=`<svg viewBox="0 0 300 50" class="fig">`;const w=280/n;for(let i=0;i<n;i++)s+=`<rect x="${10+i*w}" y="8" width="${w}" height="34" fill="${i<k?'#ffc928':'#fff'}" stroke="#3a2108" stroke-width="2.5"/>`;return s+'</svg>'}
+/* ○の グラフ・ぼうグラフ・おれせんグラフ */
+function dotGraph(lab,v){const W=300,cw=W/lab.length,top=Math.max(...v);let s=`<svg viewBox="0 0 ${W} ${top*22+40}" class="fig">`;
+ lab.forEach((l,i)=>{for(let j=0;j<v[i];j++)s+=`<circle cx="${cw*i+cw/2}" cy="${top*22-j*22+4}" r="9" fill="#ffc928" stroke="#3a2108" stroke-width="2"/>`;s+=`<text x="${cw*i+cw/2}" y="${top*22+32}" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor">${l}</text>`});
+ return s+`<line x1="0" y1="${top*22+16}" x2="${W}" y2="${top*22+16}" stroke="currentColor" stroke-width="2"/></svg>`}
+function barGraph(lab,v,step,unit){const mx=Math.ceil(Math.max(...v)/step/2)*2*step,H=180,W=300,L=40,cw=(W-L)/lab.length;let s=`<svg viewBox="0 0 ${W} ${H+44}" class="fig">`;
+ for(let y=0;y<=mx;y+=step){const py=H-y/mx*(H-10);s+=`<line x1="${L}" y1="${py}" x2="${W}" y2="${py}" stroke="#ccb" stroke-width="${y%(step*5)?1:2}"/>${y%(step*(mx/step>10?5:2))===0?`<text x="${L-4}" y="${py+5}" text-anchor="end" font-size="12" fill="currentColor">${y}</text>`:''}`}
+ lab.forEach((l,i)=>{const h=v[i]/mx*(H-10);s+=`<rect x="${L+cw*i+cw*.2}" y="${H-h}" width="${cw*.6}" height="${h}" fill="#e8590c" opacity=".85"/><text x="${L+cw*i+cw/2}" y="${H+20}" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor">${l}</text>`});
+ return s+`<text x="2" y="${H+40}" font-size="12" fill="currentColor">（${unit}）</text></svg>`}
+function lineGraph(lab,v){const mx=Math.ceil(Math.max(...v)/5)*5,mn=Math.max(0,Math.floor(Math.min(...v)/5)*5-5),H=170,W=300,L=36,cw=(W-L-10)/(lab.length-1);const Y=x=>H-(x-mn)/(mx-mn)*(H-10);let s=`<svg viewBox="0 0 ${W} ${H+40}" class="fig">`;
+ for(let y=mn;y<=mx;y++){s+=`<line x1="${L}" y1="${Y(y)}" x2="${W-10}" y2="${Y(y)}" stroke="#ddc" stroke-width="${y%5?.6:1.6}"/>`;if(y%5===0)s+=`<text x="${L-4}" y="${Y(y)+4}" text-anchor="end" font-size="12" fill="currentColor">${y}</text>`}
+ s+=`<polyline points="${v.map((x,i)=>`${L+cw*i},${Y(x)}`).join(' ')}" fill="none" stroke="#e8590c" stroke-width="3"/>`+v.map((x,i)=>`<circle cx="${L+cw*i}" cy="${Y(x)}" r="4" fill="#e8590c"/><text x="${L+cw*i}" y="${H+18}" text-anchor="middle" font-size="12" fill="currentColor">${lab[i]}</text>`).join('');
+ return s+`<text x="2" y="${H+36}" font-size="12" fill="currentColor">（ど）　じこく（じ）</text></svg>`}
+const uniqMax=v=>{const m=Math.max(...v);return v.filter(x=>x===m).length===1};
+function choice(q,opts,ok,fig){const o=shuf(opts.map((x,i)=>({x,i})));return{q,fig,ch:o.map(z=>z.x),a:[String(o.findIndex(z=>z.i===ok))]}}
+const FR=['りんご','みかん','ぶどう','もも'],PE=['いぬ','ねこ','うさぎ','ハムスター','インコ'];
+
+/* ---- 10級（小2） ---- */
+const G10=[
+ ()=>pick([()=>{const a=rng(12,89),b=rng(11,99-a);return{q:`${a} ＋ ${b}`,a:[a+b+'']}},()=>{const a=rng(15,99),b=rng(11,a-1);return{q:`${a} − ${b}`,a:[a-b+'']}},()=>{const a=rng(35,99),b=rng(25,99);return{q:`${a} ＋ ${b}`,a:[a+b+'']}},()=>{const a=rng(101,180),b=rng(15,99);return a-b<1?null:{q:`${a} − ${b}`,a:[a-b+'']}}])()||{q:'45 ＋ 38',a:['83']},
+ ()=>pick([()=>{const a=rng(1,9),b=rng(0,9),c=rng(0,9);return{q:`100を ${a}こ、10を ${b}こ、1を ${c}こ あわせた 数は？`,a:[a*100+b*10+c+''],long:1}},
+  ()=>{const a=rng(1,9),b=rng(1,9);return{q:`1000を ${a}こと、100を ${b}こ あわせた 数は？`,a:[a*1000+b*100+''],long:1}},
+  ()=>{const n=rng(11,99);return{q:`10を ${n}こ あつめた 数は？`,a:[n*10+''],long:1}},
+  ()=>{const n=pick([100,1000,500,300]),d=pick([1,10]);return{q:`${n}より ${d} 小さい 数は？`,a:[n-d+''],long:1}},
+  ()=>{const a=rng(1,9)*1000+rng(0,9)*100+rng(0,9)*10,b=String(a).split('').reverse().join('')*1||a+90;const x=Math.min(a,b),y=Math.max(a,b);return x===y?{q:'1000は 100を なんこ あつめた 数？',a:['10'],long:1}:choice(`どちらが 大きい？`,[String(x),String(y)],1)},
+  ()=>{const a=rng(2,9)*100;return{q:`${a}は 10を なんこ あつめた 数？`,a:[a/10+''],long:1}}])(),
+ ()=>pick([()=>{const a=rng(1,9)*100,b=rng(1,9)*100;return a+b>1000?{q:`${Math.max(a,b)} − ${Math.min(a,b)}`,a:[Math.abs(a-b)+'']}:{q:`${a} ＋ ${b}`,a:[a+b+'']}},
+  ()=>{const a=rng(120,899),b=rng(8,95);return{q:`${a} ＋ ${b}`,a:[a+b+'']}},()=>{const a=rng(150,999),b=rng(8,99);return{q:`${a} − ${b}`,a:[a-b+'']}},
+  ()=>{const a=rng(2,9)*100+rng(1,9)*10,b=rng(1,9)*10;return{q:`${a} − ${b}`,a:[a-b+'']}}])(),
+ ()=>Math.random()<.75?P.kuku([2,3,4,5]):(()=>{const a=rng(2,5),b=rng(2,9);return{q:`1さらに ${a}こずつ、${b}さら あります。ぜんぶで なんこ？`,a:[a*b+''],long:1,unit:'こ'}})(),
+ ()=>pick([()=>P.kuku([6,7,8,9]),()=>P.kuku([1,6,7,8,9]),P.ana,()=>{const a=rng(6,9),b=rng(2,9);return{q:`1はこ ${a}本入りの えんぴつが ${b}はこ。ぜんぶで なん本？`,a:[a*b+''],long:1,unit:'本'}}])(),
+ ()=>pick([()=>{const m=rng(1,3),c=rng(1,9)*10;return{q:`${m}m ${c}cm は なんcm？`,a:[m*100+c+''],f:F1('cm'),long:1}},()=>{const c=rng(101,399);return c%100===0?{q:'1m は なんcm？',a:['100'],f:F1('cm'),long:1}:{q:`${c}cm は なんm なんcm？`,a:[Math.floor(c/100)+'',c%100+''],f:[{post:'m'},{post:'cm'}],long:1}},
+  ()=>{const c=rng(1,15),m=rng(1,9);return{q:`${c}cm ${m}mm は なんmm？`,a:[c*10+m+''],f:F1('mm'),long:1}},()=>{const l=rng(1,5);return{q:`${l}L は なんdL？`,a:[l*10+''],f:F1('dL'),long:1}},
+  ()=>{const l=rng(1,3),d=rng(1,9);return{q:`${l}L ${d}dL は なんdL？`,a:[l*10+d+''],f:F1('dL'),long:1}},()=>({q:'1L は なんmL？',a:['1000'],f:F1('mL'),long:1}),()=>({q:'1dL は なんmL？',a:['100'],f:F1('mL'),long:1})])(),
+ ()=>pick([()=>{const h=rng(1,12),m=rng(0,11)*5;return{q:'とけいは なんじ なんぷん？',fig:clockSVG(h,m),a:[h+'',m+''],f:[{post:'じ'},{post:'ふん'}]}},
+  ()=>{const h=rng(1,10),m=rng(0,5)*5,d=pick([10,20,30]);const t=h*60+m+d;return{q:`この とけいの ${d}ぷん あとは なんじ なんぷん？`,fig:clockSVG(h,m),a:[Math.floor(t/60)+'',t%60+''],f:[{post:'じ'},{post:'ふん'}]}},
+  ()=>{const h=rng(1,11),m=rng(1,11)*5;return{q:'とけいは なんじ なんぷん？',fig:clockSVG(h,m),a:[h+'',m+''],f:[{post:'じ'},{post:'ふん'}]}},
+  ()=>pick([{q:'1じかんは なんぷん？',a:['60'],f:F1('ふん'),long:1},{q:'1日は なんじかん？',a:['24'],f:F1('じかん'),long:1},{q:'ごぜんは なんじかん？',a:['12'],f:F1('じかん'),long:1}]),
+  ()=>{const a=rng(7,10),b=a+rng(1,4);return{q:`ごぜん ${a}じから ごぜん ${b}じまでは なんじかん？`,a:[b-a+''],f:F1('じかん'),long:1}}])(),
+ ()=>pick([()=>choice('直角三角形は どれ？',[poly(SH.rtri[0]),poly(SH.tri[0]),poly(SH.rect[0])],0),()=>choice('正方形は どれ？',[poly(SH.sq[0]),poly(SH.rect[0]),poly(SH.para[0])],0),()=>choice('長方形は どれ？',[poly(SH.rect[0]),poly(SH.trap[0]),poly(SH.tri[0])],0),
+  ()=>pick([{q:'四角形の へん（まわりの 線）は なん本？',a:['4'],f:F1('本'),long:1},{q:'三角形の ちょう点（かど）は いくつ？',a:['3'],long:1},{q:'はこの 形には、めんが いくつ ある？',a:['6'],long:1},{q:'はこの 形には、へんが なん本 ある？',a:['12'],f:F1('本'),long:1},{q:'はこの 形には、ちょう点が いくつ ある？',a:['8'],long:1}]),
+  ()=>{const n=pick([2,4,8]);return{q:`いろを ぬった ところは、もとの 大きさの なんぶんの1？`,fig:pie(n,1),a:[n+''],f:[{post:'ぶんの1'}]}},
+  ()=>{const n=pick([2,3,4]),k=rng(2,8)*n;return{q:`${k}この ${fr(1,n)}は なんこ？`,a:[k/n+''],f:F1('こ'),long:1}},
+  ()=>{let v;do{v=FR.map(()=>rng(1,8))}while(!uniqMax(v));const i=v.indexOf(Math.max(...v));return choice('すきな くだもの しらべ。いちばん 多いのは どれ？',FR.map(x=>`<b style="font-size:20px">${x}</b>`),i,dotGraph(FR,v))},
+  ()=>{const v=FR.map(()=>rng(1,8)),i=R(4);return{q:`すきな くだもの しらべ。${FR[i]}は なん人？`,fig:dotGraph(FR,v),a:[v[i]+''],f:F1('人')}}])(),
+];
+/* ---- 9級（小3） ---- */
+const G9=[
+ ()=>Math.random()<.8?P.div(D29):(()=>{const d=rng(3,9),q=rng(2,9);return{q:`${d*q}こ の あめを ${d}人で おなじ 数ずつ わけると 1人 なんこ？`,a:[q+''],long:1,unit:'こ'}})(),
+ ()=>{const p=P.divR0(D29);return{...p,f:[{post:''},{pre:'あまり '}]}},
+ ()=>pick([()=>{const a=rng(1,9),b=rng(0,9);return{q:`1万を ${a}こと、1000を ${b}こ あわせた 数は？`,a:[a*10000+b*1000+''],long:1}},()=>{const a=rng(12,99)*100;return{q:`${a}は 100を なんこ あつめた 数？`,a:[a/100+''],long:1}},
+  ()=>{const a=rng(1200,6999),b=rng(1100,9999-a);return{q:`${a} ＋ ${b}`,a:[a+b+'']}},()=>{const a=rng(3000,9999),b=rng(1000,a-1);return{q:`${a} − ${b}`,a:[a-b+'']}},
+  ()=>{const a=rng(11,99);return{q:`${a}を 10ばい した 数は？`,a:[a*10+''],long:1}},()=>{const a=rng(2,99)*10;return{q:`${a}を 10で わった 数は？`,a:[a/10+''],long:1}},()=>({q:'10000より 1 小さい 数は？',a:['9999'],long:1})])(),
+ ()=>pick([P.m21b,P.m21c,()=>{const a=rng(101,333),b=rng(2,3);return{q:`${a}×${b}`,a:[a*b+'']}},()=>{const a=rng(120,499),b=rng(2,9);return{q:`${a}×${b}`,a:[a*b+'']}}])(),
+ ()=>pick([P.m22a,P.m22b,P.m22b,()=>{const a=rng(2,9)*10,b=rng(11,49);return{q:`${a}×${b}`,a:[a*b+'']}}])(),
+ ()=>pick([()=>{const a=rng(1,8),b=rng(1,9-a);return{q:`0.${a} ＋ 0.${b}`,a:[`0.${a+b}`.replace('0.10','1')]}},()=>{const a=rng(11,49),b=rng(1,a-1);return{q:`${(a/10).toFixed(1)} − ${(b/10).toFixed(1)}`,a:[+((a-b)/10).toFixed(1)+'']}},
+  ()=>{const a=rng(2,9);return{q:`0.1を ${a}こ あつめた 数は？`,a:[`0.${a}`],long:1}},()=>{const d=rng(5,9),a=rng(1,d-2),b=rng(1,d-1-a);return{q:`${fr(a,d)} ＋ ${fr(b,d)} ＝`,a:[a+b+''],f:[{pre:'',post:`／${d}`}],frac:d}},
+  ()=>{const d=rng(3,9),a=rng(1,d-1);return{q:`1 − ${fr(a,d)} ＝`,a:[d-a+''],f:[{post:`／${d}`}],frac:d}},()=>{const n=rng(3,8);return{q:`この テープの いろの ところは なんぶんの1？`,fig:tape(n,1),a:[n+''],f:[{post:'ぶんの1'}]}},
+  ()=>{const a=rng(11,39);return{q:`${(a/10).toFixed(1)}は 0.1を なんこ あつめた 数？`,a:[a+''],long:1}}])(),
+ ()=>pick([()=>{const k=rng(1,3),m=rng(1,9)*100;return{q:`${k}km ${m}m は なんm？`,a:[k*1000+m+''],f:F1('m'),long:1}},()=>{const m=rng(11,49)*100;return{q:`${m}m は なんkm なんm？`,a:[Math.floor(m/1000)+'',m%1000+''],f:[{post:'km'},{post:'m'}],long:1}},
+  ()=>{const k=rng(1,5);return{q:`${k}kg は なんg？`,a:[k*1000+''],f:F1('g'),long:1}},()=>{const k=rng(1,3),g=rng(1,9)*100;return{q:`${k}kg ${g}g は なんg？`,a:[k*1000+g+''],f:F1('g'),long:1}},()=>({q:'1t は なんkg？',a:['1000'],f:F1('kg'),long:1}),
+  ()=>{const m=rng(1,3),s=rng(1,5)*10;return{q:`${m}ふん ${s}びょうは なんびょう？`,a:[m*60+s+''],f:F1('びょう'),long:1}},()=>{const s=rng(61,170);return{q:`${s}びょうは なんふん なんびょう？`,a:[Math.floor(s/60)+'',s%60+''],f:[{post:'ふん'},{post:'びょう'}],long:1}},
+  ()=>{const h=rng(8,10),m=rng(2,10)*5,d=rng(3,8)*5,t=h*60+m+d;return{q:`${h}じ${m}ふんの ${d}ふん あとは？`,a:[Math.floor(t/60)+'',t%60+''],f:[{post:'じ'},{post:'ふん'}],long:1}}])(),
+ ()=>pick([()=>{const r=rng(2,9);return{q:`はんけい ${r}cmの 円の ちょっけいは なんcm？`,a:[r*2+''],f:F1('cm'),long:1}},()=>{const d=rng(2,9)*2;return{q:`ちょっけい ${d}cmの 円の はんけいは なんcm？`,a:[d/2+''],f:F1('cm'),long:1}},
+  ()=>{const a=rng(5,40),x=rng(5,60);return{q:`□ ＋ ${a} ＝ ${a+x}　□は いくつ？`,a:[x+''],long:1}},()=>{const a=rng(5,30),x=rng(a+1,90);return{q:`□ − ${a} ＝ ${x-a}　□は いくつ？`,a:[x+''],long:1}},()=>{const a=rng(2,9),x=rng(2,9);return{q:`□ × ${a} ＝ ${a*x}　□は いくつ？`,a:[x+''],long:1}},
+  ()=>{const s=rng(3,9);return{q:`1つの へんが ${s}cmの 正三角形。まわりの 長さは なんcm？`,a:[s*3+''],f:F1('cm'),long:1}},
+  ()=>choice('3つの へんの 長さが ぜんぶ 同じ 三角形は？',['正三角形','二等辺三角形','直角三角形'],0),()=>choice('2つの へんの 長さが 同じ 三角形は？',['二等辺三角形','正三角形','直角三角形'],0),
+  ()=>{const v=PE.slice(0,4).map(()=>rng(2,16)),i=R(4);return{q:`すきな どうぶつ しらべ。${PE[i]}は なん人？`,fig:barGraph(PE.slice(0,4),v,1,'人'),a:[v[i]+''],f:F1('人')}},
+  ()=>{let v;do{v=PE.slice(0,4).map(()=>rng(2,9)*2)}while(!uniqMax(v));return{q:'ぼうグラフ。いちばん 多い どうぶつと、いちばん 少ない どうぶつの ちがいは なん人？',fig:barGraph(PE.slice(0,4),v,2,'人'),a:[Math.max(...v)-Math.min(...v)+''],f:F1('人'),long:1}}])(),
+];
+/* ---- 8級（小4） ---- */
+const G8=[
+ ()=>pick([()=>{const a=rng(2,9);return{q:`${a}おくの 10ばいは なんおく？`,a:[a*10+''],f:F1('おく'),long:1}},()=>({q:'1おくの 10000ばいは 1ちょう。では 1000万を 10こ あつめると なんおく？',a:['1'],f:F1('おく'),long:1}),
+  ()=>{const n=rng(1001,9899);return{q:`${n}を 四捨五入して、百の位までの がい数に すると？`,a:[Math.round(n/100)*100+''],long:1}},()=>{const n=rng(10100,89999);return{q:`${n}を 四捨五入して、千の位までの がい数に すると？`,a:[Math.round(n/1000)*1000+''],long:1}},
+  ()=>{const a=rng(1,9),b=rng(1,9);return{q:`1おくを ${a}こと、1000万を ${b}こ あわせた 数は なん万？`,a:[a*10000+b*1000+''],f:F1('万'),long:1}},()=>{const a=rng(12,98);return{q:`${a}万の 100ばいは なん万？`,a:[a*100+''],f:F1('万'),long:1}}])(),
+ ()=>pick([()=>{let b,q;do{b=rng(3,9);q=rng(12,32)}while(b*q>99);return{q:`${b*q}÷${b}`,a:[q+''],g:'div'}},()=>{const b=rng(2,9),q=rng(101,199);return{q:`${b*q}÷${b}`,a:[q+''],g:'div'}},()=>{const b=rng(3,9),q=rng(21,99),r=rng(1,b-1);return{q:`${b*q+r}÷${b}`,a:[q+'',r+''],rem:1,f:[{post:''},{pre:'あまり '}]}}])(),
+ ()=>pick([P.d22,()=>({...P.d22r(),f:[{post:''},{pre:'あまり '}]}),()=>{const b=rng(21,45),q=rng(3,9);return{q:`${b*q}÷${b}`,a:[q+''],g:'div'}},()=>{const b=rng(12,39),q=rng(11,25);return b*q>999?{q:'96÷12',a:['8']}:{q:`${b*q}÷${b}`,a:[q+''],g:'div'}}])(),
+ ()=>pick([()=>{const a=rng(2,9),b=rng(2,9),c=rng(1,a*b+5);return{q:`${a*b+c} − ${a} × ${b}`,a:[c+'']}},()=>{const a=rng(2,9),b=rng(2,9),c=rng(2,9);return{q:`( ${a} ＋ ${b} ) × ${c}`,a:[(a+b)*c+'']}},
+  ()=>{const c=rng(2,9),q=rng(2,9),a=rng(1,c*q-1);return{q:`( ${a} ＋ ${c*q-a} ) ÷ ${c}`,a:[q+'']}},()=>{const a=rng(2,30),c=rng(2,9),q=rng(2,9);return{q:`${a} ＋ ${c*q} ÷ ${c}`,a:[a+q+'']}},()=>{const a=rng(2,9),b=rng(10,19),c=rng(1,9);return{q:`${a} × ( ${b} − ${c} )`,a:[a*(b-c)+'']}}])(),
+ ()=>pick([()=>{const a=rng(101,499),b=rng(101,499);return{q:`${(a/100).toFixed(2)} ＋ ${(b/100).toFixed(2)}`,a:[+((a+b)/100).toFixed(2)+'']}},()=>{const a=rng(30,90),b=rng(11,a-1);return{q:`${(a/10).toFixed(1)} − ${(b/10).toFixed(1)}`,a:[+((a-b)/10).toFixed(1)+'']}},
+  ()=>{const a=rng(11,49),b=rng(2,9);return{q:`${(a/10).toFixed(1)} × ${b}`,a:[+(a*b/10).toFixed(1)+'']}},()=>{const b=rng(2,9),q=rng(11,49);return{q:`${(b*q/10).toFixed(1)} ÷ ${b}`,a:[+(q/10).toFixed(1)+'']}},()=>{const a=rng(1,9),b=rng(11,99);return{q:`${a} − ${(b/100).toFixed(2)}`,a:[+(a-b/100).toFixed(2)+'']}}])(),
+ ()=>pick([()=>{const d=rng(3,9),a=rng(1,d-1),b=rng(d-a,d-1);return{q:`${fr(a,d)} ＋ ${fr(b,d)} ＝`,a:[a+b+''],f:[{post:`／${d}`}],frac:d}},()=>{const d=rng(3,9),a=rng(d+1,2*d),b=rng(1,a-1);return{q:`${fr(a,d)} − ${fr(b,d)} ＝`,a:[a-b+''],f:[{post:`／${d}`}],frac:d}},
+  ()=>{const d=rng(2,9),w=rng(1,3),n=rng(1,d-1);return{q:`${w}と${fr(n,d)} を かぶんすうに すると？`,a:[w*d+n+''],f:[{post:`／${d}`}],frac:d}},()=>{const d=rng(3,9),w=rng(1,3),n=rng(1,d-1);return{q:`${fr(w*d+n,d)} を たいぶんすうに すると？`,a:[w+'',n+''],f:[{post:'と'},{post:`／${d}`}],frac:d}},
+  ()=>{const d=rng(5,9),a=rng(1,d-2),b=rng(1,d-1-a),w1=rng(1,3),w2=rng(1,3);return{q:`${w1}と${fr(a,d)} ＋ ${w2}と${fr(b,d)} ＝`,a:[w1+w2+'',a+b+''],f:[{post:'と'},{post:`／${d}`}],frac:d}}])(),
+ ()=>pick([()=>pick([{q:'半回転は なんど？',a:['180'],f:F1('ど'),long:1},{q:'1回転は なんど？',a:['360'],f:F1('ど'),long:1},{q:'直角は なんど？',a:['90'],f:F1('ど'),long:1}]),()=>{const a=pick([30,45,60,90]),b=pick([30,45,60,90]);return{q:`三角じょうぎの ${a}どと ${b}どの 角を あわせると なんど？`,a:[a+b+''],f:F1('ど'),long:1}},
+  ()=>{const a=rng(1,17)*10;return{q:`一直線（180ど）から ${a}どを ひくと なんど？`,a:[180-a+''],f:F1('ど'),long:1}},
+  ()=>choice('むかいあう 2組の へんが どちらも へいこうで、4つの へんの 長さが ぜんぶ 同じ 四角形は？',['ひし形','台形','長方形'],0),()=>choice('むかいあう へんが 1組だけ へいこうな 四角形は？',['台形','平行四辺形','ひし形'],0),
+  ()=>choice('平行四辺形は どれ？',[poly(SH.para[0]),poly(SH.trap[0]),poly(SH.rhom[0])],0),()=>choice('ひし形は どれ？',[poly(SH.rhom[0]),poly(SH.para[0]),poly(SH.trap[0])],0),()=>choice('2本の 直線が 直角に まじわる ことを なんと いう？',['すいちょく','へいこう','たいかく'],0)])(),
+ ()=>pick([()=>{const a=rng(3,12),b=rng(3,12);return{q:`たて ${a}cm、よこ ${b}cmの 長方形の 面積は？`,a:[a*b+''],f:F1('cm²'),long:1}},()=>{const a=rng(3,15);return{q:`1つの へんが ${a}cmの 正方形の 面積は？`,a:[a*a+''],f:F1('cm²'),long:1}},()=>{const b=rng(3,9),a=rng(3,12);return{q:`面積 ${a*b}cm²、よこ ${b}cmの 長方形。たては なんcm？`,a:[a+''],f:F1('cm'),long:1}},
+  ()=>pick([{q:'1m² は なんcm²？',a:['10000'],f:F1('cm²'),long:1},{q:'立方体の 面は いくつ？',a:['6'],long:1},{q:'直方体の へんは なん本？',a:['12'],f:F1('本'),long:1},{q:'直方体の ちょう点は いくつ？',a:['8'],long:1}]),
+  ()=>{const H=[9,10,11,12,13,14,15];let v;do{let t=rng(8,14);v=H.map(()=>t+=rng(-1,4))}while(!uniqMax(v));const i=v.indexOf(Math.max(...v));return{q:'きおんの おれせんグラフ。いちばん 高いのは なんじ？',fig:lineGraph(H,v),a:[H[i]+''],f:F1('じ')}},
+  ()=>{const H=[9,10,11,12,13,14,15];let t=rng(8,14);const v=H.map(()=>t+=rng(-1,4)),i=R(7);return{q:`きおんの おれせんグラフ。${H[i]}じの きおんは なんど？`,fig:lineGraph(H,v),a:[v[i]+''],f:F1('ど')}},
+  ()=>{const p=pick([20,30,40,50]),n=rng(3,9);return{q:`1こ ${p}円の あめを □こ かうと ${p*n}円。□は いくつ？`,a:[n+''],long:1}}])(),
+];
+
+const SKG={10:{lab:'10級',yr:'小学2年',st:['2けたの たし算・ひき算','1000までの 数・4けたの 数','3けたの たし算・ひき算','かけ算九九（2〜5のだん）','かけ算九九（6〜9・1のだん）','長さ・かさの たんい','とけい・じこくと じかん','かたち・分数・グラフ'],gen:G10,mock:20},
+ 9:{lab:'9級',yr:'小学3年',st:['わり算（九九1回）','あまりの ある わり算','大きな 数（万）・4けたの 計算','2けた・3けた × 1けた','2けた × 2けた','小数・分数','長さ・重さ・時間の たんい','円・三角形・□の 式・ぼうグラフ'],gen:G9,mock:20},
+ 8:{lab:'8級',yr:'小学4年',st:['大きな 数（おく・ちょう）・がい数','わり算の ひっ算（÷1けた）','2けたで わる わり算','計算の じゅんじょ','小数の 計算','分数（たいぶんすう・かぶんすう）','角度・へいこうと すいちょく・四角形','面積・立体・おれせんグラフ'],gen:G8,mock:30}};
+const SKL=[10,9,8];
+let K;
+function kload(){try{K=JSON.parse(localStorage.getItem(SK_KEY)||'{}')||{}}catch(e){K={}}K.st=K.st||{};K.cert=K.cert||{};K.g=K.g||10;K.stars=K.stars||0;K.day=K.day||{};SKL.forEach(g=>K.st[g]=K.st[g]||{})}
+function ksave(){try{localStorage.setItem(SK_KEY,JSON.stringify(K))}catch(e){}}
+const kday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kOpen=(g,i)=>i===0||!!(K.st[g][i-1]||{}).clear, kAll=g=>SKG[g].st.every((_,i)=>(K.st[g][i]||{}).clear);
+const kName=()=>{try{return(JSON.parse(localStorage.getItem('mushihen')||'{}').name||'').trim()}catch(e){return''}};
+function medal(label,on,col=['#ffe47a','#c99a1a']){const [c1,c2]=on?col:['#e6e6e6','#b0b0b0'];return`<svg viewBox="0 0 100 124" class="bd"><path d="M30 6h14l10 36h-14zM70 6h-14l-10 36h14z" fill="${on?'#2b62c9':'#c9c9c9'}" stroke="#3a2108" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 6h16l-4 22h-8z" fill="${on?'#e8590c':'#ddd'}" stroke="#3a2108" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="78" r="34" fill="${c2}" stroke="#3a2108" stroke-width="3"/><circle cx="50" cy="78" r="27" fill="${c1}" stroke="#3a2108" stroke-width="2"/><path d="M34 64a22 22 0 0 1 14 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><text x="50" y="86" text-anchor="middle" font-size="${label.length>3?15:20}" font-weight="900" fill="#3a2108" font-family="Zen Maru Gothic,sans-serif">${on?label:'？'}</text></svg>`}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- すうけんの ホーム ---- */
+function skHome(){show('home','すうけん');
+ const g=K.g,G=SKG[g],ST=K.st[g],nst=K.stars%5,cur=G.st.findIndex((_,i)=>!(ST[i]||{}).clear),AC=kAll(g);
+ $('#tstat').textContent='';
+ $('#skCard').innerHTML=`<div class="seg">${SKL.map(x=>`<button data-kg="${x}" class="${x===g?'on':''}">${SKG[x].lab}<small>${SKG[x].yr}</small></button>`).join('')}</div>
+ <div style="font-weight:900;font-size:17px;margin-top:8px">すうけん ${G.lab} <span class="mute">（${G.yr} くらい）</span></div>
+ <div class="kstar">${'⭐'.repeat(nst)}${'☆'.repeat(5-nst)} <span class="mute">ゴールドコインまで ${nst}/5</span></div>
+ <p class="mute" style="margin:0">ステージに ごうかく（10もん中 8もん）すると ⭐。おなじ ステージの ⭐は 1日1こ。⭐を 5こ あつめると ゴールドコイン！</p>
+ <div class="kst">${G.st.map((c,i)=>{const r=ST[i]||{},op=kOpen(g,i);return`<button data-ks="${i}" class="${r.clear?'clear':i===cur?'now':''}" ${op?'':'disabled'}>${op?'':'🔒 '}ステージ ${i+1} ${r.clear?'✅':''}<span>${c}</span></button>`}).join('')}</div>
+ <button class="btn ${AC?'':'g'}" id="skMock" ${AC?'':'disabled'}>🏆 ${G.lab} もぎしけん（${G.mock}もん）</button>
+ <p class="mute" style="margin:6px 0 0">${AC?`ほんものの すうけんと おなじ ${G.mock}もん。7わり（${Math.ceil(G.mock*.7)}もん）で ごうかく。${G.lab}メダルと プラチナコイン！`:`ステージ 1〜${G.st.length}を ぜんぶ クリアすると うけられるよ`}</p>`;
+ $('#skCard').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>skStart('stage',+b.dataset.ks));
+ $('#skCard').querySelectorAll('[data-kg]').forEach(b=>b.onclick=()=>{K.g=+b.dataset.kg;ksave();skHome()});
+ $('#skMock').onclick=()=>{if(kAll(g))skStart('mock')};
+ const kg=$('#skGo');if(cur>=0){kg.innerHTML=`▶ ${G.lab} ステージ${cur+1}に ちょうせん！`;kg.onclick=()=>skStart('stage',cur)}else if(!K.cert[g]){kg.innerHTML=`🏆 ${G.lab} もぎしけんに ちょうせん！`;kg.onclick=()=>skStart('mock')}else{kg.innerHTML='⭐ すきな ステージで ⭐を あつめよう';kg.onclick=()=>$('#skCard').scrollIntoView({behavior:'smooth'})}
+ const ib=inbox(),gt=Object.keys(ITEM).filter(k=>ib[k]).map(k=>ITEM[k]+'×'+ib[k]).join(' ');
+ $('#skGift').innerHTML=gt?`🎁 ガチャポンの コイン：${gt}<a href="../">🏠 トップへ とどける ›</a>`:'';$('#skGift').style.display=gt?'':'none'}
+
+/* ---- もんだいを とく ---- */
+let KQ=null,kcur=null,kin=[],kf=0,klock=false,KT0=0,ktick=0;
+function skStart(type,s){const g=K.g,G=SKG[g];let list=[];
+ const mk=f=>{let p,k=0;do{p=f()}while(k++<30&&list.some(x=>x.q===p.q&&String(x.fig)===String(p.fig)&&!p.ch));return p};
+ if(type==='stage')for(let i=0;i<10;i++)list.push(mk(G.gen[s]));
+ else if(type==='mock'){for(let i=0;i<G.mock;i++)list.push(mk(G.gen[i%G.gen.length]));list=shuf(list)}
+ else{const op=G.gen.filter((_,i)=>kOpen(g,i));for(let i=0;i<5;i++)list.push(mk(pick(op)))}
+ KQ={type,s,g,list,i:0,ok:0,miss:[]};show('kq',type==='mock'?`🏆 ${G.lab} もぎしけん`:type==='prac'?'✏️ れんしゅう':`${G.lab} ステージ ${s+1}`);
+ $('#kqSlot').after($('#memo'));$('#memo').classList.remove('on');KT0=performance.now();clearInterval(ktick);ktick=setInterval(()=>{if(scr!=='kq'){clearInterval(ktick);return}$('#kqTime').textContent=((performance.now()-KT0)/1000|0)+'びょう'},500);knext()}
+function knext(){if(KQ.i>=KQ.list.length){skFinish();return}kcur=KQ.list[KQ.i];kin=kcur.a.map(()=>'');kf=0;klock=false;
+ $('#kqInfo').textContent=`${KQ.i+1} / ${KQ.list.length}もん`;$('#kqBar').style.width=(100*KQ.i/KQ.list.length)+'%';
+ const plain=!kcur.long&&!kcur.ch&&!kcur.fig&&!/<|？/.test(kcur.q);
+ $('#kqText').className='qtext'+(plain?'':' long');$('#kqText').innerHTML=(plain?kcur.q+' ＝':kcur.q)+(kcur.fig?`<div class="figw">${kcur.fig}</div>`:'');
+ $('#kqFb').innerHTML='';$('#kqMark').className='mark';
+ if(kcur.ch){$('#kqAns').innerHTML=`<div class="chs">${kcur.ch.map((c,i)=>`<button class="chb" data-c="${i}">${c}</button>`).join('')}</div>`;$('#kqAns').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(klock)return;kin=[b.dataset.c];b.classList.add('sel');ksubmit()});$('#kpad').style.display='none'}
+ else{$('#kpad').style.display='';kdraw()}}
+function kdraw(){const f=kcur.f||[{post:kcur.unit||''}];
+ $('#kqAns').innerHTML=f.map((x,i)=>`${x.pre?`<span>${x.pre}</span>`:''}<div class="af ${kf===i?'on':''} ${f.length>1?'r':''}" data-f="${i}">${kin[i]||''}</div>${x.post?`<span>${x.post}</span>`:''}`).join('');
+ $('#kqAns').querySelectorAll('.af').forEach(e=>e.onclick=()=>{kf=+e.dataset.f;kdraw()})}
+function kkey(k){if(klock||!kcur||kcur.ch)return;
+ if(k==='del')kin[kf]=kin[kf].slice(0,-1);
+ else if(k==='ok'){ksubmit();return}
+ else{if(kin[kf].length>=6)return;if(k==='.'&&kin[kf].includes('.'))return;kin[kf]=(kin[kf]==='0'&&k!=='.'?'':kin[kf])+(k==='.'&&!kin[kf]?'0.':k);
+  if(kin[kf].length===kcur.a[kf].length){if(kf<kin.length-1)kf++;else if(kin.every(x=>x!=='')){kdraw();ksubmit();return}}}
+ kdraw()}
+const same=(a,b)=>a===b||(/^[0-9.]+$/.test(a)&&/^[0-9.]+$/.test(b)&&a!==''&&+a===+b);
+function ksubmit(){if(klock)return;if(kin.some(x=>x==='')){const e=kin.findIndex(x=>x==='');kf=e;kdraw();return}
+ const ok=kcur.a.every((x,i)=>same(x,kin[i]));klock=true;
+ if(ok){KQ.ok++;$('#kqMark').textContent='〇';$('#kqMark').className='mark ok';vib(15);setTimeout(()=>{KQ.i++;knext()},420)}
+ else{$('#kqMark').textContent='×';$('#kqMark').className='mark ng';vib([30,40,30]);setTimeout(()=>{$('#kqMark').className='mark'},500);
+  const f=kcur.f||[{post:kcur.unit||''}],ans=kcur.ch?kcur.ch[+kcur.a[0]]:kcur.a.map((x,i)=>(f[i]&&f[i].pre||'')+x+(f[i]&&f[i].post||'')).join(' ');
+  KQ.miss.push(kcur);
+  if(kcur.ch)$('#kqAns').querySelectorAll('[data-c]').forEach(b=>{if(b.dataset.c===kcur.a[0])b.classList.add('right')});
+  $('#kqFb').innerHTML=`こたえは <span class="c">${kcur.ch?'○の ついた もの':ans}</span><div style="margin-top:8px"><button class="btn sm" id="knx" style="max-width:220px;margin:0 auto">つぎへ ▶</button></div>`;$('#knx').onclick=()=>{KQ.i++;knext()}}}
+function skFinish(){const {type,s,g}=KQ,G=SKG[g],tot=KQ.list.length,sc=KQ.ok,need=type==='mock'?Math.ceil(tot*.7):Math.ceil(tot*.8),pass=sc>=need,perfect=sc===tot,ST=K.st[g],d=kday();
+ const earn={b:0,s:0,g:0,p:0};let star=false,cert=false,unlock=false;
+ earn.b=type==='prac'?1:pass?2:1;if(type!=='prac'&&perfect)earn.s=1;
+ if(type==='stage'&&pass){const r=ST[s]=ST[s]||{};if(!r.clear){r.clear=1;unlock=s+1<G.st.length}r.best=Math.max(r.best||0,sc);if(r.day!==d){r.day=d;K.stars++;star=true;if(K.stars%5===0)earn.g++}}
+ if(type==='mock'&&pass&&!K.cert[g]){K.cert[g]=d;cert=true;earn.p++;earn.g++}
+ const bk=d+':b';K.day={[bk]:K.day[bk]||0};const room=Math.max(0,5-K.day[bk]);earn.b=Math.min(earn.b,room);K.day[bk]+=earn.b; // ブロンズは 1日 5まいまで
+ for(const k in earn)if(!earn[k])delete earn[k];sendGift(earn);ksave();clearInterval(ktick);
+ const gt=Object.keys(ITEM).filter(k=>earn[k]).map(k=>ITEM[k]+'×'+earn[k]).join(' ');
+ lastSk=true;show('res',type==='mock'?'もぎしけん けっか':'すうけん けっか');$('#kqBar').style.width='100%';
+ $('#rbox').innerHTML=`<div style="font-size:22px;font-weight:900">${type==='prac'?'れんしゅう おわり！':pass?'ごうかく！':'おしい！'}</div>
+ <div class="sc">${tot}もん中 ${sc}もん せいかい</div>
+ ${type!=='prac'&&!pass?`<div class="mute">${need}もん いじょう せいかいで ごうかく</div>`:''}${type==='stage'&&pass&&!star?'<div class="mute">きょうの ⭐は もう もらったよ。ほかの ステージで あつめよう</div>':''}
+ ${star?`<div class="stars"><span>⭐</span></div><div class="mute">⭐ ゲット！ ゴールドコインまで ${K.stars%5?K.stars%5:5}/5</div>`:''}
+ ${unlock?`<p style="font-weight:900;color:var(--ok)">${G.lab} ステージ ${s+2} が ひらいた！</p>`:''}
+ ${cert?`<p style="font-weight:900;color:#b8892a">🏆 ${G.lab} もぎしけん ごうかく！ メダルと プラチナコインを もらったよ<br><span class="mute">しょうごうで ごうかくしょうが 見られるよ</span></p>`:''}
+ ${gt?`<div class="rw">🎁 ガチャポンの コイン ${gt}<div class="mute" style="font-weight:700">トップに もどると とどくよ</div></div>`:''}
+ ${KQ.miss.length?`<div class="mlist">${KQ.miss.slice(0,12).map(m=>`<div><span>${m.ch?'えらぶ もんだい':String(m.q).replace(/<[^>]+>/g,'').slice(0,16)}</span><b class="c">${m.ch?'':m.a.join(' ')}</b></div>`).join('')}</div>`:''}
+ <div class="row" style="margin-top:16px">${type==='stage'&&!pass?`<button class="btn g" id="skAgain">🔁 もういちど</button>`:''}<button class="btn ${type==='stage'&&!pass?'':'g'}" id="skBack">📘 すうけんへ</button>${cert?`<button class="btn" id="skCert">📜 ごうかくしょう</button>`:''}</div>`;
+ if(!(type==='stage'&&!pass)&&!cert)$('#rbox .row').style.gridTemplateColumns='1fr';
+ const a=$('#skAgain');if(a)a.onclick=()=>skStart('stage',s);$('#skBack').onclick=skHome;const c=$('#skCert');if(c)c.onclick=()=>skCert(g)}
+
+/* ---- しょうごう・マスター帳・ごうかくしょう ---- */
+const KYU=[['10級','小学2年'],['9級','小学3年'],['8級','小学4年'],['7級','小学5年'],['6級','小学6年'],['5級','中学1年']];
+function skTitle(){show('ktitle','しょうごう');
+ $('#ktBox').innerHTML=`<div class="card"><div style="font-weight:900;font-size:17px">🎖️ しょうごう</div><p class="mute" style="margin:2px 0 0">もぎしけんに ごうかくすると その きゅうの メダルが もらえるよ。メダルを おすと ごうかくしょうが 見られるよ</p>
+ <div class="tgrid">${KYU.map(([q,y],i)=>{const g=10-i,on=!!K.cert[g],has=!!SKG[g];return`<div class="tc ${on?'got':'lock'}" ${on?`data-cert="${g}"`:''}>${medal(q,on)}<b>${on?q+' ごうかく':has?q+' もぎしけん':q}</b><p>${y} くらい${has?'':'（じゅんびちゅう）'}</p>${on?'<span class="tap">👆 ごうかくしょう</span>':''}</div>`}).join('')}</div></div>`;
+ $('#ktBox').querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>skCert(+b.dataset.cert))}
+const kmOpen={};
+function skMaster(){show('kmaster','マスター帳');
+ $('#kmBox').innerHTML=`<p class="mute" style="margin:0 0 4px">きゅうを おすと ひらくよ。クリアした ステージの メダルと、できるように なった ことが のるよ</p>`+SKL.map(g=>{const G=SKG[g],ST=K.st[g],n=G.st.filter((_,i)=>(ST[i]||{}).clear).length,op=!!kmOpen[g];
+  return`<div class="mgr"><button data-mg="${g}" aria-expanded="${op}"><span>📘 ${G.lab}<small>${G.yr} くらい　ステージ ${n}/${G.st.length}${K.cert[g]?'・🏆 ごうかく':''}</small></span><span class="ar">${op?'▲':'▼'}</span></button>${op?`<div class="mbody">
+  <h4>ステージ メダル</h4><div class="kmed">${G.st.map((c,i)=>{const r=ST[i]||{};return`<div>${medal(String(i+1),!!r.clear,g===10?['#cfe9ff','#5a9fd6']:g===9?['#ffd9b8','#e8590c']:['#d8f5d0','#5aa64a'])}<span>${r.clear?'さいこう '+r.best+'/10':'まだ'}</span></div>`}).join('')}</div>
+  <h4>できるように なった こと</h4><ul class="mdone">${G.st.map((c,i)=>`<li class="${(ST[i]||{}).clear?'':'no'}">${(ST[i]||{}).clear?'✅':'⬜'} ${c}</li>`).join('')}</ul>
+  <h4>もぎしけん</h4><p class="mute" style="margin:0">${K.cert[g]?'🏆 '+K.cert[g].replace(/-/g,' / ')+' ごうかく':'まだ'}</p></div>`:''}</div>`}).join('');
+ $('#kmBox').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{const g=+b.dataset.mg;kmOpen[g]=!kmOpen[g];skMaster()})}
+function skCert(g){if(!K.cert[g])return;const [y,m,d]=K.cert[g].split('-').map(Number),nm=kName(),o=$('#certOv');
+ o.innerHTML=`<div class="spaper"><div class="sp-in">
+ <div class="sp-ban">さんすうけんてい</div>
+ <div class="sp-no">No. ${String(y).slice(2)}${String(m).padStart(2,'0')}${String(d).padStart(2,'0')}-${g}</div>
+ <div class="sp-sub">あつめて ドラゴン さんすう ぎのう けんてい</div>
+ <div class="sp-ttl">合 格 証</div><div class="sp-en">Certificate</div>
+ <div class="sp-row"><span class="sp-kyu">${g} 級</span><span class="sp-nm">${nm?esc(nm):'なまえを いれてね'}</span><span class="sp-sama">さん</span></div>
+ <p class="sp-tx">あなたは あつめて ドラゴン さんすうけんていで <ruby>頭書<rt>とうしょ</rt></ruby>の <ruby>成績<rt>せいせき</rt></ruby>を おさめた ことを <ruby>証<rt>しょう</rt></ruby>します</p>
+ <p class="sp-en2">This is to certify that you have successfully passed the above-mentioned level of the Atsumete Dragon Math Test.</p>
+ <div class="sp-dt">${y}. ${m}. ${d}</div>
+ <div class="sp-sign"><span><i>President</i> <b>きんの ドラゴン</b></span><span><i>Chairman</i> <b>ころりゅう</b></span></div>
+ <div class="sp-foot"><span class="sp-logo">∑</span><span><small>あつめて ドラゴン</small><br><b>さんすうけんてい いいんかい</b></span><span class="sp-seal">あつ<br>ドラ</span></div>
+ </div></div>
+ <div class="row"><button class="btn g" id="cBackT">🎖️ しょうごうへ</button><button class="btn" id="cHome">🏠 ホームへ</button></div>`;
+ o.hidden=false;o.scrollTop=0;$('#cBackT').onclick=()=>{o.hidden=true;skTitle()};$('#cHome').onclick=()=>{o.hidden=true;skHome()}}
+
 /* ===== きろく ===== */
 const KEY='kakewari';let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.rec=S.rec||{};S.miss=S.miss||{};S.day=S.day||{};S.total=S.total||0}
@@ -252,11 +550,12 @@ const stageOpen=s=>worldOpen(s.w)&&(s.isBoss?s.w.st.every(x=>stars(x.id)>0):s.j=
 
 /* ===== がめん ===== */
 let scr='home';
-function show(id,t){scr=id;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));$('#homeBtn').setAttribute('aria-label',id==='home'?'トップへ もどる':'ホームへ');$('#ttl').textContent=t||'さんすう タワー';window.scrollTo(0,0)}
+function show(id,t){scr=id;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));$('#homeBtn').setAttribute('aria-label',id==='home'?'トップへ もどる':'ホームへ');$('#ttl').textContent=t||'すうけん';window.scrollTo(0,0)}
 // 🏠：アプリの ホームでは あつドラの トップへ、ほかの がめんでは アプリの ホームへ
-$('#homeBtn').onclick=()=>{if(scr==='home'){location.href='../';return}stopT();home()};
+let lastSk=true;
+$('#homeBtn').onclick=()=>{if(scr==='home'){location.href='../';return}stopT();$('#certOv').hidden=true;if(scr==='tower'||scr==='ktitle'||scr==='kmaster'||scr==='kq'||(scr==='res'&&lastSk))skHome();else home()};
 
-function home(){show('home');
+function home(){lastSk=false;show('tower','けいさん タワー');
  const tot=ALL.reduce((a,s)=>a+stars(s.id),0),max=ALL.length*3;
  $('#tstat').textContent=`⭐${tot}`;
  $('#hSub').textContent=`⭐ ${tot} / ${max}　ボス ${WORLDS.filter(w=>stars(w.boss.id)).length} / ${WORLDS.length}`;
@@ -288,7 +587,7 @@ function start(s){if(s.ta){startTA(s);return}
 function startTA(s){Q={s,ta:s.ta,list:[],i:0,ok:0,miss:[],hint:0};begin()}
 function startMiss(){const all=Object.entries(S.miss).flatMap(([id,l])=>l.map(p=>({...p,sid:id})));if(!all.length)return;
  const list=shuf(all).slice(0,10);Q={s:{id:'miss',name:'にがて れんしゅう',n:list.length,tq:99,w:{}},list,i:0,ok:0,miss:[],hint:0,missMode:1};begin()}
-function begin(){const s=Q.s;show('quiz',s.isBoss?'👾 '+s.name:s.id==='miss'?'🔁 にがて れんしゅう':'ステージ '+s.id);
+function begin(){const s=Q.s;lastSk=false;$('#hint').after($('#memo'));show('quiz',s.isBoss?'👾 '+s.name:s.id==='miss'?'🔁 にがて れんしゅう':'ステージ '+s.id);
  $('#hint').classList.remove('on');T0=performance.now();stopT();tick=setInterval(tickF,100);next()}
 function tickF(){const t=(performance.now()-T0)/1000;if(Q.ta){const left=Math.max(0,Q.ta-t);$('#qTime').textContent=`のこり ${left.toFixed(0)}びょう`;$('#qBar').style.width=(100*(1-left/Q.ta))+'%';if(left<=0)finish()}else $('#qTime').textContent=t.toFixed(1)+'びょう'}
 let cur=null,inp=[],fld=0,lock=false;
@@ -385,7 +684,13 @@ function finish(dead){stopT();lock=true;const s=Q.s,t=(performance.now()-T0)/100
  $('#rAgain').onclick=()=>Q.missMode?startMiss():start(s);
  if($('#rNext'))$('#rNext').onclick=()=>start(nx);if($('#rHome'))$('#rHome').onclick=home}
 
-load();home();
+load();kload();
+$('#kpad').innerHTML=['7','8','9','4','5','6','1','2','3','.','0','del'].map(k=>`<button data-k="${k}" class="${k==='del'?'del':''}">${k==='del'?'⌫ けす':k}</button>`).join('')+'<button data-k="ok" class="ok wide">こたえる</button>';
+$('#kpad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kkey(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(scr!=='kq')return;if(/^[0-9.]$/.test(e.key))kkey(e.key);else if(e.key==='Backspace')kkey('del');else if(e.key==='Enter')kkey('ok')});
+$('#kMemo').onclick=()=>{$('#memo').classList.toggle('on');if($('#memo').classList.contains('on'))sizeMemo()};
+$('#goKT').onclick=skTitle;$('#goKM').onclick=skMaster;$('#goTower').onclick=home;$('#skPrac').onclick=()=>skStart('prac');
+skHome();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>

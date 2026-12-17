@@ -1,5 +1,5 @@
 // ちず と こっき たんけん service worker
-const VER='2026.12.15-5';
+const VER='2026.12.17-1';
 const CACHE='chizu-'+VER;
 const SHELL=['./','./index.html','./manifest.webmanifest','../backup.js','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./data/japan.js','./data/world.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});

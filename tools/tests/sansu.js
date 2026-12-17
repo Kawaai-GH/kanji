@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const O=process.argv[2];const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
-await p.goto('http://localhost:8765/sansu/');await p.waitForTimeout(500);await p.screenshot({path:O+'_home.png',fullPage:true});
+await p.goto('http://localhost:8765/sansu/');await p.waitForTimeout(500);await p.click('#goTower');await p.waitForTimeout(200);await p.screenshot({path:O+'_home.png',fullPage:true});
 async function play(sel,wrong=0){await p.click(sel);await p.waitForTimeout(200);let n=0,shot=0;
  for(let k=0;k<200;k++){if(await p.evaluate(()=>scr)!=='quiz')break;
   const c=await p.evaluate(()=>({a:cur.a,lock}));if(c.lock){await p.waitForTimeout(120);const nx=await p.$('#nx');if(nx)await nx.click();continue}
