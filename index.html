@@ -879,7 +879,7 @@ const ITEMS={
  vita:{n:'くすり',ic:'💊',c:'med',d:'びょうきが ぜんぶ なおる。げんき いっぱい'},eiyo:{n:'えいようざい',ic:'🧪',c:'med',d:'びょうきが はんぶん なおる。おなかも すこし ふくれる'},mask:{n:'マスク',ic:'😷',c:'med',d:'びょうきが 3ぶんの1 なおる。1日 マスクを つけるよ'},
  flush:{n:'トイレ',ic:'🚽',c:'clean',d:'うんちを 水で ながすよ'},broom:{n:'ほうき',ic:'🧹',c:'clean',d:'おやつの ごみを すてるよ'},
  gem:{n:'ほうせき',ic:'💎',c:'super',d:'2ひき いっしょに そだてて、1ぴきが おとなの ドラゴンの とき つかえる。たまごが うまれるよ'}};
-const CATS=[['food','ごはん'],['snack','おやつ'],['med','くすり'],['clean','そうじ'],['super','とくべつ']],CATN=Object.fromEntries(CATS),IMAX=9;
+const CATS=[['food','ごはん'],['snack','おやつ'],['med','くすり'],['clean','そうじ'],['super','とくべつ']],CATN=Object.fromEntries(CATS),IMAX=9,IMAXC={flush:20,broom:20},imax=x=>IMAXC[x]||IMAX; // もてる かず：🚽・🧹は 20こ、ほかは 9こ
 const GOMI=c=>`<svg viewBox="0 0 30 30"><path d="M4 19l3-10 8-4 8 4 4 9-5 8-10 1-6-4z" fill="${c}" stroke="#2b3a67" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l6 5 7-4M12 25l3-8M6 19l9-2" fill="none" stroke="#2b3a67" stroke-width="1.3" opacity=".55"/></svg>`;
 const AGE=[0,1,3,6,12],LIFE=18;   // ようじ1日・こども3日・おとな6日・おとしより12日・18日で てんし
 /* さんすう・ちずからの おみやげ（コイン）。むかしの おみやげ（アイテム）も うけとる */
@@ -1054,7 +1054,7 @@ function renderRoom(){if(screen!=='kroom')return;renderCoins();const {k,p,alive}
  const tabs=$('#kTabs');tabs.innerHTML=P.length>1?P.map((q,i)=>`<button data-sel="${i}" class="${i===k.sel?'on':''}">${q.egg?'🥚 たまご':(q.dead?'👼 ':'')+petName(q)}</button>`).join(''):'';
  tabs.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{k.sel=+b.dataset.sel;save();renderRoom()});
  let h='';
- if(alive){h+=CATS.filter(([c])=>c!=='super').map(([c,lab])=>`<div class="kcat"><span>${lab}</span>${Object.keys(ITEMS).filter(x=>ITEMS[x].c===c).map(x=>`<button data-use="${x}" id="k_${x}" ${I[x]?'':'disabled'}><b>${ITEMS[x].ic}</b>${ITEMS[x].n}<small>×${I[x]||0}${(I[x]||0)>=IMAX?' いっぱい':''}</small></button>`).join('')}</div>`).join('')}
+ if(alive){h+=CATS.filter(([c])=>c!=='super').map(([c,lab])=>`<div class="kcat"><span>${lab}</span>${Object.keys(ITEMS).filter(x=>ITEMS[x].c===c).map(x=>`<button data-use="${x}" id="k_${x}" ${I[x]?'':'disabled'}><b>${ITEMS[x].ic}</b>${ITEMS[x].n}<small>×${I[x]||0}${(I[x]||0)>=imax(x)?' いっぱい':''}</small></button>`).join('')}</div>`).join('')}
  else if(p&&p.dead)h+='<button id="kBye" class="wide"><b>👼</b>てんごくへ おくって アルバムに のこす</button>';
  else if(p&&p.egg)h+=`<button disabled class="wide"><b>${hatchAt(p)-know()<=CRACKH*36e5?'🐣':'🥚'}</b>あと ${Math.max(1,Math.ceil((hatchAt(p)-know())/36e5))}じかんで うまれるよ</button>`;
  if(I.gem)h+=`<div class="kcat gem"><span>とくべつ</span><button data-use="gem" id="k_gem" class="${breedInfo().ng?'ng':''}"><b>💎</b>ほうせき<small>×${I.gem}</small></button><small class="mute">ドラゴンの おとなと もう1ぴきが いっしょの とき、たまごが うまれる</small></div>`;
@@ -1225,7 +1225,7 @@ async function thumb(sp){if(imgOf(sp))return imgOf(sp);if(THUMB[sp.id])return TH
 /* ---------- ガチャポン ----------
    ブロンズ・シルバー・ゴールド：むしの ずかん／しいくの アイテム／たまご（ゴールドほど レアが でやすい）
    プラチナ：キラキラの レアたまご。まわせる かいすうは 1日 S.glim かい（プラチナは べつ）。
-   たまごは 25かい でなければ かならず でる（てんじょう）。もてる たまごは 3こまで。アイテムは 1しゅるい 9こまで */
+   たまごは 25かい でなければ かならず でる（てんじょう）。もてる たまごは 3こまで。アイテムは 1しゅるい 9こまで（🚽トイレ・🧹ほうきは 20こまで） */
 const GT={b:{bug:30,egg:4},s:{bug:40,egg:8},g:{bug:50,egg:12}},EPITY=25,EMAX=3;
 const IW={b:{rice:14,pan:12,niku:4,candy:10,juice:10,cookie:8,cake:2,vita:2,eiyo:5,mask:8,flush:14,broom:20},
  s:{rice:10,pan:10,niku:8,candy:8,juice:8,cookie:10,cake:5,vita:4,eiyo:7,mask:6,flush:12,broom:21},
@@ -1244,10 +1244,10 @@ function gachaDraw(t){const k=KK();
  const T=GT[t],r=Math.random()*100;S.gp=(S.gp||0)+1;
  if((r<T.egg||S.gp>=EPITY)&&eggsHeld()<EMAX){S.gp=0;return{kind:'egg',e:{sp:nextEggSp()}}}
  if(r<T.egg+T.bug)return bugPick(t);
- const w={};for(const x in IW[t])if((k.items[x]||0)<IMAX)w[x]=IW[t][x];
+ const w={};for(const x in IW[t])if((k.items[x]||0)<imax(x))w[x]=IW[t][x];
  return Object.keys(w).length?{kind:'item',id:wpick(w)}:bugPick(t)}
-/* 9こ（IMAX）もっている アイテムは ガチャで でない。こどもに わかるように 名前を だす */
-function gFull(){const I=KK().items,f=Object.keys(ITEMS).filter(x=>x!=='gem'&&(I[x]||0)>=IMAX);const e=$('#gfull');if(e)e.textContent=f.length?`いっぱい（${IMAX}こ）なので でないよ：${f.map(x=>ITEMS[x].ic+ITEMS[x].n).join('・')}　つかうと また でるよ`:''}
+/* もてる かず（imax：ふつう 9こ、🚽・🧹 20こ）まで もっている アイテムは ガチャで でない。こどもに わかるように 名前を だす */
+function gFull(){const I=KK().items,f=Object.keys(ITEMS).filter(x=>x!=='gem'&&(I[x]||0)>=imax(x));const e=$('#gfull');if(e)e.textContent=f.length?`いっぱいなので でないよ：${f.map(x=>ITEMS[x].ic+ITEMS[x].n+'（'+imax(x)+'こ）').join('・')}　つかうと また でるよ`:''}
 function renderGacha(){const cols=['#e0463b','#3b6fd8','#ffc928','#1f9d55','#c77b3b','#cfd6de','#ff8fb1','#8a5cd6'];let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(11);
  const pos=[];for(let row=0;row<3;row++){const y=202-row*34,n=[5,6,5][row];for(let k=0;k<n;k++){pos.push([150+(k-(n-1)/2)*38+(rnd()-.5)*8,y+(rnd()-.5)*8])}}
  pos.forEach(([x,y],i)=>{const r=20,a=(rnd()-.5)*80,c=cols[i%cols.length];balls+=`<g transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#fff" stroke="#35424e" stroke-width="2"/><path d="M${(x-r).toFixed(0)} ${y.toFixed(0)}a${r} ${r} 0 0 1 ${2*r} 0z" fill="${c}" stroke="#35424e" stroke-width="2"/><ellipse cx="${(x-7).toFixed(0)}" cy="${(y-9).toFixed(0)}" rx="5" ry="3" fill="#fff" opacity=".7"/></g>`});
@@ -1294,7 +1294,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.18-6</p>
+ <p class="mute">バージョン 2026.12.18-7</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;

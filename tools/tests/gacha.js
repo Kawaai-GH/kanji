@@ -11,8 +11,8 @@ console.log(got.join(' / '));
 const st=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));return{coins:s.coins,gd:s.gd,gp:s.gp,eggs:s.kk.eggs,items:s.kk.items,col:Object.keys(s.col).length}});console.log(JSON.stringify(st));
 console.log('limit:',await p.$eval('#glim',e=>e.textContent),'bronze disabled',await p.$eval('[data-coin="b"]',e=>e.disabled),'plat enabled',!(await p.$eval('[data-coin="p"]',e=>e.disabled)));
 await p.screenshot({path:O+'_limit.png'});
-// てんじょう：たまごが 24かい でていない → つぎは かならず たまご。アイテムが ぜんぶ 9こ → むしが でる
-const r=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.gd={d:'x',n:0};s.gp=24;s.kk.eggs=[];for(const x in s.kk.items)s.kk.items[x]=9;localStorage.setItem('mushihen',JSON.stringify(s))});
+// てんじょう：たまごが 24かい でていない → つぎは かならず たまご。アイテムが ぜんぶ いっぱい（9こ、🚽・🧹は 20こ）→ むしが でる
+const r=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.gd={d:'x',n:0};s.gp=24;s.kk.eggs=[];for(const x in s.kk.items)s.kk.items[x]=(x==='flush'||x==='broom')?20:9;localStorage.setItem('mushihen',JSON.stringify(s))});
 await p.reload();await p.waitForTimeout(300);await p.click('[data-go="gacha"]');await p.waitForTimeout(300);
 console.log('pity:',await turn('b'),'| full items:',await turn('b'),await turn('b'));
 await p.click('#homeBtn');await p.waitForTimeout(400);await p.screenshot({path:O+'_top.png'});
