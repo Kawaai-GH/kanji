@@ -402,6 +402,7 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
 .zc .ph{width:100%;aspect-ratio:1;display:grid;place-items:center;color:var(--mute);font-size:28px;font-weight:900}
 .zc.b{border-color:#c77b3b}.zc.s{border-color:#9aa3ad}.zc.g{border-color:#e0ad12;background:light-dark(#fff9db,#2b2710)}
 .zc.no img{filter:brightness(0);opacity:.28}
+.zc img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .zc .cnt{font-size:11px;color:var(--mute)}
 .kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kc{border-radius:16px;padding:8px 4px;text-align:center;background:var(--card);border:3px solid var(--line)}
@@ -1276,9 +1277,12 @@ function open(sp,isNew){beep(true);const r=$('#reveal');r.classList.add('on');$(
 $('#rvclose').onclick=()=>{$('#reveal').classList.remove('on');live.stop();$('#rv3d').querySelectorAll('.pz,.bugcard').forEach(e=>e.remove());spinning=false;if(screen==='zukan')renderZukan();else renderGacha()};
 
 /* ---------- ずかん ---------- */
+/* まだ 見つけていない なかまは、まっくろな かげだけの 画像を つくって だす（長おしで 写真が 見えないように） */
+const SIL={};
+function sil(u){if(SIL[u])return SIL[u];return SIL[u]=new Promise(ok=>{const im=new Image();im.onload=()=>{const W=160,H=Math.round(160*im.height/im.width)||160,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,W,H);ok(c.toDataURL('image/png'))};im.onerror=()=>ok('data:image/gif;base64,R0lGODlhAQABAAAAACw=');im.src=u})}
 function zGrid(L,grid,cnt,what){const own=L.filter(s=>S.col[s.id]).length;$(cnt).textContent=`あつめた ${what} ${own} / ${L.length}　タップで 大きく 見られるよ`;
  $(grid).innerHTML=L.map(s=>{const h=S.col[s.id];return`<button class="zc ${s.t} ${h?'':'no'}" data-sp="${s.id}"><div class="ph" data-th="${s.id}">？</div>${h?s.n:'？？？'}${h&&s.kj?`<span class="kj">${s.kj}</span>`:''}<div class="stars">${STAR[s.t]}</div>${h>1?`<div class="cnt">×${h}</div>`:''}</button>`}).join('');
- L.forEach(async s=>{try{const u=await thumb(s);const el=document.querySelector(`[data-th="${s.id}"]`);if(el){const im=new Image();im.src=u;im.alt=S.col[s.id]?s.n:'まだ 見つけていない '+(s.f?'さかな':'むし');el.replaceWith(im)}}catch(e){}})}
+ L.forEach(async s=>{try{const u0=await thumb(s);const u=S.col[s.id]?u0:await sil(u0);const el=document.querySelector(`[data-th="${s.id}"]`);if(el){const im=new Image();im.src=u;im.draggable=false;im.alt=S.col[s.id]?s.n:'まだ 見つけていない '+(s.f?'さかな':'むし');el.replaceWith(im)}}catch(e){}})}
 function renderZukan(){zGrid(SP,'#zgrid','#zcount','なかま');zGrid(DEEP,'#fgrid','#fcount','しんかいぎょ');
  {const bt=document.querySelector('[data-tab="bug"]'),ft=document.querySelector('[data-tab="fish"]'),kt=document.querySelector('[data-tab="kan"]');bt.hidden=zFrom==='u';ft.hidden=zFrom==='m';kt.textContent=zFrom==='u'?'さかなへんの かんじ':zFrom==='m'?'むしへんの かんじ':'かんじ';
   const on=document.querySelector('.tab.on');if(on.hidden)(zFrom==='u'?ft:bt).click()}
@@ -1295,7 +1299,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.19-1</p>
+ <p class="mute">バージョン 2026.12.19-2</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
