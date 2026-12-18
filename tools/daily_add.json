@@ -1,6 +1,6 @@
 {
  "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
- "next": "fish",
+ "next": "bug",
  "bug_candidates": [
   [
    "Dynastes tityus",
@@ -290,6 +290,41 @@
    "id": "savagei",
    "name": "サバゲノコギリクワガタ",
    "source": "Udo Schmidt, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Prosopocoilus_savagei_(Hope,_1842)_male_(3852663385).jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "hoshieso",
+   "name": "オオクチホシエソ",
+   "source": "NOAA Northeast Fisheries Science Center, パブリックドメイン, commons.wikimedia.org/wiki/File:Malacosteus_niger_1.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "shiroten",
+   "name": "シロテンハナムグリ",
+   "source": "Udo Schmidt, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Protaetia_orientalis_orientalis_(Gory_&_Percheron,_1833)_(3546201416).jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "nagazue",
+   "name": "ナガヅエエソ",
+   "source": "Ifremer（写真は なかまの Bathypterois）, CC BY 4.0, commons.wikimedia.org/wiki/File:Campagne_BIOZAIRE_2_-_Poisson_trépied_ou_poisson_tripode_(Ifremer_00574-68561).jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "mamekogane",
+   "name": "マメコガネ",
+   "source": "Alejandro Santillana（Insects Unlocked）, CC0, commons.wikimedia.org/wiki/File:Japanese_beetle_(Scarabaeidae,_Popillia_japonica)_(28296517462).jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "sokodara",
+   "name": "ソコダラ",
+   "source": "NOAA/MBARI, パブリックドメイン, commons.wikimedia.org/wiki/File:Coryphaenoides_acrolepis.jpg"
   }
  ],
  "skipped": [

@@ -21,3 +21,6 @@
 | nyudo.webp | ニュウドウカジカ | https://commons.wikimedia.org/wiki/File:Psychrolutes_cf._sio_(cropped).png | D. Ross Robertson ほか（写真は なかまの Psychrolutes cf. sio） | CC BY 3.0 |
 | akagutsu.webp | アカグツ | https://commons.wikimedia.org/wiki/File:Halieutaea_stellata_by_DaijuAzuma.jpg | Daiju Azuma | CC BY-SA 4.0 |
 | fusaankou.webp | フサアンコウ | https://commons.wikimedia.org/wiki/File:Chaunax_fimbriatus_HonHA.jpg | Izuzuki | CC BY-SA 3.0 |
+| hoshieso.webp | オオクチホシエソ | https://commons.wikimedia.org/wiki/File:Malacosteus_niger_1.jpg | NOAA Northeast Fisheries Science Center | パブリックドメイン |
+| nagazue.webp | ナガヅエエソ | https://commons.wikimedia.org/wiki/File:Campagne_BIOZAIRE_2_-_Poisson_trépied_ou_poisson_tripode_(Ifremer_00574-68561).jpg | Ifremer（写真は なかまの Bathypterois） | CC BY 4.0 |
+| sokodara.webp | ソコダラ | https://commons.wikimedia.org/wiki/File:Coryphaenoides_acrolepis.jpg | NOAA/MBARI | パブリックドメイン |

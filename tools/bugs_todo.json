@@ -1,7 +1,9 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus", "moellen", "tsuya", "savagei"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus", "moellen", "tsuya", "savagei", "shiroten", "mamekogane"],
   "credits": {
+    "mamekogane": {"source": "https://commons.wikimedia.org/wiki/File:Japanese_beetle_(Scarabaeidae,_Popillia_japonica)_(28296517462).jpg", "author": "Alejandro Santillana（Insects Unlocked）", "license": "CC0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "shiroten": {"source": "https://commons.wikimedia.org/wiki/File:Protaetia_orientalis_orientalis_(Gory_&_Percheron,_1833)_(3546201416).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "savagei": {"source": "https://commons.wikimedia.org/wiki/File:Prosopocoilus_savagei_(Hope,_1842)_male_(3852663385).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "tsuya": {"source": "https://commons.wikimedia.org/wiki/File:Odontolabis_lacordairei_(Vollenhoven,_1861)_Male_(3312092326).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "moellen": {"source": "https://commons.wikimedia.org/wiki/File:Chalcosoma_moellenkampi_m3.jpg", "author": "JohnSka", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
