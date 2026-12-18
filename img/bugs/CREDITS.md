@@ -45,3 +45,6 @@
 | mamekogane.webp | [Japanese beetle (Scarabaeidae, Popillia japonica) (28296517462).jpg](https://commons.wikimedia.org/wiki/File:Japanese_beetle_(Scarabaeidae,_Popillia_japonica)_(28296517462).jpg) | Alejandro Santillana（Insects Unlocked） | CC0 | 背景を切り抜き、512px WebPに変換。 |
 | namitento.webp | [Harmonia-axyridis-11-fws.jpg](https://commons.wikimedia.org/wiki/File:Harmonia-axyridis-11-fws.jpg) | Francisco Welter-Schultes | CC0 | 背景を切り抜き、頭を上に回転、512px WebPに変換。 |
 | gengorou.webp | [ナミゲンゴロウ オス.jpg](https://commons.wikimedia.org/wiki/File:ナミゲンゴロウ_オス.jpg) | Ffish.asia | CC BY 4.0 | 背景を切り抜き、頭を上に回転、512px WebPに変換。加工後の画像も CC BY 4.0 で提供します。 |
+| aburazemi.webp | [Graptopsaltaria nigrofuscata TPopp.jpg](https://commons.wikimedia.org/wiki/File:Graptopsaltaria_nigrofuscata_TPopp.jpg) | Tanja Popp | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| oomurasaki.webp | [Sasakia charonda M.JPG](https://commons.wikimedia.org/wiki/File:Sasakia_charonda_M.JPG) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
+| morpho.webp | [Morpho menelaus huebneri MHNT Male Dos.jpg](https://commons.wikimedia.org/wiki/File:Morpho_menelaus_huebneri_MHNT_Male_Dos.jpg) | Didier Descouens（メネラウスモルフォ） | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |

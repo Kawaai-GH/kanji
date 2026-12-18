@@ -1,6 +1,6 @@
 {
  "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
- "next": "bug",
+ "next": "fish",
  "bug_candidates": [
   [
    "Dynastes tityus",
@@ -360,6 +360,34 @@
    "id": "yoroizame",
    "name": "ヨロイザメ",
    "source": "CSIRO National Fish Collection, CC BY 3.0, commons.wikimedia.org/wiki/File:Dalatias_licha_csiro-nfc.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "aburazemi",
+   "name": "アブラゼミ",
+   "source": "Tanja Popp, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Graptopsaltaria_nigrofuscata_TPopp.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "mariana",
+   "name": "マリアナスネイルフィッシュ",
+   "source": "Gerringer ほか（Zootaxa 2017）, CC BY 3.0, commons.wikimedia.org/wiki/File:Pseudoliparis_swirei.png"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "oomurasaki",
+   "name": "オオムラサキ",
+   "source": "Anaxibia, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Sasakia_charonda_M.JPG"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "morpho",
+   "name": "モルフォチョウ",
+   "source": "Didier Descouens（メネラウスモルフォ）, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Morpho_menelaus_huebneri_MHNT_Male_Dos.jpg"
   }
  ],
  "skipped": [
@@ -398,6 +426,24 @@
    "kind": "bug",
    "name": "Ranatra chinensis ミズカマキリ",
    "reason": "真上から 見た 写真は 呼吸管の さきが 切れている。ほかは 絵や ごちゃごちゃした 背景"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Lethocerus deyrollei タガメ",
+   "reason": "Commons の カテゴリに 写真が ない"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Anotogaster sieboldii オニヤンマ",
+   "reason": "真上の 写真は かべの 上で、すきとおった はねが 切りぬけない"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Cryptotympana facialis クマゼミ",
+   "reason": "すきとおった はねが じめんと まざって 切りぬけない"
   }
  ]
 }

@@ -27,3 +27,4 @@
 | onden.webp | ニシオンデンザメ | https://commons.wikimedia.org/wiki/File:Somniosus_microcephalus_okeanos.jpg | NOAA Okeanos Explorer Program | パブリックドメイン |
 | kagura.webp | カグラザメ | https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_santa_rosa.jpg | NOAA Ocean Explorer | CC BY-SA 2.0 |
 | yoroizame.webp | ヨロイザメ | https://commons.wikimedia.org/wiki/File:Dalatias_licha_csiro-nfc.jpg | CSIRO National Fish Collection | CC BY 3.0 |
+| mariana.webp | マリアナスネイルフィッシュ | https://commons.wikimedia.org/wiki/File:Pseudoliparis_swirei.png | Gerringer ほか（Zootaxa 2017） | CC BY 3.0 |
