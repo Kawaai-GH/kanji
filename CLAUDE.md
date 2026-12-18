@@ -118,6 +118,16 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 
 `tools/tests/README.md` を参照。`python3 -m http.server 8765` で配信し、Playwright でスマホ幅の操作テストとスクリーンショット確認をしてから push する。
 
+## 毎日の ずかん追加（予定のしごと）
+
+- 予定のしごと「あつドラ 毎日1しゅ ずかん追加」（`trig_0163jxn5hnedBsJFK4Ykv2Nm`）：毎晩 1:43（日本時間）に 新しい セッションで 1しゅ 足し、テストして **main まで 自動で 公開**する（おうちの人が 2026-12-15 に 許可）。
+  むし と しんかいぎょ を こうごに（`tools/daily_add.json` の `next`）。候補は `bug_candidates`／`fish_candidates`、足した ものは `log`、使えなかった ものは `skipped`（わけ つき）。
+- 予定のしごとの 設定に リポジトリ Kawaai-GH/kanji（書きこみ）が ついている こと（つけ忘れると push できず、作った ものが 消える。2026-12-17 に 1回 あった）。
+- 臨時に 動かす：fire_trigger に「むし10・しんかいぎょ10」などの 追加の 指示を つける（2026-12-18 に 20しゅ 追加ずみ）。5しゅごとに テスト・公開させると、とちゅうで 止まっても のこる。
+- 終わった あとの たしかめ方：`gh api "repos/Kawaai-GH/kanji/commits?per_page=5"` に「ずかんに ○○を 追加」が あり、Pages の デプロイが success。
+- Commons は こむと 429。ネットは 環境「kanji」で upload／commons／thumb.wikimedia.org を 許可ずみ。
+- 2026-12-19 の 時点：むし 45しゅ、しんかいぎょ 25しゅ。つぎは むし。
+
 ## これからの予定（優先順）
 
 1. 漢字アプリを軽くする：書き順データ（kvdata）を別ファイルにして、必要な分だけ読む（今 index.html 約760KB）。
