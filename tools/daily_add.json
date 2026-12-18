@@ -325,6 +325,41 @@
    "id": "sokodara",
    "name": "ソコダラ",
    "source": "NOAA/MBARI, パブリックドメイン, commons.wikimedia.org/wiki/File:Coryphaenoides_acrolepis.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "namitento",
+   "name": "ナミテントウ",
+   "source": "Francisco Welter-Schultes, CC0, commons.wikimedia.org/wiki/File:Harmonia-axyridis-11-fws.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "onden",
+   "name": "ニシオンデンザメ",
+   "source": "NOAA Okeanos Explorer Program, パブリックドメイン, commons.wikimedia.org/wiki/File:Somniosus_microcephalus_okeanos.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "gengorou",
+   "name": "ゲンゴロウ",
+   "source": "Ffish.asia, CC BY 4.0, commons.wikimedia.org/wiki/File:ナミゲンゴロウ_オス.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "kagura",
+   "name": "カグラザメ",
+   "source": "NOAA Ocean Explorer, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Hexanchus_griseus_santa_rosa.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "yoroizame",
+   "name": "ヨロイザメ",
+   "source": "CSIRO National Fish Collection, CC BY 3.0, commons.wikimedia.org/wiki/File:Dalatias_licha_csiro-nfc.jpg"
   }
  ],
  "skipped": [
@@ -333,6 +368,36 @@
    "kind": "fish",
    "name": "Macropinna microstoma デメニギス",
    "reason": "Commons の 写真は 手に のせた 標本 1まいだけで、尾びれが 欠けている（ほかは 絵）"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Trypoxylus dichotomus tsunobosonis タイワンカブト",
+   "reason": "Commons に カテゴリが なく、カブトムシ（kabuto）と おなじ しゅ"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Eophileurus chinensis コカブト",
+   "reason": "Commons に カテゴリが ない"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Coccinella septempunctata ナナホシテントウ",
+   "reason": "生きた すがたの 写真ばかりで、真上の 標本写真が 見つからない（かわりに ナミテントウを 追加）"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "name": "Eptatretus burgeri ヌタウナギ",
+   "reason": "Commons の 写真は 市場の ようすだけで、からだ全体が わかる 写真が ない"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "name": "Ranatra chinensis ミズカマキリ",
+   "reason": "真上から 見た 写真は 呼吸管の さきが 切れている。ほかは 絵や ごちゃごちゃした 背景"
   }
  ]
 }

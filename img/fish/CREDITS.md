@@ -24,3 +24,6 @@
 | hoshieso.webp | オオクチホシエソ | https://commons.wikimedia.org/wiki/File:Malacosteus_niger_1.jpg | NOAA Northeast Fisheries Science Center | パブリックドメイン |
 | nagazue.webp | ナガヅエエソ | https://commons.wikimedia.org/wiki/File:Campagne_BIOZAIRE_2_-_Poisson_trépied_ou_poisson_tripode_(Ifremer_00574-68561).jpg | Ifremer（写真は なかまの Bathypterois） | CC BY 4.0 |
 | sokodara.webp | ソコダラ | https://commons.wikimedia.org/wiki/File:Coryphaenoides_acrolepis.jpg | NOAA/MBARI | パブリックドメイン |
+| onden.webp | ニシオンデンザメ | https://commons.wikimedia.org/wiki/File:Somniosus_microcephalus_okeanos.jpg | NOAA Okeanos Explorer Program | パブリックドメイン |
+| kagura.webp | カグラザメ | https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_santa_rosa.jpg | NOAA Ocean Explorer | CC BY-SA 2.0 |
+| yoroizame.webp | ヨロイザメ | https://commons.wikimedia.org/wiki/File:Dalatias_licha_csiro-nfc.jpg | CSIRO National Fish Collection | CC BY 3.0 |
