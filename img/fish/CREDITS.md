@@ -18,3 +18,6 @@
 | coela.webp | シーラカンス | https://commons.wikimedia.org/wiki/File:Coelacanth_off_Pumula_on_the_KwaZulu-Natal_South_Coast,_South_Africa,_on_22_November_2019.png | Bruce A.S. Henderson | CC BY 4.0 |
 | mitsukuri.webp | ミツクリザメ | https://commons.wikimedia.org/wiki/File:Mistukurina_owstoni_museum_victoria.jpg | Dianne Bray / Museum Victoria | CC BY 3.0 AU |
 | megamouth.webp | メガマウス | https://commons.wikimedia.org/wiki/File:Megachasma_pelagios.jpg | CSIRO National Fish Collection | CC BY 3.0 |
+| nyudo.webp | ニュウドウカジカ | https://commons.wikimedia.org/wiki/File:Psychrolutes_cf._sio_(cropped).png | D. Ross Robertson ほか（写真は なかまの Psychrolutes cf. sio） | CC BY 3.0 |
+| akagutsu.webp | アカグツ | https://commons.wikimedia.org/wiki/File:Halieutaea_stellata_by_DaijuAzuma.jpg | Daiju Azuma | CC BY-SA 4.0 |
+| fusaankou.webp | フサアンコウ | https://commons.wikimedia.org/wiki/File:Chaunax_fimbriatus_HonHA.jpg | Izuzuki | CC BY-SA 3.0 |

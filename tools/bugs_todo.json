@@ -1,7 +1,10 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus"],
+  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus", "moellen", "tsuya", "savagei"],
   "credits": {
+    "savagei": {"source": "https://commons.wikimedia.org/wiki/File:Prosopocoilus_savagei_(Hope,_1842)_male_(3852663385).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "tsuya": {"source": "https://commons.wikimedia.org/wiki/File:Odontolabis_lacordairei_(Vollenhoven,_1861)_Male_(3312092326).jpg", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
+    "moellen": {"source": "https://commons.wikimedia.org/wiki/File:Chalcosoma_moellenkampi_m3.jpg", "author": "JohnSka", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "tityus": {"source": "https://commons.wikimedia.org/wiki/File:Eastern_Hercules_Beetle_-_Dynastes_tityus,_Woodbridge,_Virginia_-_9403239825.jpg", "author": "Judy Gallagher", "license": "CC BY 2.0", "note": "Wikimedia Commons（Flickr）。背景を切り抜き、頭を上に回転、512px WebPに加工"},
     "hirata": {"source": "https://www.flickr.com/photos/coleoptera-us/3990618600/", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons経由。背景を切り抜き、512px WebPに加工"},
     "hercules": {"source": "https://commons.wikimedia.org/wiki/File:Dynastes_hercules_lichyi_(Lachaume,_1985)_male_(8538222465).png", "author": "Udo Schmidt", "license": "CC BY-SA 2.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},

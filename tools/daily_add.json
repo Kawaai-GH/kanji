@@ -248,7 +248,56 @@
    "id": "tityus",
    "name": "ヒガシヘラクレス",
    "source": "Judy Gallagher, CC BY 2.0, commons.wikimedia.org/wiki/File:Eastern_Hercules_Beetle_-_Dynastes_tityus,_Woodbridge,_Virginia_-_9403239825.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "nyudo",
+   "name": "ニュウドウカジカ",
+   "source": "D. Ross Robertson ほか（写真は なかまの Psychrolutes cf. sio）, CC BY 3.0, commons.wikimedia.org/wiki/File:Psychrolutes_cf._sio_(cropped).png"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "moellen",
+   "name": "モーレンカンプオオカブト",
+   "source": "JohnSka, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Chalcosoma_moellenkampi_m3.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "akagutsu",
+   "name": "アカグツ",
+   "source": "Daiju Azuma, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Halieutaea_stellata_by_DaijuAzuma.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "tsuya",
+   "name": "ラコルダールツヤクワガタ",
+   "source": "Udo Schmidt, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Odontolabis_lacordairei_(Vollenhoven,_1861)_Male_(3312092326).jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "id": "fusaankou",
+   "name": "フサアンコウ",
+   "source": "Izuzuki, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Chaunax_fimbriatus_HonHA.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "bug",
+   "id": "savagei",
+   "name": "サバゲノコギリクワガタ",
+   "source": "Udo Schmidt, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Prosopocoilus_savagei_(Hope,_1842)_male_(3852663385).jpg"
   }
  ],
- "skipped": []
+ "skipped": [
+  {
+   "date": "2026-12-18",
+   "kind": "fish",
+   "name": "Macropinna microstoma デメニギス",
+   "reason": "Commons の 写真は 手に のせた 標本 1まいだけで、尾びれが 欠けている（ほかは 絵）"
+  }
+ ]
 }
