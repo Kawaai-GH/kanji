@@ -98,7 +98,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 
 ## しんかいぎょ ずかん
 
-- index.html の `DEEP`（24しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
+- index.html の `DEEP`（25しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
 - ずかんの タブ：トップから＝こんちゅう・しんかいぎょ・かんじ、むしへんから＝こんちゅう・かんじ、さかなへんから＝しんかいぎょ・かんじ。
 - さかなへんの まんなかの え：さいきんの しんかいぎょ（こん色の 海、`.hero.deep`）。まだ いなければ おぼえた さかなへんの かんじ。
 - 写真の 足し方：Commons の カテゴリから えらぶ → `tools/photo_cut.py 元.jpg tools/fish_src/<id>.webp --ai` → `python3 tools/stylize.py --fish <id>` → `DEEP`・`FCR`・`img/fish/CREDITS.md`・sw.js の SHELL に足す。

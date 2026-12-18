@@ -1,6 +1,6 @@
 {
  "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
- "next": "fish",
+ "next": "bug",
  "bug_candidates": [
   [
    "Dynastes tityus",
@@ -388,6 +388,13 @@
    "id": "morpho",
    "name": "モルフォチョウ",
    "source": "Didier Descouens（メネラウスモルフォ）, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Morpho_menelaus_huebneri_MHNT_Male_Dos.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "fish",
+   "id": "yumezame",
+   "name": "ユメザメ",
+   "source": "出羽雀台, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Centroscymnus_owstonii.jpg"
   }
  ],
  "skipped": [
@@ -444,6 +451,12 @@
    "kind": "bug",
    "name": "Cryptotympana facialis クマゼミ",
    "reason": "すきとおった はねが じめんと まざって 切りぬけない"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "fish",
+   "name": "Gigantura ボウエンギョ",
+   "reason": "Commons には むかしの 絵と はくぶつかんの もけいの 写真だけで、生きた すがたや 標本の 写真が ない"
   }
  ]
 }
