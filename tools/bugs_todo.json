@@ -1,7 +1,8 @@
 {
   "method": "photo（tools/ADD_BUG_IMAGE.md 参照。Canva AI 生成は使わない）",
-  "done": ["hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus", "moellen", "tsuya", "savagei", "shiroten", "mamekogane", "namitento", "gengorou", "aburazemi", "oomurasaki", "morpho"],
+  "done": ["douganebuibui", "hirata", "hercules", "kabuto", "caucasus", "noko", "atlas", "gohon", "mandi", "actaeon", "giraffa", "niji", "tarandus", "neptune", "miyama", "kokuwa", "ookuwa", "palawan", "monshiro", "higurashi", "elephas", "goliath", "cervus", "antaeus", "granti", "metallifer", "rosenberg", "akaashi", "ageha", "tamamushi", "gomadara", "oosuzume", "kurooari", "kera", "tityus", "moellen", "tsuya", "savagei", "shiroten", "mamekogane", "namitento", "gengorou", "aburazemi", "oomurasaki", "morpho"],
   "credits": {
+    "douganebuibui": {"source": "https://commons.wikimedia.org/wiki/File:Anomala_cuprea_294356470.jpg", "author": "Andra Waagmeester（iNaturalist）", "license": "CC0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "morpho": {"source": "https://commons.wikimedia.org/wiki/File:Morpho_menelaus_huebneri_MHNT_Male_Dos.jpg", "author": "Didier Descouens（メネラウスモルフォ）", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "oomurasaki": {"source": "https://commons.wikimedia.org/wiki/File:Sasakia_charonda_M.JPG", "author": "Anaxibia", "license": "CC BY-SA 3.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},
     "aburazemi": {"source": "https://commons.wikimedia.org/wiki/File:Graptopsaltaria_nigrofuscata_TPopp.jpg", "author": "Tanja Popp", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"},

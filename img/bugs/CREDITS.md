@@ -48,3 +48,4 @@
 | aburazemi.webp | [Graptopsaltaria nigrofuscata TPopp.jpg](https://commons.wikimedia.org/wiki/File:Graptopsaltaria_nigrofuscata_TPopp.jpg) | Tanja Popp | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | oomurasaki.webp | [Sasakia charonda M.JPG](https://commons.wikimedia.org/wiki/File:Sasakia_charonda_M.JPG) | Anaxibia | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | morpho.webp | [Morpho menelaus huebneri MHNT Male Dos.jpg](https://commons.wikimedia.org/wiki/File:Morpho_menelaus_huebneri_MHNT_Male_Dos.jpg) | Didier Descouens（メネラウスモルフォ） | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| douganebuibui.webp | [Anomala cuprea 294356470.jpg](https://commons.wikimedia.org/wiki/File:Anomala_cuprea_294356470.jpg) | Andra Waagmeester（iNaturalist） | CC0 | 背景を切り抜き、512px WebPに変換。 |
