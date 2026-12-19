@@ -1,19 +1,19 @@
-// むしへん・さかなへん：かさなり（むかしの字・べつの かきかた）を のぞく、あたらしい ことばは 画数の 少ない じゅんに でる、かんじ いちらんも その じゅん
+// むしへん・さかなへん：かさなりを のぞく。2だんかい（みぢかな ことば → ぜんぶ おぼえたら チャレンジ）。それぞれ 画数の 少ない じゅん
 const {chromium}=require('playwright');
 (async()=>{const O=process.argv[2];const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('http://localhost:8765/');await p.waitForTimeout(500);
-// むかしの きろく（ばんごう）を いれておく：0=虫 は おぼえた、93=蟲（かさなり）も おぼえた
-await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen')||'{}');s.it={0:{st:2},93:{st:2}};s.mode='m';s.per=5;localStorage.setItem('mushihen',JSON.stringify(s))});
-await p.reload();await p.waitForTimeout(500);
-await p.click('[data-go="zukan"]');await p.waitForTimeout(600);await p.click('[data-tab="kan"]');await p.waitForTimeout(400);
-const list=await p.evaluate(()=>{const o={};document.querySelectorAll('#kgrid .qtitle').forEach(t=>{const ws=[];let e=t.nextElementSibling;while(e&&!e.classList.contains('qtitle')){ws.push(e.querySelector('.w').textContent);e=e.nextElementSibling}o[t.textContent]=ws});return o});
-await p.screenshot({path:O+'_list.png'});
-const KV=await p.evaluate(()=>JSON.parse(document.getElementById('kvdata').textContent));
-const strokes=w=>[...w].reduce((a,c)=>a+(KV[c]?KV[c].p.length:0),0);
-const keys=Object.keys(list);const m=list[keys[0]],u=list[keys[1]];
-const dups=['蟲','螳螂','蟬','螢','蠅','鯡','鰡','鮖','鰙','鰺','鮓','鯢'].filter(x=>m.includes(x)||u.includes(x));
-const sortedM=m.every((w,i)=>i===0||strokes(m[i-1].replace(/[ぁ-ん]/g,''))<=strokes(w.replace(/[ぁ-ん]/g,''))+0);
-// むしへんの べんきょうを はじめて、あたらしい ことばを 見る
-await p.click('#homeBtn').catch(()=>{});await p.waitForTimeout(300);
-const fresh=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));return s});
-console.log(JSON.stringify({titles:keys,mCount:m.length,uCount:u.length,first10m:m.slice(0,10),first10u:u.slice(0,10),dups,sortedM}),errs);await b.close()})();
+const set=async st=>{await p.evaluate(st=>{const s=JSON.parse(localStorage.getItem('mushihen')||'{}');Object.assign(s,st);localStorage.setItem('mushihen',JSON.stringify(s))},st);await p.reload();await p.waitForTimeout(400)};
+const sections=async()=>{await p.evaluate(()=>document.querySelector('[data-go="zukan"]').click());await p.waitForSelector('[data-tab="kan"]',{state:'visible'});await p.click('[data-tab="kan"]');await p.waitForTimeout(300);
+ const r=await p.evaluate(()=>{const o=[];document.querySelectorAll('#kgrid .qtitle').forEach(t=>{const ws=[];let e=t.nextElementSibling;while(e&&!e.classList.contains('qtitle')){if(e.classList.contains('kc'))ws.push(e.querySelector('.w').textContent);e.querySelectorAll&&e.querySelectorAll('.kc').forEach(k=>ws.push(k.querySelector('.w').textContent));e=e.nextElementSibling}o.push([t.textContent,ws.length,ws.slice(0,6).join(' ')])});return o});
+ await p.reload();await p.waitForTimeout(400);return r};
+const fresh=async mode=>p.evaluate(mode=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.mode=mode;localStorage.setItem('mushihen',JSON.stringify(s));return null},mode).then(()=>p.reload()).then(()=>p.waitForTimeout(400)).then(()=>p.evaluate(()=>{T.startQuiz();const nm=i=>T.W.find(x=>x.i===i).w;return T.Q?{rev:T.Q.rev.map(nm).join(' '),fresh:T.Q.fresh.map(nm).join(' ')}:'なし'}));
+await p.goto('http://localhost:8765/?test');await p.waitForTimeout(500);
+await set({it:{},queue:[],per:5});
+const sec0=await sections();await p.evaluate(()=>document.querySelector('[data-go="zukan"]').click());await p.waitForSelector('[data-tab="kan"]',{state:'visible'});await p.click('[data-tab="kan"]');await p.waitForTimeout(300);await p.screenshot({path:O+'_list.png',fullPage:true});
+const f0m=await fresh('m'),f0u=await fresh('u');
+// みぢかな むしへんを ぜんぶ おぼえた ことに → チャレンジが でる
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));s.it={};T.W.filter(w=>w.g==='m'&&!w.c).forEach(w=>s.it[w.i]={st:2});s.queue=[];localStorage.setItem('mushihen',JSON.stringify(s))});
+const f1m=await fresh('m');const sec1=await sections();
+// とちゅう（みぢかな ことばが 1つ のこる）→ チャレンジは まだ でない
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mushihen'));const last=T.W.filter(w=>w.g==='m'&&!w.c).pop();s.it[last.i]={st:1};s.queue=[last.i];localStorage.setItem('mushihen',JSON.stringify(s))});
+const f2m=await fresh('m');
+console.log(JSON.stringify({sec0,f0m,f0u,f1m,sec1:sec1.slice(0,2),f2m}),errs);await b.close()})();

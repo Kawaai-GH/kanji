@@ -405,6 +405,7 @@ html.kkm{--bg:light-dark(#fdecea,#1e1012);--leaf:light-dark(#c9504a,#8a3434);--l
 .zc img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .zc .cnt{font-size:11px;color:var(--mute)}
 .kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kchal.lock .kc{opacity:.45}
 .kc{border-radius:16px;padding:8px 4px;text-align:center;background:var(--card);border:3px solid var(--line)}
 .kc .w{font-size:30px;line-height:1.2}
 .kc .r{font-size:12px;color:var(--mute)}
@@ -522,7 +523,10 @@ const W0=[
    W：こどもに 見せる ことば。おなじ よみの むかしの字・べつの かきかた（かさなり）は のぞき、かく 字の 画数が 少ない じゅん */
 const WA=W0,DUPW=new Set(['蟲','螳螂','蟬','螢','蠅','鯡','鰡','鮖','鰙','鰺','鮓','鯢']);
 const kakusu=w=>[...w.k].reduce((a,c)=>a+(KV[c]?KV[c].p.length:30),0);
-const W=WA.filter(w=>!DUPW.has(w.w)).map(w=>(w.n=kakusu(w),w)).sort((a,b)=>a.n-b.n||a.i-b.i);
+/* 2だんかい：まず「みぢかな ことば」（FAMW）、それを ぜんぶ おぼえたら「チャレンジ」（のこりの むずかしい 字、w.c） */
+const FAMW=new Set('虫 虹 蚊 蚕 毛虫 蛍 蛇 甲虫 幼虫 玉虫 蛙 蛤 芋虫 成虫 蜂 蛾 蛸 青虫 松虫 昆虫 泣き虫 大蛇 蛇口 蝶 蝉 蝿 弱虫 虫歯 蟻 蟹 蝸牛 鈴虫 雨蛙 蚯蚓 天道虫 蜈蚣 飛蝗 白蟻 雀蜂 髪切虫 蜻蛉 黄金虫 蜘蛛 蛞蝓 蜜蜂 蜂蜜 蝶結び 蜥蜴 鍬形虫 蝙蝠 紋白蝶 揚羽蝶 蟋蟀 蟷螂 虫眼鏡 蚊取り線香 魚 人魚 小魚 白魚 鮎 鮒 鮃 鮑 鮭 鮪 鮫 太刀魚 鮨 鯉 金魚 鯛 鯨 鯖 鯵 鯱 鯰 岩魚 鰈 飛魚 魚屋 鰐 鰓 肺魚 鰯 鰤 鰭 古代魚 鰻 鱈 秋刀魚 鰹 鱒 鮫肌 稚魚 鱗 雑魚 鱈子 山椒魚 泥鰌 蝶々魚 新鮮 深海魚 鯛焼き 鯉幟 鰯雲 鰻登り 熱帯魚 翻車魚 鰹節 鮟鱇'.split(' '));
+const W=WA.filter(w=>!DUPW.has(w.w)).map(w=>(w.n=kakusu(w),w.c=!FAMW.has(w.w),w)).sort((a,b)=>a.c-b.c||a.n-b.n||a.i-b.i);
+const famDone=g=>W.every(x=>x.g!==g||x.c||st(x.i)===2); // みぢかな ことばを ぜんぶ おぼえた？
 const GN={m:'むしへん',u:'さかなへん'};const GC=g=>W.filter(w=>w.g===g).length;
 
 /* ---------- こうちゅう 18 ---------- */
@@ -730,7 +734,7 @@ async function heroBg(list){const bg=$('#heroBg');const key=list.map(s=>s.id).jo
 let Q=null;
 const fs=t=>{const n=[...t].length;return n<=2?'':`font-size:min(${Math.floor(84/n)}vw,${Math.floor(400/n)}px)`};
 // むしへんでは むしへんの ことば、さかなへんでは さかなへんの ことばだけ（ふくしゅうも）
-function startQuiz(){const ord=S.mode==='mix'?['m','u']:[S.mode||'m'];const rev=[...new Set(S.queue)].filter(i=>WA[i]&&!DUPW.has(WA[i].w)&&ord.includes(WA[i].g)&&st(i)!==2).slice(0,8);const fresh=[];const ok=w=>st(w.i)===0&&!rev.includes(w.i)&&!fresh.includes(w.i);for(let n=0;n<S.per;n++){const g=ord[n%ord.length];const w=W.find(x=>x.g===g&&ok(x))||W.find(x=>ord.includes(x.g)&&ok(x));if(!w)break;fresh.push(w.i)}
+function startQuiz(){const ord=S.mode==='mix'?['m','u']:[S.mode||'m'];const rev=[...new Set(S.queue)].filter(i=>WA[i]&&!DUPW.has(WA[i].w)&&ord.includes(WA[i].g)&&st(i)!==2).slice(0,8);const fresh=[];const ok=w=>st(w.i)===0&&(!w.c||famDone(w.g))&&!rev.includes(w.i)&&!fresh.includes(w.i);for(let n=0;n<S.per;n++){const g=ord[n%ord.length];const w=W.find(x=>x.g===g&&ok(x))||W.find(x=>ord.includes(x.g)&&ok(x));if(!w)break;fresh.push(w.i)}
  if(!rev.length&&!fresh.length){show('quiz','もんだい');$('#qbox').innerHTML=`<div class="card" style="text-align:center"><p class="qtitle">${GN[S.mode==='u'?'u':'m']}は ぜんぶ おぼえたよ！</p><p>あたらしい かんじが ふえるまで ガチャと ずかんで あそぼう。</p><button class="btn" data-go="gacha">ガチャポンへ</button></div>`;return}
  const tasks=[];rev.forEach(i=>tasks.push({t:'rin',i},{t:'blank',i}));fresh.forEach(i=>tasks.push({t:'intro',i},{t:'sel',i},{t:'trace',i}));
  Q={rev,fresh,tasks,pos:0,miss:{}};show('quiz',rev.length?'まえの ふくしゅう から':'きょうの もんだい');run()}
@@ -1291,7 +1295,10 @@ function zGrid(L,grid,cnt,what){const own=L.filter(s=>S.col[s.id]).length;$(cnt)
 function renderZukan(){zGrid(SP,'#zgrid','#zcount','なかま');zGrid(DEEP,'#fgrid','#fcount','しんかいぎょ');
  {const bt=document.querySelector('[data-tab="bug"]'),ft=document.querySelector('[data-tab="fish"]'),kt=document.querySelector('[data-tab="kan"]');bt.hidden=zFrom==='u';ft.hidden=zFrom==='m';kt.textContent=zFrom==='u'?'さかなへんの かんじ':zFrom==='m'?'むしへんの かんじ':'かんじ';
   const on=document.querySelector('.tab.on');if(on.hidden)(zFrom==='u'?ft:bt).click()}
- $('#kgrid').innerHTML=(zFrom?[zFrom]:['m','u']).map(g=>`<p class="qtitle" style="grid-column:1/-1;margin:10px 0 0;font-size:18px">${GN[g]}（${W.filter(w=>w.g===g&&st(w.i)===2).length} / ${GC(g)}）</p>`+W.filter(w=>w.g===g).map(w=>{const n=[...w.w].length;return`<div class="kc l${st(w.i)}"${st(w.i)?` data-kp="${w.i}" role="button"`:''}><div class="w k" style="${n>2?`font-size:${Math.floor(78/n)}px`:''}">${w.w}</div><div class="r">${st(w.i)?w.r:'？'}</div></div>`}).join('')).join('')}
+ { const card=w=>{const n=[...w.w].length;return`<div class="kc l${st(w.i)}"${st(w.i)?` data-kp="${w.i}" role="button"`:''}><div class="w k" style="${n>2?`font-size:${Math.floor(78/n)}px`:''}">${w.w}</div><div class="r">${st(w.i)?w.r:'？'}</div></div>`};
+  const head=(t,L)=>`<p class="qtitle" style="grid-column:1/-1;margin:10px 0 0;font-size:18px">${t}（${L.filter(w=>st(w.i)===2).length} / ${L.length}）</p>`;
+  $('#kgrid').innerHTML=(zFrom?[zFrom]:['m','u']).map(g=>{const F=W.filter(w=>w.g===g&&!w.c),C=W.filter(w=>w.g===g&&w.c),open=famDone(g);
+   return head(`${GN[g]} みぢかな ことば`,F)+F.map(card).join('')+head(`${open?'🔥':'🔒'} ${GN[g]} チャレンジ`,C)+(open?'':`<p class="mute" style="grid-column:1/-1;margin:0">みぢかな ことばを ぜんぶ おぼえると、チャレンジの ことばが でて くるよ</p>`)+`<div class="kchal ${open?'':'lock'}" style="display:contents">${C.map(card).join('')}</div>`}).join('')}}
 
 /* ---------- おうちの人 ---------- */
 function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()*9|0),b=3+(Math.random()*7|0);box.innerHTML=`<div class="card pform"><p class="qtitle">おうちの人 メニュー</p><label for="gate">${a} × ${b} = ？</label><input id="gate" inputmode="numeric" autocomplete="off"><button class="btn" id="gok">ひらく</button><div class="fb ng" id="gfb"></div></div>`;$('#gok').onclick=()=>{if(+$('#gate').value===a*b)renderParent(true);else $('#gfb').textContent='ちがいます'};return}
@@ -1304,7 +1311,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.19-3</p>
+ <p class="mute">バージョン 2026.12.19-4</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
