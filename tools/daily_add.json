@@ -1,6 +1,6 @@
 {
  "about": "毎日1しゅ、むし と しんかいぎょ を こうごに ふやす（予定のしごと）。next が つぎに 足す ほう。log に 足した日・id・名前を のこす。使えなかった ものは skipped に 理由と いっしょに 入れる。",
- "next": "fish",
+ "next": "bug",
  "bug_candidates": [
   [
    "Dynastes tityus",
@@ -402,6 +402,13 @@
    "id": "douganebuibui",
    "name": "ドウガネブイブイ",
    "source": "Andra Waagmeester, CC0, commons.wikimedia.org/wiki/File:Anomala_cuprea_294356470.jpg"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "fish",
+   "id": "hoteieso",
+   "name": "ホテイエソ",
+   "source": "J Stone ほか（Smithsonian, Idiacanthus antrostomus）, CC0, commons.wikimedia.org/wiki/File:Idiacanthus_antrostomus_photograph_body_black_7.jpg"
   }
  ],
  "skipped": [
