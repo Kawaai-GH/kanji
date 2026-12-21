@@ -416,6 +416,13 @@
    "id": "ookamakiri",
    "name": "オオカマキリ",
    "source": "SwimSusan, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:CMback_Green_pregnant_female_Chinese_mantis_(Tenodera_sinensis)_back.png"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "fish",
+   "id": "yokoeso",
+   "name": "オニハダカ（ヨコエソの なかま）",
+   "source": "NOAA Office of Ocean Exploration and Research, PD, commons.wikimedia.org/wiki/File:Cyclothone-hires.jpg"
   }
  ],
  "skipped": [
@@ -478,6 +485,12 @@
    "kind": "fish",
    "name": "Gigantura ボウエンギョ",
    "reason": "Commons には むかしの 絵と はくぶつかんの もけいの 写真だけで、生きた すがたや 標本の 写真が ない"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "fish",
+   "name": "Saccopharynx フクロウナギの なかま（フウセンウナギ）",
+   "reason": "Commons には むかしの 絵だけで、生きた すがたや 標本の 写真が ない"
   }
  ]
 }

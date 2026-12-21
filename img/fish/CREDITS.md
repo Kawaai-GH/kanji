@@ -30,3 +30,4 @@
 | mariana.webp | マリアナスネイルフィッシュ | https://commons.wikimedia.org/wiki/File:Pseudoliparis_swirei.png | Gerringer ほか（Zootaxa 2017） | CC BY 3.0 |
 | yumezame.webp | ユメザメ | https://commons.wikimedia.org/wiki/File:Centroscymnus_owstonii.jpg | 出羽雀台 | CC BY-SA 4.0 |
 | hoteieso.webp | ホテイエソ | https://commons.wikimedia.org/wiki/File:Idiacanthus_antrostomus_photograph_body_black_7.jpg | J Stone, N Mallick, A Barth, R Rykaczewski, A Schmidt（Smithsonian） | CC0 |
+| yokoeso.webp | オニハダカ（ヨコエソの なかま） | https://commons.wikimedia.org/wiki/File:Cyclothone-hires.jpg | NOAA Office of Ocean Exploration and Research | パブリックドメイン（PD-USGov-NOAA） |
