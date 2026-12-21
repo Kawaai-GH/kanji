@@ -148,6 +148,7 @@ html.sea{--bg:light-dark(#e7f0fb,#0c1420);--leaf:light-dark(#2b62c9,#22488f);--l
 .say{width:48px;height:48px;border-radius:50%;border:0;background:var(--leaf2);display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px}
 .choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
 .ch{min-height:66px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:24px;font-weight:900}
+.ch.sel{border-color:#2b62c9;background:light-dark(#e3ecff,#17264a)}
 .ch.ok{border-color:var(--ok);background:light-dark(#dff6e7,#14361f)}
 .ch.ng{border-color:var(--red);background:light-dark(#fde4e1,#3a1714)}
 .slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -768,9 +769,12 @@ function run(){const T=Q.tasks[Q.pos];$('#prog i').style.width=(Q.pos/Q.tasks.le
  if(T.t==='hitsu'){const ch=w.k,P=KV[ch].p,NN=KV[ch].n,N=P.length;const kind=T.kind||(T.kind=Math.random()<.6?'n':'all');const tgt=T.tg||(T.tg=1+(Math.random()*N|0));
   const ans=kind==='n'?tgt:N;let ops=new Set([ans]);for(const d of shuf([1,-1,2,-2,3,-3]))if(ops.size<4&&ans+d>=1)ops.add(ans+d);ops=[...ops].sort((a,b)=>a-b);
   const draw=num=>`<svg class="hitsu" viewBox="0 0 109 109"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${P.map((d,i)=>`<path d="${d}" style="stroke:${kind==='all'?'var(--ink)':i+1===tgt?'#e0463b':'var(--line)'}" stroke-width="${kind!=='all'&&i+1===tgt?6.5:5}"/>`).join('')}</g>${num?NN.map((q,i)=>`<text x="${q[0]}" y="${q[1]}" font-size="9" font-weight="900" fill="#2b62c9">${i+1}</text>`).join(''):''}</svg>`;
-  box.innerHTML=`<span class="qlabel">${T.lab||'かんけん：'+(kind==='n'?'ひつじゅん':'かくすう')}</span><p class="qtitle">${kind==='n'?'<span style="color:#e0463b">あかい ところ</span>は なんかくめに かくかな？':'この かんじは ぜんぶで なんかくかな？'}</p><div class="card" style="text-align:center" id="hsv">${draw(false)}</div><div class="choices">${ops.map(o=>`<button class="ch" data-o="${o}">${o}${kind==='n'?' かくめ':' かく'}</button>`).join('')}</div><div class="fb" id="fb"></div><div id="nxw"></div>`;
-  box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;const ok=+b.dataset.o===ans;flash(ok);box.querySelectorAll('.ch').forEach(x=>{if(+x.dataset.o===ans)x.classList.add('ok')});
-   if(ok){setTimeout(()=>{delete box.dataset.lock;next()},900)}else{miss(w.i);b.classList.add('ng');$('#hsv').innerHTML=draw(true);$('#fb').innerHTML=`<span class="fb ng">こたえは ${ans}${kind==='n'?' かくめ':' かく'}（あおい 数字が かく じゅんばん）</span>`;$('#nxw').innerHTML='<button class="btn" id="nx">つぎへ</button>';$('#nx').onclick=()=>{delete box.dataset.lock;next()}}});return}
+  box.innerHTML=`<span class="qlabel">${T.lab||'かんけん：'+(kind==='n'?'ひつじゅん':'かくすう')}</span><p class="qtitle">${kind==='n'?'<span style="color:#e0463b">あかい ところ</span>は なんかくめに かくかな？':'この かんじは ぜんぶで なんかくかな？'}</p><div class="card" style="text-align:center" id="hsv">${draw(false)}</div><div class="choices">${ops.map(o=>`<button class="ch" data-o="${o}">${o}${kind==='n'?' かくめ':' かく'}</button>`).join('')}</div><button class="btn" id="ok" disabled style="margin-top:12px">こたえる</button><div class="fb" id="fb"></div><div id="nxw"></div>`;
+  /* えらぶ だけでは はんていしない。「こたえる」で はんてい（えらびなおせる） */
+  let pick=null;delete box.dataset.lock;
+  box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;pick=b;box.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));$('#ok').disabled=false});
+  $('#ok').onclick=()=>{const b=pick;if(!b||box.dataset.lock)return;box.dataset.lock=1;$('#ok').remove();b.classList.remove('sel');const ok=+b.dataset.o===ans;flash(ok);box.querySelectorAll('.ch').forEach(x=>{if(+x.dataset.o===ans)x.classList.add('ok')});
+   if(ok){setTimeout(()=>{delete box.dataset.lock;next()},900)}else{miss(w.i);b.classList.add('ng');$('#hsv').innerHTML=draw(true);$('#fb').innerHTML=`<span class="fb ng">こたえは ${ans}${kind==='n'?' かくめ':' かく'}（あおい 数字が かく じゅんばん）</span>`;$('#nxw').innerHTML='<button class="btn" id="nx">つぎへ</button>';$('#nx').onclick=()=>{delete box.dataset.lock;next()}}};return}
  if(T.t==='trace'||T.t==='blank'){const chars=[...w.k];let ci=T.ci||0;const ch=chars[ci];const tr=T.t==='trace';
   const go=()=>{if(ci+1<chars.length){T.ci=ci+1;run()}else{T.ci=0;next()}};
   const head=(lab,m,ruby)=>`<span class="qlabel">${lab}</span><p class="sent" style="margin:6px 0 0">${ruby?`<ruby>${w.w}<rt>${w.r}</rt></ruby>`:sent(true,ci)}</p><p class="mute" style="text-align:center;margin:0">${m}</p><div id="pd"></div><div id="nxw" style="margin-top:12px"></div>`;
@@ -1383,7 +1387,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.21-1</p>
+ <p class="mute">バージョン 2026.12.21-2</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
