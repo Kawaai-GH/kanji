@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>アイテムの 見本</title>
+<style>body{font:700 13px sans-serif;margin:12px;background:#fff;color:#2b3a67}.r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.r div{text-align:center}.b svg{width:150px}.f{background:#bfe5a8;padding:6px;border-radius:12px}.f svg{width:72px}.s svg{width:30px;height:30px}svg{display:block}</style>
+<body><script src="../../img/pets/items.js"></script><script>
+const N={rice:'おにぎり',pan:'パン',niku:'おにく',candy:'あめ',juice:'ジュース',cookie:'クッキー',cake:'ケーキ',vita:'くすり',eiyo:'えいようざい',mask:'マスク',flush:'トイレ',broom:'ほうき',gem:'ほうせき'},K=Object.keys(N);
+const row=(c,h)=>document.body.insertAdjacentHTML('beforeend',`<div class="r ${c}">${h}</div>`);
+row('b',K.map(k=>`<div>${itemSVG(k)}${N[k]}</div>`).join(''));row('s',K.map(k=>`<div>${itemSVG(k)}</div>`).join('')+['#ffd6e8','#fff3b0','#d7ecff','#e3e3e3'].map(c=>`<div>${gomiSVG(c)}</div>`).join(''));
+K.slice(0,7).forEach(k=>row('f',[0,1,2,3,4,5].map(i=>`<div>${itemSVG(k,i)}</div>`).join('')));
+</script></body></html>
