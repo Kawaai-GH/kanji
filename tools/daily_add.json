@@ -430,6 +430,13 @@
    "id": "usubakamakiri",
    "name": "ウスバカマキリ",
    "source": "Bernard DUPONT, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:European_Praying_Mantis_(Mantis_religiosa)_(53083915000).jpg"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "fish",
+   "id": "hinademe",
+   "name": "ヒナデメニギス",
+   "source": "S. Johnsen（Poulsen ほか, PLOS ONE 2016）, CC BY 4.0, commons.wikimedia.org/wiki/File:Opisthoproctus_soleatus_fresh.png"
   }
  ],
  "skipped": [
