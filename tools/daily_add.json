@@ -458,6 +458,13 @@
    "id": "shouryou",
    "name": "ショウリョウバッタ",
    "source": "Ffish.asia, CC BY 4.0, commons.wikimedia.org/wiki/File:Shouryoubatta-DSC-4878.jpg"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "fish",
+   "id": "ankou",
+   "name": "アンコウ",
+   "source": "Eneko Bachiller（写真は なかまの ニシアンコウ）, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Lophius_piscatorius,_arrainak.eus.png"
   }
  ],
  "skipped": [
@@ -526,6 +533,18 @@
    "kind": "fish",
    "name": "Saccopharynx フクロウナギの なかま（フウセンウナギ）",
    "reason": "Commons には むかしの 絵だけで、生きた すがたや 標本の 写真が ない"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "fish",
+   "name": "Diretmus argenteus ギンメダイの なかま",
+   "reason": "Commons には 1911年などの 絵だけで、生きた すがたや 標本の 写真が ない"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "fish",
+   "name": "Zenopsis nebulosa カガミダイ",
+   "reason": "Commons の 写真は 市場で かさなった ものと 色を つけた 透明標本だけで、ほかは 絵"
   }
  ]
 }
