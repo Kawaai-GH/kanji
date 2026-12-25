@@ -465,6 +465,13 @@
    "id": "ankou",
    "name": "アンコウ",
    "source": "Eneko Bachiller（写真は なかまの ニシアンコウ）, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Lophius_piscatorius,_arrainak.eus.png"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "bug",
+   "id": "enma",
+   "name": "エンマコオロギ",
+   "source": "Phonon.b, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Teleogryllus_emma_female_on_sidewalk.jpg"
   }
  ],
  "skipped": [

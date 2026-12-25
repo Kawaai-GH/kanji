@@ -53,3 +53,4 @@
 | usubakamakiri.webp | [European Praying Mantis (Mantis religiosa) (53083915000).jpg](https://commons.wikimedia.org/wiki/File:European_Praying_Mantis_(Mantis_religiosa)_(53083915000).jpg) | Bernard DUPONT | CC BY-SA 2.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 2.0 で提供します。 |
 | tonosama.webp | [Tonosamabatta-osu-Q10626-DSC-5702.jpg](https://commons.wikimedia.org/wiki/File:Tonosamabatta-osu-Q10626-DSC-5702.jpg) | Ffish.asia | CC BY 4.0 | 背景を切り抜き、512px WebPに変換。 |
 | shouryou.webp | [Shouryoubatta-DSC-4878.jpg](https://commons.wikimedia.org/wiki/File:Shouryoubatta-DSC-4878.jpg) | Ffish.asia | CC BY 4.0 | 背景を切り抜き、512px WebPに変換。 |
+| enma.webp | [Teleogryllus_emma_female_on_sidewalk.jpg](https://commons.wikimedia.org/wiki/File:Teleogryllus_emma_female_on_sidewalk.jpg) | Phonon.b | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。 |
