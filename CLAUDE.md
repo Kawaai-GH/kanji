@@ -106,7 +106,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 
 ## しんかいぎょ ずかん
 
-- index.html の `DEEP`（30しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
+- index.html の `DEEP`（31しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
 - ずかんの タブ：トップから＝こんちゅう・しんかいぎょ・かんじ、むしへんから＝こんちゅう・かんじ、さかなへんから＝しんかいぎょ・かんじ。
 - さかなへんの まんなかの え：さいきんの しんかいぎょ（こん色の 海、`.hero.deep`）。まだ いなければ おぼえた さかなへんの かんじ。
 - 写真の 足し方：Commons の カテゴリから えらぶ → `tools/photo_cut.py 元.jpg tools/fish_src/<id>.webp --ai` → `python3 tools/stylize.py --fish <id>` → `DEEP`・`FCR`・`img/fish/CREDITS.md`・sw.js の SHELL に足す。
@@ -134,7 +134,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 - 臨時に 動かす：fire_trigger に「むし10・しんかいぎょ10」などの 追加の 指示を つける（2026-12-18 に 20しゅ 追加ずみ）。5しゅごとに テスト・公開させると、とちゅうで 止まっても のこる。
 - 終わった あとの たしかめ方：`gh api "repos/Kawaai-GH/kanji/commits?per_page=5"` に「ずかんに ○○を 追加」が あり、Pages の デプロイが success。
 - Commons は こむと 429。ネットは 環境「kanji」で upload／commons／thumb.wikimedia.org を 許可ずみ。
-- 2026-12-26 の 時点：むし 51しゅ、しんかいぎょ 30しゅ。
+- 2026-12-26 の 時点：むし 51しゅ、しんかいぎょ 31しゅ。
 
 ## これからの予定（優先順）
 

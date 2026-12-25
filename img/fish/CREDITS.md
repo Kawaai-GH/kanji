@@ -34,3 +34,4 @@
 | hinademe.webp | ヒナデメニギス | https://commons.wikimedia.org/wiki/File:Opisthoproctus_soleatus_fresh.png | S. Johnsen（Poulsen ほか, PLOS ONE 2016） | CC BY 4.0 |
 | hounen.webp | ホウネンエソ（写真は なかまの Polyipnus triphanos。すきとおった ひれは 見やすく 明るくした） | https://commons.wikimedia.org/wiki/File:Potri_uc.jpg | Thomas Gloerfelt-Tarp | CC BY 3.0 |
 | ankou.webp | アンコウ（写真は なかまの ニシアンコウ Lophius piscatorius。かげを 消して 明るくした） | https://commons.wikimedia.org/wiki/File:Lophius_piscatorius,_arrainak.eus.png | Eneko Bachiller（写真は なかまの ニシアンコウ） | CC BY-SA 4.0 |
+| furisode.webp | フリソデウオ Desmodema polystictum | https://commons.wikimedia.org/wiki/File:Dealfish.jpg | NOAA Ship DELAWARE II の のりくみいん（NOAA Photo Library） | パブリックドメイン |

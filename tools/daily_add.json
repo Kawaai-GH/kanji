@@ -472,6 +472,13 @@
    "id": "enma",
    "name": "エンマコオロギ",
    "source": "Phonon.b, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Teleogryllus_emma_female_on_sidewalk.jpg"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "fish",
+   "id": "furisode",
+   "name": "フリソデウオ",
+   "source": "NOAA Photo Library, パブリックドメイン, commons.wikimedia.org/wiki/File:Dealfish.jpg"
   }
  ],
  "skipped": [
@@ -552,6 +559,18 @@
    "kind": "fish",
    "name": "Zenopsis nebulosa カガミダイ",
    "reason": "Commons の 写真は 市場で かさなった ものと 色を つけた 透明標本だけで、ほかは 絵"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "fish",
+   "name": "Ateleopus japonicus シャチブリ",
+   "reason": "Commons には 1887年の 絵と、とおくから とった ぼやけた 写真だけ。なかまの 写真も からだ全体が はっきり うつって いない"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "fish",
+   "name": "Zu cristatus ユキフリソデウオ",
+   "reason": "Commons の 標本写真は 尾びれが 切れていて、ほかは 絵や とおくの 写真（かわりに おなじ なかまの フリソデウオを 追加）"
   }
  ]
 }
