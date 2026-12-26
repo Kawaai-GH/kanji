@@ -630,7 +630,19 @@ const BLK=[{id:'zombie',n:'ゾンビ',t:'s',blk:1,from:'ブロックの せか�
  {id:'shinobi',n:'シノビー',t:'s',blk:1,from:'ブロックの せかい',size:'ゾンビより すこし 小さい',memo:'足おとを たてずに こっそり しのびよる ニンジャ。せなかの まきものには ひみつの 地図が かいてある。'},
  {id:'skelun',n:'スケルン',t:'s',blk:1,from:'ブロックの せかい',size:'シノビーと おなじくらい',memo:'ほねで できた こわがりの おばけ。くらい ところが にがてなので、いつも ランタンを もっている。'},
  {id:'spider',n:'スパイダー',t:'s',blk:1,from:'ブロックの せかい',size:'足を ひろげると ゾンビより 大きい',memo:'8本の 足で かべも てんじょうも すいすい。キラキラの 目で 夜でも よく 見える。'},
- {id:'slime',n:'スライム',t:'s',blk:1,from:'ブロックの せかい',size:'ひざくらいの 高さ',memo:'ぷるぷるの ピンクの ゼリー。ぽよんと はねて すすむ。おなかの ほしは たからもの。'}];
+ {id:'slime',n:'スライム',t:'s',blk:1,from:'ブロックの せかい',size:'ひざくらいの 高さ',memo:'ぷるぷるの ピンクの ゼリー。ぽよんと はねて すすむ。おなかの ほしは たからもの。'},
+ {id:'pig',n:'ブタ',t:'b',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 2こぶん',memo:'はなが とっても よくて、土の 中の ごちそうも 見つける。くるんと した しっぽが チャームポイント。'},
+ {id:'cow',n:'ウシ',t:'b',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 3こぶん',memo:'のんびり 草を たべる。くびの すずが カランと なる。'},
+ {id:'hen',n:'ニワトリ',t:'b',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 1こぶん',memo:'あさ いちばんに コケコッコー。ときどき はねを ぱたぱた。'},
+ {id:'sheep',n:'ヒツジ',t:'b',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 2こぶん',memo:'もこもこの けは あったかい セーターに なる。'},
+ {id:'fox',n:'キツネ',t:'s',blk:1,from:'ブロックの もり',size:'ブロック 2こぶん',memo:'ふさふさの しっぽの さきは まっしろ。夜の もりを そっと あるく。'},
+ {id:'cat',n:'ネコ',t:'s',blk:1,from:'ブロックの むら',size:'ブロック 1こぶん',memo:'しましまの ネコ。ひなたぼっこが だいすき。'},
+ {id:'horse',n:'ウマ',t:'s',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 3こぶん',memo:'はしるのが はやい。おでこの 白い もようが じまん。'},
+ {id:'donkey',n:'ロバ',t:'s',blk:1,from:'ブロックの ぼくじょう',size:'ブロック 2こぶん',memo:'ながい 耳で とおくの 音も よく きこえる。おもい にもつも はこぶ ちからもち。'},
+ {id:'lynx',n:'ヤマネコ',t:'g',blk:1,from:'ブロックの ジャングル',size:'ブロック 2こぶん',memo:'耳の さきに ふさふさの け。青い 目で じっと 見つめる、はずかしがりや。'},
+ {id:'oumu',n:'オウム',t:'g',blk:1,from:'ブロックの ジャングル',size:'ブロック 1こぶん',memo:'あたまの きいろい はねを ぴんと たてる。ことばの まねが じょうず。'},
+ {id:'villager',n:'むらびと',t:'s',blk:1,from:'ブロックの むら',size:'ゾンビと おなじくらい',memo:'むぎわらぼうしの はたらきもの。かごには とれたての にんじん。'},
+ {id:'trader',n:'ぎょうしょうにん',t:'g',blk:1,from:'たびの とちゅう',size:'ゾンビと おなじくらい',memo:'大きな リュックに めずらしい ものを つめて、むらから むらへ たびを する。'}];
 const ALL=[...SP,...DEEP,...BLK],spOf=id=>ALL.find(s=>s.id===id);
 const TIER={b:'ブロンズ',s:'シルバー',g:'ゴールド',p:'プラチナ'},STAR={b:'★',s:'★★',g:'★★★'};
 /* コインは 4しゅるい。プラチナは しけんに ごうかくした ときだけ。もてる まいすうに 上限 */
@@ -1305,6 +1317,105 @@ const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
   Object.assign(this,{scene,cam,ctl});const loop=()=>{this.raf=requestAnimationFrame(loop);const w=host.clientWidth,h=host.clientHeight;if(!w)return;if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place(w/h)}if(b.userData.side){const az=ctl.getAzimuthalAngle(),sp=Math.abs(ctl.autoRotateSpeed);if(az<=ctl.minAzimuthAngle+.02)ctl.autoRotateSpeed=-sp;else if(az>=ctl.maxAzimuthAngle-.02)ctl.autoRotateSpeed=sp}if(b.userData.anim)b.userData.anim(performance.now()/1000);ctl.update();R.render(scene,cam)};loop()},
  stop(){cancelAnimationFrame(this.raf);this.raf=0;if(this.ctl)this.ctl.dispose();if(this.scene)this.scene.traverse(o=>{o.geometry&&o.geometry.dispose()});this.scene=null;this.ctl=null;if(T3&&T3.R.domElement.parentNode)T3.R.domElement.remove()}};
 const THUMB={};
+/* ブロックの どうぶつ・むらの 人（オリジナル）。大きい あたま・まるい 目の かわいい 形 */
+const ANI={
+ pig:{c:'#f4a6b8',c2:'#e88aa0',leg:.45,body:[1.3,.95,1.7],head:1.05,snout:['#f7bccb',.5,.32,.22,'nose'],ear:'flop',tail:'curl',hoof:'#c96f86'},
+ cow:{c:'#fbf6ee',c2:'#e8e0d0',spots:'#4a3a35',leg:.6,body:[1.35,1.05,1.9],head:1.1,snout:['#f7c3c8',.7,.36,.24,'nose'],ear:'side',horn:'#f5e6b8',tail:'tuft',hoof:'#4a3a35',bell:1},
+ sheep:{c:'#fffaf2',c2:'#efe6d6',wool:1,face:'#f6d9c4',leg:.5,body:[1.45,1.1,1.6],head:1.0,snout:null,ear:'side',tail:'stub',hoof:'#7a6250',legc:'#f6d9c4'},
+ fox:{c:'#ff8a3d',c2:'#e5701f',belly:'#fff4e6',leg:.5,body:[.95,.8,1.7],head:.9,snout:['#fff4e6',.5,.3,.32,'dot'],ear:'pt',tail:'bushy',hoof:'#3b2a26',legc:'#3b2a26'},
+ cat:{c:'#b9b4c7',c2:'#9d97ae',stripe:'#7d7690',leg:.45,body:[.85,.75,1.5],head:.88,snout:['#e9e4f2',.42,.24,.14,'dot'],ear:'pt',tail:'long',hoof:'#e9e4f2',eye:'#3f9b5c',whisk:1},
+ horse:{c:'#c98f5a',c2:'#b07a48',leg:.85,body:[1.0,1.0,1.9],head:.95,long:1,snout:['#e8c39a',.6,.45,.42,'nose'],ear:'tall',mane:'#4a3326',tail:'horse',hoof:'#4a3326',blaze:1},
+ donkey:{c:'#a7a3a0',c2:'#8f8a87',belly:'#e6e1dc',leg:.7,body:[.95,.95,1.6],head:.95,long:1,snout:['#e6e1dc',.58,.42,.36,'nose'],ear:'donkey',mane:'#5c5653',tail:'tuft',hoof:'#4a4442'},
+ lynx:{c:'#e7c58a',c2:'#d2ab6a',spots:'#8a5a2b',leg:.5,body:[.95,.8,1.6],head:.9,snout:['#fff4e0',.44,.26,.14,'dot'],ear:'tuft',tail:'stub',hoof:'#fff4e0',eye:'#2f7fbf',whisk:1},
+};
+function animalModel(THREE,g,tex,box,id){const A=ANI[id];const col=h=>parseInt(h.slice(1),16);
+ const [bw,bh,bd]=A.body,L=A.leg,H=A.head;
+ const pat=tex(16,16,x=>{x.fillStyle=A.c;x.fillRect(0,0,16,16);
+  if(A.spots){x.fillStyle=A.spots;[[2,3,4,3],[9,1,3,2],[11,8,4,4],[3,11,3,2],[7,6,2,2]].forEach(r=>x.fillRect(...r))}
+  if(A.stripe){x.fillStyle=A.stripe;for(let i=1;i<16;i+=5)x.fillRect(i,0,2,16)}
+  if(A.wool){x.fillStyle=A.c2;for(let i=0;i<16;i+=4)for(let j=(i/4%2)*2;j<16;j+=4)x.fillRect(j,i,2,2)}
+  if(!A.spots&&!A.stripe&&!A.wool){x.fillStyle=A.c2;[[2,2],[12,4],[6,10],[11,13]].forEach(([a,b])=>x.fillRect(a,b,2,1))}});
+ const belly=A.belly?tex(16,16,x=>{x.fillStyle=A.belly;x.fillRect(0,0,16,16)}):pat;
+ const fc=A.face||A.c;
+ const face=tex(16,16,x=>{x.fillStyle=fc;x.fillRect(0,0,16,16);if(A.blaze){x.fillStyle='#fff4e6';x.fillRect(6,0,4,7)}
+  if(A.wool){x.fillStyle=A.c;x.fillRect(0,0,16,3);x.fillRect(0,0,2,8);x.fillRect(14,0,2,8)}
+  const ey=A.long?4:6;x.fillStyle='#fff';x.fillRect(2,ey,4,4);x.fillRect(10,ey,4,4);x.fillStyle=A.eye||'#2a2340';x.fillRect(3,ey+1,3,3);x.fillRect(10,ey+1,3,3);x.fillStyle='#fff';x.fillRect(3,ey+1,1,1);x.fillRect(10,ey+1,1,1);
+  x.fillStyle='rgba(255,110,140,.6)';x.fillRect(1,ey+5,2,1);x.fillRect(13,ey+5,2,1)});
+ const side=tex(16,16,x=>{x.fillStyle=fc;x.fillRect(0,0,16,16);if(A.wool){x.fillStyle=A.c;x.fillRect(0,0,16,4)}});
+ const by=L+bh/2;box(bw,bh,bd,[pat,pat,pat,belly,pat,pat],0,by,0);
+ if(A.wool){box(bw+.1,.3,bd-.3,col(A.c2),0,by+bh/2+.05,0)}
+ if(A.bell){box(.26,.26,.2,0xf5c542,0,by-.15,bd/2+.12)}
+ // あたま
+ const head=new THREE.Group();head.position.set(0,by+bh*.35+(A.long?.35:0),bd/2+H*.25);g.add(head);
+ box(H,H,H,[side,side,side,side,face,side],0,0,0,head);
+ if(A.snout){const [sc,sw,sh,sdep,kind]=A.snout;const sn=tex(8,8,x=>{x.fillStyle=sc;x.fillRect(0,0,8,8);x.fillStyle=kind==='nose'?'#7a4a52':'#2a2340';if(kind==='nose'){x.fillRect(1,3,2,2);x.fillRect(5,3,2,2)}else{x.fillRect(3,1,2,2);x.fillStyle='#7a4a52';x.fillRect(3,5,2,1)}});
+  box(sw,sh,sdep,[sn,sn,sn,sn,sn,sn].map((t,i)=>i===4?t:col(sc)),0,-H*.22,H/2+sdep/2,head)}
+ if(A.whisk){[-1,1].forEach(s=>{box(.32,.03,.03,0xffffff,s*(H*.3+.12),-H*.2,H/2+.08,head);box(.32,.03,.03,0xffffff,s*(H*.3+.12),-H*.28,H/2+.08,head)})}
+ const ears=[];const ec=col(A.c2);
+ [-1,1].forEach(s=>{const e=new THREE.Group();head.add(e);ears.push(e);
+  if(A.ear==='pt'||A.ear==='tuft'){e.position.set(s*H*.3,H/2,0);box(.28,.3,.14,ec,0,.15,0,e);box(.14,.14,.1,0xffd6dc,0,.12,.03,e);if(A.ear==='tuft')box(.06,.18,.06,0x3b2a26,0,.38,0,e)}
+  else if(A.ear==='flop'){e.position.set(s*H*.38,H*.38,0);box(.32,.12,.3,ec,0,0,.05,e);e.rotation.z=-s*.5}
+  else if(A.ear==='side'){e.position.set(s*(H/2+.12),H*.18,0);box(.26,.14,.16,ec,0,0,0,e);e.rotation.z=s*.25}
+  else if(A.ear==='tall'){e.position.set(s*H*.28,H/2,-.1);box(.16,.3,.12,ec,0,.15,0,e)}
+  else if(A.ear==='donkey'){e.position.set(s*H*.28,H/2,-.1);box(.18,.6,.12,ec,0,.3,0,e);box(.1,.4,.06,0xffd6dc,0,.3,.04,e);e.rotation.z=-s*.25}});
+ if(A.horn){[-1,1].forEach(s=>{box(.14,.22,.14,col(A.horn),s*H*.38,H/2+.1,0,head)})}
+ if(A.mane){box(.22,.25,H*.9,col(A.mane),0,H/2+.1,-.05,head);box(.24,.9,.35,col(A.mane),0,by+bh*.25,bd/2-.15)}
+ // 足
+ const legs=[];[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sz],i)=>{const l=new THREE.Group();l.position.set(sx*(bw/2-.2),L,sz*(bd/2-.22));g.add(l);
+  box(.3,L,.3,col(A.legc||A.c2),0,-L/2,0,l);box(.32,.14,.32,col(A.hoof),0,-L+.07,0,l);legs.push(l)});
+ // しっぽ
+ const tail=new THREE.Group();tail.position.set(0,by+bh*.25,-bd/2);g.add(tail);
+ if(A.tail==='curl'){box(.12,.12,.2,col(A.c2),0,.05,-.1,tail);box(.12,.2,.12,col(A.c2),0,.18,-.18,tail)}
+ else if(A.tail==='long'){box(.14,.14,.9,col(A.c2),0,.25,-.4,tail).rotation.x=-.6}
+ else if(A.tail==='bushy'){box(.32,.32,.8,col(A.c2),0,.1,-.4,tail);box(.34,.34,.25,0xfff4e6,0,.1,-.88,tail);tail.rotation.x=-.3}
+ else if(A.tail==='tuft'){box(.08,.6,.08,col(A.c2),0,-.3,-.05,tail);box(.16,.18,.16,col(A.mane||'#4a3a35'),0,-.65,-.05,tail)}
+ else if(A.tail==='horse'){box(.24,.9,.24,col(A.mane),0,-.4,-.12,tail)}
+ else box(.25,.2,.15,col(A.c2),0,.05,-.06,tail);
+ g.userData.blk=1;g.userData.anim=t=>{const w=Math.sin(t*4);legs.forEach((l,i)=>l.rotation.x=(i===0||i===3?w:-w)*.35);
+  head.rotation.x=Math.sin(t*2)*.06;head.rotation.y=Math.sin(t*.8)*.25;tail.rotation.y=Math.sin(t*6)*.35;ears.forEach((e,i)=>e.rotation.x=Math.sin(t*3+i)*.12)};g.userData.anim(0);
+ return g}
+/* ニワトリ と オウム（ころころの とり） */
+function birdModel(THREE,g,tex,box,id){const P=id==='hen'?{c:'#fffdf7',c2:'#efe8da',beak:0xf5a623,comb:0xe8384f,leg:0xf5a623}:{c:'#fbfbff',c2:'#e6e8f2',beak:0x4a4a55,comb:0xffd23f,leg:0x8a8a95};
+ const face=tex(16,16,x=>{x.fillStyle=P.c;x.fillRect(0,0,16,16);x.fillStyle='#fff';x.fillRect(2,5,4,4);x.fillRect(10,5,4,4);x.fillStyle='#2a2340';x.fillRect(3,6,3,3);x.fillRect(10,6,3,3);x.fillStyle='#fff';x.fillRect(3,6,1,1);x.fillRect(10,6,1,1);x.fillStyle='rgba(255,120,150,.7)';x.fillRect(1,11,3,2);x.fillRect(12,11,3,2)});
+ const pl=tex(16,16,x=>{x.fillStyle=P.c;x.fillRect(0,0,16,16);x.fillStyle=P.c2;[[2,3],[9,6],[4,11],[12,12]].forEach(([a,b])=>x.fillRect(a,b,3,1))});
+ const all=new THREE.Group();g.add(all);
+ box(1.1,1.0,1.1,pl,0,.95,0,all);
+ const head=new THREE.Group();head.position.set(0,1.75,.2);all.add(head);box(.95,.85,.85,[pl,pl,pl,pl,face,pl],0,0,0,head);
+ if(id==='hen'){box(.36,.2,.3,P.beak,0,-.08,.55,head);box(.18,.25,.1,P.comb,0,-.32,.5,head);[[-.15,.5],[.0,.58],[.15,.5]].forEach(([x,h])=>box(.14,.22,.3,P.comb,x,h,0,head))}
+ else{box(.22,.18,.18,P.beak,0,-.2,.5,head);box(.14,.12,.1,P.beak,0,-.31,.56,head);[[0,.6,.2,-.3],[0,.75,.05,-.6],[0,.82,-.15,-.9]].forEach(([x,y,z,r])=>{box(.14,.4,.12,P.comb,x,y,z,head).rotation.x=r})}
+ const wings=[-1,1].map(s=>{const w=new THREE.Group();w.position.set(s*.58,1.25,0);all.add(w);box(.14,.65,.8,id==='hen'?0xf3ece0:0xf2f2fa,0,-.28,-.05,w);if(id!=='hen')box(.15,.25,.5,0xffe58a,0,-.5,-.15,w);return w});
+ box(.7,.4,.3,id==='hen'?0xf3ece0:0xf2f2fa,0,1.35,-.65,all).rotation.x=.5;
+ const legs=[-.25,.25].map(x=>{const l=new THREE.Group();l.position.set(x,.45,.05);g.add(l);box(.1,.4,.1,P.leg,0,-.2,0,l);box(.3,.06,.36,P.leg,0,-.42,.06,l);return l});
+ g.userData.blk=1;g.userData.anim=t=>{const w=Math.sin(t*5);legs[0].rotation.x=w*.4;legs[1].rotation.x=-w*.4;all.position.y=Math.abs(w)*.05;
+  head.position.z=.2+Math.max(0,Math.sin(t*5))*.1;head.rotation.y=Math.sin(t*1.2)*.3;wings.forEach((wg,i)=>wg.rotation.z=(i?1:-1)*(Math.max(0,Math.sin(t*2.2))**6)*.9)};g.userData.anim(0);
+ return g}
+/* むらびと・ぎょうしょうにん（オリジナルの 人） */
+function personModel(THREE,g,tex,box,id){const V=id==='villager';
+ const SK='#f6cfa8',HR=V?'#6b3f22':'#2f2a28';
+ const face=tex(16,16,x=>{x.fillStyle=SK;x.fillRect(0,0,16,16);x.fillStyle=HR;x.fillRect(0,0,16,4);x.fillRect(0,0,2,8);x.fillRect(14,0,2,8);
+  x.fillStyle='#fff';x.fillRect(3,6,3,4);x.fillRect(10,6,3,4);x.fillStyle='#2a2340';x.fillRect(4,7,2,3);x.fillRect(10,7,2,3);x.fillStyle='#fff';x.fillRect(4,7,1,1);x.fillRect(10,7,1,1);
+  x.fillStyle='#ff9fb0';x.fillRect(1,11,2,1);x.fillRect(13,11,2,1);x.fillStyle='#8a4a3a';x.fillRect(6,12,4,1)});
+ const hair=tex(16,16,x=>{x.fillStyle=HR;x.fillRect(0,0,16,16);x.fillStyle=SK;x.fillRect(3,8,10,8)});
+ const back=tex(16,16,x=>{x.fillStyle=HR;x.fillRect(0,0,16,16)});
+ const head=new THREE.Group();head.position.set(0,1.75,0);g.add(head);
+ box(1.4,1.4,1.4,[hair,hair,back,hair,face,back],0,.7,0,head);
+ if(V){box(2.0,.1,2.0,0xf2d27a,0,1.45,0,head);box(1.2,.35,1.2,0xf2d27a,0,1.65,0,head);box(1.22,.12,1.22,0xd6303f,0,1.55,0,head)}
+ else{box(1.9,.12,1.9,0x7a4f2b,0,1.45,0,head);box(1.1,.45,1.1,0x7a4f2b,0,1.7,0,head);box(.3,.3,.06,0xffd23f,.3,1.7,.56,head)}
+ const shirt=V?0xffffff:0x2f8f6f,pants=V?0x3f6fb5:0x6b4a2f;
+ box(1.0,1.0,.7,shirt,0,1.25,0);
+ if(V){box(.85,.75,.05,0x5aa05a,0,1.15,.36);box(.3,.2,.05,0xffffff,0,1.05,.39)}
+ else{box(1.02,.18,.72,0xd6303f,0,1.62,0);box(.25,.5,.1,0xd6303f,.25,1.35,.37);box(1.05,.1,.75,0x7a4f2b,0,.82,0)}
+ const legs=[-.24,.24].map(x=>{const l=new THREE.Group();l.position.set(x,.75,0);g.add(l);box(.42,.6,.45,pants,0,-.3,0,l);box(.46,.18,.55,0x4a3326,0,-.66,.05,l);return l});
+ const arm=x=>{const a=new THREE.Group();a.position.set(x,1.65,0);g.add(a);box(.3,.65,.3,shirt,0,-.3,0,a);box(.28,.2,.28,parseInt(SK.slice(1),16),0,-.72,0,a);return a};
+ const al=arm(-.66),ar=arm(.66);
+ if(V){// にんじんの かご
+  const bk=new THREE.Group();bk.position.set(0,-.85,.15);ar.add(bk);box(.5,.3,.4,0xb5834a,0,-.15,0,bk);[-.12,0,.12].forEach((x,i)=>{box(.08,.3,.08,0xff8a1e,x,.1,0,bk);box(.1,.12,.1,0x4caf50,x,.3,0,bk)})}
+ else{// 大きな リュック と ぼう
+  const pk=new THREE.Group();pk.position.set(0,1.35,-.65);g.add(pk);box(1.1,1.2,.6,0x9b6b3e,0,0,0,pk);box(1.15,.25,.65,0x7a4f2b,0,.5,0,pk);box(.4,.3,.62,0xd6303f,-.2,.85,0,pk);box(.3,.35,.62,0x3f6fb5,.25,.85,0,pk);box(.5,.15,.62,0xffd23f,0,-.2,.05,pk);
+  const st=new THREE.Group();st.position.set(0,-.75,.1);al.add(st);box(.1,1.8,.1,0x8a5a2b,0,.3,0,st);box(.2,.2,.2,0x3f9b5c,0,1.2,0,st)}
+ g.userData.blk=1;g.userData.anim=t=>{const w=Math.sin(t*3.2);legs[0].rotation.x=w*.35;legs[1].rotation.x=-w*.35;al.rotation.x=V?-w*.35:-.5+w*.1;ar.rotation.x=V?-.6+w*.1:-w*.35;
+  head.rotation.y=Math.sin(t*.9)*.3;head.position.y=1.75+Math.abs(w)*.05};g.userData.anim(0);
+ return g}
 /* スケルン：クリーム色の ほね・まるい 目・赤い マフラー・ランタン（オリジナル） */
 function skelunModel(THREE,g,tex,box){const BN=0xf1e6c8,BN2=0xd9cba6;
  const face=tex(16,16,x=>{x.fillStyle='#f1e6c8';x.fillRect(0,0,16,16);x.fillStyle='#e2d5b0';[[2,1],[12,2],[1,13],[14,12]].forEach(([a,b])=>x.fillRect(a,b,1,1));
@@ -1403,7 +1514,7 @@ function blockModel(sp){const {THREE}=T3;const g=new THREE.Group();
  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t};
  const M=c=>c&&c.isMaterial?c:new THREE.MeshStandardMaterial(typeof c==='number'?{color:c,roughness:.85}:{map:c,roughness:.85});
  const box=(w,h,d,m,x,y,z,par=g)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Array.isArray(m)?m.map(M):M(m));b.position.set(x,y,z);par.add(b);return b};
- if(sp.id==='shinobi')return shinobiModel(THREE,g,tex,box);if(sp.id==='skelun')return skelunModel(THREE,g,tex,box);if(sp.id==='spider')return spiderModel(THREE,g,tex,box);if(sp.id==='slime')return slimeModel(THREE,g,tex,box);
+ if(sp.id==='shinobi')return shinobiModel(THREE,g,tex,box);if(sp.id==='skelun')return skelunModel(THREE,g,tex,box);if(sp.id==='spider')return spiderModel(THREE,g,tex,box);if(sp.id==='slime')return slimeModel(THREE,g,tex,box);if(ANI[sp.id])return animalModel(THREE,g,tex,box,sp.id);if(sp.id==='hen'||sp.id==='oumu')return birdModel(THREE,g,tex,box,sp.id);if(sp.id==='villager'||sp.id==='trader')return personModel(THREE,g,tex,box,sp.id);
  const SK=0x8fc49a,SK2=0x6fa57c;
  // かお：おおきさの ちがう まるい め・ぬいめの くち・ばんそうこう
  const face=tex(16,16,x=>{x.fillStyle='#8fc49a';x.fillRect(0,0,16,16);x.fillStyle='#7db488';[[1,2],[12,1],[3,13],[13,12],[8,14]].forEach(([a,b])=>x.fillRect(a,b,2,1));
@@ -1526,7 +1637,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.27-5</p>
+ <p class="mute">バージョン 2026.12.27-6</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
