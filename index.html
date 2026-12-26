@@ -1383,20 +1383,25 @@ const IW={b:{rice:14,pan:12,niku:4,candy:10,juice:10,cookie:8,cake:2,vita:2,eiyo
 const wpick=w=>{let t=0;for(const x in w)t+=w[x];let r=Math.random()*t;for(const x in w){r-=w[x];if(r<0)return x}return Object.keys(w)[0]};
 const spinsLeft=()=>Math.max(0,(S.glim||10)-(S.gd&&S.gd.d===today()?S.gd.n:0));
 const eggsHeld=()=>{const k=KK();return k.eggs.length+k.pets.filter(p=>p.egg).length};
-function bugPick(t){const fr=L=>L.filter(s=>!S.col[s.id]);const B=SP.filter(s=>s.t===t),F=DEEP.filter(s=>s.t===t);
- // むし と しんかいぎょ は はんぶんずつ。かたほうが ぜんぶ そろっていたら、まだの ほうを 出す
- const fb=fr(B).length,ff=fr(F).length;const pool=(fb&&!ff)?B:(ff&&!fb)?F:(Math.random()<.5?B:F);const fresh=fr(pool);
+/* かぶりを へらす：その コインの ★に まだの なかまが いなければ、下の ★の まだの なかまを 出す。
+   それも ぜんぶ そろっていたら、3かいに 2かいは かぶらずに しいくの アイテムに する（force の ときは かならず なかま） */
+function bugPick(t,force){const fr=L=>L.filter(s=>!S.col[s.id]);
  // ブロックの なかまは ときどき（1わり。まだ もっていない ときだけ）
  const bk=BLK.filter(s=>!S.col[s.id]);if(bk.length&&Math.random()<.1)return{kind:'bug',sp:bk[Math.random()*bk.length|0]};
+ const low={b:[],s:['b'],g:['s','b']}[t]||[];
+ if(!fr([...SP,...DEEP].filter(s=>s.t===t)).length){for(const u of low){const L=fr([...SP,...DEEP].filter(s=>s.t===u));if(L.length)return{kind:'bug',sp:L[Math.random()*L.length|0]}}
+  if(!force&&Math.random()<2/3)return null}const B=SP.filter(s=>s.t===t),F=DEEP.filter(s=>s.t===t);
+ // むし と しんかいぎょ は はんぶんずつ。かたほうが ぜんぶ そろっていたら、まだの ほうを 出す
+ const fb=fr(B).length,ff=fr(F).length;const pool=(fb&&!ff)?B:(ff&&!fb)?F:(Math.random()<.5?B:F);const fresh=fr(pool);
  return{kind:'bug',sp:(fresh.length?fresh:pool)[Math.random()*(fresh.length||pool.length)|0]}}
 function gachaDraw(t){const k=KK();
  // プラチナ：ドラゴンの レアたまご か キラキラの ほうせき
  if(t==='p'){const gm=(k.items.gem||0)<IMAX;if(gm&&(eggsHeld()>=EMAX||Math.random()<.5))return{kind:'item',id:'gem'};return{kind:'egg',e:{sp:RARE_SP[Math.random()*RARE_SP.length|0],r:1}}}
  const T=GT[t],r=Math.random()*100;S.gp=(S.gp||0)+1;
  if((r<T.egg||S.gp>=EPITY)&&eggsHeld()<EMAX){S.gp=0;return{kind:'egg',e:{sp:nextEggSp()}}}
- if(r<T.egg+T.bug)return bugPick(t);
+ if(r<T.egg+T.bug){const bp=bugPick(t);if(bp)return bp}
  const w={};for(const x in IW[t])if((k.items[x]||0)<imax(x))w[x]=IW[t][x];
- return Object.keys(w).length?{kind:'item',id:wpick(w)}:bugPick(t)}
+ return Object.keys(w).length?{kind:'item',id:wpick(w)}:bugPick(t,1)}
 /* もてる かず（imax：ふつう 9こ、🚽・🧹 20こ）まで もっている アイテムは ガチャで でない。こどもに わかるように 名前を だす */
 function gFull(){const I=KK().items,f=Object.keys(ITEMS).filter(x=>x!=='gem'&&(I[x]||0)>=imax(x));const e=$('#gfull');if(e)e.innerHTML=f.length?`いっぱいなので でないよ：${f.map(x=>ICN(x)+ITEMS[x].n+'（'+imax(x)+'こ）').join('・')}　つかうと また でるよ`:''}
 function renderGacha(){const cols=['#e0463b','#3b6fd8','#ffc928','#1f9d55','#c77b3b','#cfd6de','#ff8fb1','#8a5cd6'];let balls='';const rnd=(n=>()=>{n=(n*9301+49297)%233280;return n/233280})(11);
@@ -1451,7 +1456,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.27-2</p>
+ <p class="mute">バージョン 2026.12.27-3</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
