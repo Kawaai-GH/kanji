@@ -239,6 +239,46 @@
   [
    "Trachipterus",
    "サケガシラ"
+  ],
+  [
+   "Isistius brasiliensis",
+   "ダルマザメ"
+  ],
+  [
+   "Hoplostethus atlanticus",
+   "オレンジラフィー（ヒウチダイの なかま）"
+  ],
+  [
+   "Sebastolobus macrochir",
+   "キチジ（キンキ）"
+  ],
+  [
+   "Aphanopus carbo",
+   "クロタチモドキ"
+  ],
+  [
+   "Rhinochimaeridae",
+   "テングギンザメの なかま"
+  ],
+  [
+   "Etmopterus",
+   "カラスザメの なかま"
+  ],
+  [
+   "Melanocetus johnsonii",
+   "クロアンコウの なかま"
+  ],
+  [
+   "Alepocephalidae",
+   "セキトリイワシの なかま"
+  ],
+  [
+   "Nemichthys scolopaceus",
+   "シギウナギ"
+  ],
+  [
+   "Bathysaurus ferox",
+   "シンカイエソの なかま"
   ]
  ],
  "log": [
@@ -486,6 +526,13 @@
    "id": "alexandra",
    "name": "アレクサンドラトリバネアゲハ",
    "source": "Robert Nash（アルスター博物館）, CC BY 2.5, commons.wikimedia.org/wiki/File:Ornithoptera_alexandrae_nash.jpg"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "fish",
+   "id": "daruma",
+   "name": "ダルマザメ",
+   "source": "Hugues Evano（IFREMER）, CC BY 4.0, commons.wikimedia.org/wiki/File:Squalelet_féroce_(Isistius_brasiliensis)_(Ifremer_00764-87574).jpg"
   }
  ],
  "skipped": [
@@ -590,6 +637,12 @@
    "kind": "bug",
    "name": "Anax parthenope ギンヤンマ",
    "reason": "はねが すきとおって いて、うしろの 木の はしらや 布が うつる 写真ばかり"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "fish",
+   "name": "Trachipterus サケガシラ",
+   "reason": "Commons の 写真は 人が 手に もった ものだけで、ほかは 絵"
   }
  ]
 }
