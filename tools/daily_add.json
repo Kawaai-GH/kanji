@@ -479,6 +479,13 @@
    "id": "furisode",
    "name": "フリソデウオ",
    "source": "NOAA Photo Library, パブリックドメイン, commons.wikimedia.org/wiki/File:Dealfish.jpg"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "bug",
+   "id": "alexandra",
+   "name": "アレクサンドラトリバネアゲハ",
+   "source": "Robert Nash（アルスター博物館）, CC BY 2.5, commons.wikimedia.org/wiki/File:Ornithoptera_alexandrae_nash.jpg"
   }
  ],
  "skipped": [
@@ -571,6 +578,18 @@
    "kind": "fish",
    "name": "Zu cristatus ユキフリソデウオ",
    "reason": "Commons の 標本写真は 尾びれが 切れていて、ほかは 絵や とおくの 写真（かわりに おなじ なかまの フリソデウオを 追加）"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "bug",
+   "name": "Meimuna opalifera ツクツクボウシ",
+   "reason": "すきとおった はねが じめんと まざって、3まい ためしても はねが 欠けて しまう"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "bug",
+   "name": "Anax parthenope ギンヤンマ",
+   "reason": "はねが すきとおって いて、うしろの 木の はしらや 布が うつる 写真ばかり"
   }
  ]
 }
