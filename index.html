@@ -627,7 +627,10 @@ const DEEP=[
 ].map(f=>({...f,f:1})).sort((a,b)=>'bsg'.indexOf(a.t)-'bsg'.indexOf(b.t));
 /* ブロックの なかま（オリジナルの キャラ。ブロックを くみあわせた 3D。blk:1） */
 const BLK=[{id:'zombie',n:'ゾンビ',t:'s',blk:1,from:'ブロックの せかい',size:'あたま 2つぶんの せの たかさ',memo:'夜に なると あるきだす、ちょっと ねぼすけな ゾンビ。おでこの ばんそうこうが たからもの。'},
- {id:'shinobi',n:'シノビー',t:'s',blk:1,from:'ブロックの せかい',size:'ゾンビより すこし 小さい',memo:'足おとを たてずに こっそり しのびよる ニンジャ。せなかの まきものには ひみつの 地図が かいてある。'}];
+ {id:'shinobi',n:'シノビー',t:'s',blk:1,from:'ブロックの せかい',size:'ゾンビより すこし 小さい',memo:'足おとを たてずに こっそり しのびよる ニンジャ。せなかの まきものには ひみつの 地図が かいてある。'},
+ {id:'skelun',n:'スケルン',t:'s',blk:1,from:'ブロックの せかい',size:'シノビーと おなじくらい',memo:'ほねで できた こわがりの おばけ。くらい ところが にがてなので、いつも ランタンを もっている。'},
+ {id:'spider',n:'スパイダー',t:'s',blk:1,from:'ブロックの せかい',size:'足を ひろげると ゾンビより 大きい',memo:'8本の 足で かべも てんじょうも すいすい。キラキラの 目で 夜でも よく 見える。'},
+ {id:'slime',n:'スライム',t:'s',blk:1,from:'ブロックの せかい',size:'ひざくらいの 高さ',memo:'ぷるぷるの ピンクの ゼリー。ぽよんと はねて すすむ。おなかの ほしは たからもの。'}];
 const ALL=[...SP,...DEEP,...BLK],spOf=id=>ALL.find(s=>s.id===id);
 const TIER={b:'ブロンズ',s:'シルバー',g:'ゴールド',p:'プラチナ'},STAR={b:'★',s:'★★',g:'★★★'};
 /* コインは 4しゅるい。プラチナは しけんに ごうかくした ときだけ。もてる まいすうに 上限 */
@@ -1302,6 +1305,70 @@ const live={canvasHost:null,scene:null,cam:null,ctl:null,raf:0,
   Object.assign(this,{scene,cam,ctl});const loop=()=>{this.raf=requestAnimationFrame(loop);const w=host.clientWidth,h=host.clientHeight;if(!w)return;if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();place(w/h)}if(b.userData.side){const az=ctl.getAzimuthalAngle(),sp=Math.abs(ctl.autoRotateSpeed);if(az<=ctl.minAzimuthAngle+.02)ctl.autoRotateSpeed=-sp;else if(az>=ctl.maxAzimuthAngle-.02)ctl.autoRotateSpeed=sp}if(b.userData.anim)b.userData.anim(performance.now()/1000);ctl.update();R.render(scene,cam)};loop()},
  stop(){cancelAnimationFrame(this.raf);this.raf=0;if(this.ctl)this.ctl.dispose();if(this.scene)this.scene.traverse(o=>{o.geometry&&o.geometry.dispose()});this.scene=null;this.ctl=null;if(T3&&T3.R.domElement.parentNode)T3.R.domElement.remove()}};
 const THUMB={};
+/* スケルン：クリーム色の ほね・まるい 目・赤い マフラー・ランタン（オリジナル） */
+function skelunModel(THREE,g,tex,box){const BN=0xf1e6c8,BN2=0xd9cba6;
+ const face=tex(16,16,x=>{x.fillStyle='#f1e6c8';x.fillRect(0,0,16,16);x.fillStyle='#e2d5b0';[[2,1],[12,2],[1,13],[14,12]].forEach(([a,b])=>x.fillRect(a,b,1,1));
+  x.fillStyle='#3b2f4a';x.fillRect(2,4,5,5);x.fillRect(9,4,5,5);x.fillStyle='#7fe3ff';x.fillRect(4,6,2,2);x.fillRect(11,6,2,2);x.fillStyle='#fff';x.fillRect(4,6,1,1);x.fillRect(11,6,1,1);
+  x.fillStyle='#3b2f4a';x.fillRect(7,10,1,2);x.fillRect(8,10,1,2)});
+ const skull=tex(16,16,x=>{x.fillStyle='#f1e6c8';x.fillRect(0,0,16,16);x.fillStyle='#e2d5b0';[[3,4],[10,9],[6,12],[12,3]].forEach(([a,b])=>x.fillRect(a,b,2,1))});
+ const jawT=tex(16,8,x=>{x.fillStyle='#d9cba6';x.fillRect(0,0,16,8);x.fillStyle='#fff';for(let i=2;i<14;i+=2)x.fillRect(i,0,1,3);x.fillStyle='#3b2f4a';x.fillRect(1,0,14,1)});
+ const head=new THREE.Group();head.position.set(0,1.75,0);g.add(head);
+ box(1.45,1.2,1.4,[skull,skull,skull,skull,face,skull],0,.85,0,head);
+ const jaw=new THREE.Group();jaw.position.set(0,.25,.1);head.add(jaw);box(1.15,.3,1.1,[skull,skull,skull,skull,jawT,skull],0,-.05,0,jaw);
+ // むね：ほねの あばら（すきまが ある）
+ box(.22,1.0,.22,BN2,0,1.2,-.15);
+ [1.55,1.3,1.05].forEach((y,i)=>box(.85-i*.12,.13,.5,BN,0,y,0));
+ box(.75,.2,.45,BN2,0,.78,0);
+ // マフラー
+ box(1.0,.22,.7,0xd6303f,0,1.72,0);const sc=box(.24,.55,.12,0xd6303f,.25,1.45,.37);box(.26,.08,.14,0xf5d35b,.25,1.22,.37);
+ // 足：ほそい ほね と まるい ひざ
+ const legs=[-.22,.22].map(x=>{const l=new THREE.Group();l.position.set(x,.72,0);g.add(l);box(.16,.32,.16,BN,0,-.16,0,l);box(.22,.14,.22,BN2,0,-.36,0,l);box(.16,.3,.16,BN,0,-.52,0,l);box(.3,.12,.38,BN2,0,-.7,.05,l);return l});
+ // うで：みぎは ランタン、ひだりは ゆらゆら
+ const arm=x=>{const a=new THREE.Group();a.position.set(x,1.58,0);g.add(a);box(.2,.2,.2,BN2,0,-.05,0,a);box(.14,.4,.14,BN,0,-.3,0,a);box(.18,.12,.18,BN2,0,-.54,0,a);box(.14,.36,.14,BN,0,-.76,0,a);box(.22,.16,.22,BN,0,-1.0,0,a);return a};
+ const al=arm(-.6),ar=arm(.6);
+ const lan=new THREE.Group();lan.position.set(0,-1.12,.05);ar.add(lan);box(.05,.2,.05,0x555555,0,-.05,0,lan);box(.42,.08,.42,0x6b4a2f,0,-.2,0,lan);
+ box(.34,.4,.34,new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffa030,emissiveIntensity:1.2,roughness:.4}),0,-.45,0,lan);box(.42,.08,.42,0x6b4a2f,0,-.69,0,lan);
+ const glow=new THREE.PointLight(0xffb040,1.2,4);glow.position.set(0,-.45,0);lan.add(glow);
+ g.userData.blk=1;g.userData.anim=t=>{const w=Math.sin(t*2.6);legs[0].rotation.x=w*.3;legs[1].rotation.x=-w*.3;
+  ar.rotation.x=-.9+Math.sin(t*2.6+.5)*.1;lan.rotation.x=.9-Math.sin(t*2.6+.5)*.1+Math.sin(t*3)*.15;al.rotation.x=-w*.35;al.rotation.z=-.15;
+  jaw.rotation.x=Math.max(0,Math.sin(t*9))*.25;head.rotation.z=Math.sin(t*1.3)*.07;head.position.y=1.75+Math.abs(w)*.04;sc.rotation.x=-.1+Math.sin(t*4)*.12;glow.intensity=1.1+Math.sin(t*7)*.25};g.userData.anim(0);
+ return g}
+/* スパイダー：ラベンダーの まるっこい クモ・キラキラの 目・しましまの 足（オリジナル） */
+function spiderModel(THREE,g,tex,box){const LV=0xff9a6a,LV2=0xe8774a,ST=0x6b4fb0;
+ const face=tex(16,16,x=>{x.fillStyle='#ff9a6a';x.fillRect(0,0,16,16);
+  const eye=(a,b,r)=>{x.fillStyle='#fff';x.fillRect(a,b,r,r);x.fillStyle='#2a1f45';x.fillRect(a+1,b+1,r-2,r-2);x.fillStyle='#fff';x.fillRect(a+1,b+1,1,1);x.fillStyle='#ffe066';x.fillRect(a+r-2,b+r-2,1,1)};
+  eye(2,4,5);eye(9,4,5);x.fillStyle='#2a1f45';x.fillRect(5,1,2,2);x.fillRect(9,1,2,2);
+  x.fillStyle='#ff5f7e';x.fillRect(1,11,2,1);x.fillRect(13,11,2,1);x.fillStyle='#5a3b7c';x.fillRect(6,12,4,1);x.fillRect(5,11,1,1);x.fillRect(10,11,1,1)});
+ const bodyT=tex(16,16,x=>{x.fillStyle='#e8774a';x.fillRect(0,0,16,16);x.fillStyle='#6b4fb0';x.fillRect(5,3,6,2);x.fillRect(4,7,8,2);x.fillRect(5,11,6,2);x.fillStyle='#ff9a6a';[[1,1],[13,14],[2,13]].forEach(([a,b])=>x.fillRect(a,b,2,1))});
+ const all=new THREE.Group();all.position.y=.55;g.add(all);
+ const head=new THREE.Group();head.position.set(0,.3,.62);all.add(head);box(1.05,.9,.8,[LV,LV,LV,LV,face,LV],0,0,0,head);
+ box(.1,.18,.1,0xfff5e0,-.2,-.5,.36,head);box(.1,.18,.1,0xfff5e0,.2,-.5,.36,head);
+ const butt=box(1.4,1.1,1.3,[bodyT,bodyT,bodyT,bodyT,LV2,bodyT],0,.45,-.4,all);
+ // 糸
+ const silk=box(.04,1.2,.04,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.6}),0,1.5,-.6,all);
+ const legs=[];for(const sd of[-1,1])for(let i=0;i<4;i++){const L=new THREE.Group();L.position.set(sd*.5,.25,.35-i*.32);L.rotation.y=sd*(-.5+i*.33);all.add(L);
+  const up=new THREE.Group();L.add(up);up.rotation.z=sd*.6;box(.7,.16,.16,LV2,sd*.35,0,0,up);box(.12,.18,.18,ST,sd*.55,0,0,up);
+  const lo=new THREE.Group();lo.position.set(sd*.7,0,0);up.add(lo);lo.rotation.z=-sd*1.4;box(.7,.14,.14,LV2,sd*.35,0,0,lo);box(.12,.16,.16,ST,sd*.2,0,0,lo);box(.14,.16,.16,0x5a3b7c,sd*.68,0,0,lo);legs.push([up,sd,i])}
+ g.userData.blk=1;g.userData.anim=t=>{legs.forEach(([up,sd,i])=>{up.rotation.z=sd*(.6+Math.sin(t*6+i*1.6+(sd>0?1:0))*.15);up.rotation.y=Math.sin(t*6+i*1.6+(sd>0?Math.PI:0))*.18});
+  all.position.y=.55+Math.abs(Math.sin(t*6))*.04;head.rotation.y=Math.sin(t*.9)*.25;head.rotation.x=Math.sin(t*1.7)*.06;butt.rotation.x=Math.sin(t*3)*.04;silk.scale.y=.85+Math.sin(t*1.5)*.15};g.userData.anim(0);
+ return g}
+/* スライム：ピンクの すきとおった しずく形の ゼリー・中に ほし（オリジナル） */
+function slimeModel(THREE,g,tex,box){
+ const jelly=new THREE.MeshStandardMaterial({color:0xff8fc0,roughness:.2,transparent:true,opacity:.88});
+ const face=tex(16,16,x=>{x.clearRect(0,0,16,16);x.fillStyle='#4a1f3a';x.fillRect(3,4,3,4);x.fillRect(10,4,3,4);x.fillStyle='#fff';x.fillRect(3,4,1,2);x.fillRect(10,4,1,2);x.fillStyle='#ff5f9e';x.fillRect(1,9,3,1);x.fillRect(12,9,3,1);x.fillStyle='#4a1f3a';x.fillRect(7,10,2,1);x.fillRect(6,9,1,1);x.fillRect(9,9,1,1)});
+ const faceM=new THREE.MeshStandardMaterial({map:face,transparent:true,roughness:.6});
+ const sq=new THREE.Group();g.add(sq);
+ // しずくの 形（下が ひろい だんだん）
+ box(1.6,.9,1.4,jelly,0,.45,0,sq);box(1.2,.45,1.05,jelly,0,1.12,0,sq);box(.6,.28,.55,jelly,0,1.48,0,sq);box(.22,.2,.2,jelly,.1,1.7,0,sq);
+ // かお（まえの めんに はる）
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),faceM);f.position.set(0,.5,.71);sq.add(f);
+ // ひかり と ほし
+ const WM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.5});box(.1,.3,.04,WM,-.62,.65,.71,sq);box(.1,.1,.04,WM,-.62,.88,.71,sq);
+ const star=new THREE.Group();star.position.set(.3,1.1,.2);sq.add(star);const SM=new THREE.MeshStandardMaterial({color:0xffe066,emissive:0xffb000,emissiveIntensity:.6});
+ box(.32,.1,.1,SM,0,0,0,star);box(.1,.32,.1,SM,0,0,0,star);box(.2,.2,.1,SM,0,0,0,star).rotation.z=Math.PI/4;
+ g.userData.blk=1;g.userData.anim=t=>{const p=(t*1.4)%1,h=Math.max(0,Math.sin(p*Math.PI));const land=p<.12?1-p/.12:0;
+  sq.position.y=h*.45;sq.scale.set(1+land*.15-h*.05,1-land*.18+h*.08,1+land*.15-h*.05);star.rotation.z=t*1.5;star.rotation.y=Math.sin(t)*.5};g.userData.anim(.3);
+ return g}
 /* シノビー：こん色の ずきんの ニンジャ（オリジナル） */
 function shinobiModel(THREE,g,tex,box){const NV=0x2e3566,NV2=0x232849,SKN=0xf2c9a0;
  const face=tex(16,16,x=>{x.fillStyle='#2e3566';x.fillRect(0,0,16,16);x.fillStyle='#3a427a';[[2,2],[12,3],[3,13],[11,13]].forEach(([a,b])=>x.fillRect(a,b,2,1));
@@ -1334,9 +1401,9 @@ function shinobiModel(THREE,g,tex,box){const NV=0x2e3566,NV2=0x232849,SKN=0xf2c9
 /* ブロックの なかまの 3D（オリジナル）。o.anim に うごきを いれる */
 function blockModel(sp){const {THREE}=T3;const g=new THREE.Group();
  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t};
- const M=c=>new THREE.MeshStandardMaterial(typeof c==='number'?{color:c,roughness:.85}:{map:c,roughness:.85});
+ const M=c=>c&&c.isMaterial?c:new THREE.MeshStandardMaterial(typeof c==='number'?{color:c,roughness:.85}:{map:c,roughness:.85});
  const box=(w,h,d,m,x,y,z,par=g)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Array.isArray(m)?m.map(M):M(m));b.position.set(x,y,z);par.add(b);return b};
- if(sp.id==='shinobi')return shinobiModel(THREE,g,tex,box);
+ if(sp.id==='shinobi')return shinobiModel(THREE,g,tex,box);if(sp.id==='skelun')return skelunModel(THREE,g,tex,box);if(sp.id==='spider')return spiderModel(THREE,g,tex,box);if(sp.id==='slime')return slimeModel(THREE,g,tex,box);
  const SK=0x8fc49a,SK2=0x6fa57c;
  // かお：おおきさの ちがう まるい め・ぬいめの くち・ばんそうこう
  const face=tex(16,16,x=>{x.fillStyle='#8fc49a';x.fillRect(0,0,16,16);x.fillStyle='#7db488';[[1,2],[12,1],[3,13],[13,12],[8,14]].forEach(([a,b])=>x.fillRect(a,b,2,1));
@@ -1459,7 +1526,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.27-4</p>
+ <p class="mute">バージョン 2026.12.27-5</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
