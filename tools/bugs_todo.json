@@ -54,6 +54,6 @@
     "kera": {"source": "https://commons.wikimedia.org/wiki/File:Gryllotalpa_gryllotalpa_MHNT.jpg", "author": "Didier Descouens（写真は なかまの ヨーロッパケラ）", "license": "CC BY-SA 4.0", "note": "Wikimedia Commons。背景を切り抜き、512px WebPに加工"}
   },
   "queue": [
-    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["Commons の Dynastes satanas は横向き・生体写真のみ（2026-12-10 確認）。真上の標本写真が必要"]}
+    {"id": "satanas", "name": "サタンオオカブト", "hint": "サタンオオカブト（オス）。黒い体、長い胸角の下側に黄褐色の毛、その下に頭角。", "candidates": ["2026-12-26：Lille 博物館の 横向き 標本写真（CC BY-SA 4.0）で 写真に した"]}
   ]
 }
