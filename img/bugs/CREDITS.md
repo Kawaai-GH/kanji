@@ -55,3 +55,4 @@
 | shouryou.webp | [Shouryoubatta-DSC-4878.jpg](https://commons.wikimedia.org/wiki/File:Shouryoubatta-DSC-4878.jpg) | Ffish.asia | CC BY 4.0 | 背景を切り抜き、512px WebPに変換。 |
 | enma.webp | [Teleogryllus_emma_female_on_sidewalk.jpg](https://commons.wikimedia.org/wiki/File:Teleogryllus_emma_female_on_sidewalk.jpg) | Phonon.b | CC BY-SA 4.0 | 背景を切り抜き、512px WebPに変換。 |
 | satanas.webp | [Dynastes satanas mâle GLAM muséum Lille 2016.JPG](https://commons.wikimedia.org/wiki/File:Dynastes_satanas_m%C3%A2le_GLAM_mus%C3%A9um_Lille_2016.JPG) | Muséum d'histoire naturelle de Lille | CC BY-SA 4.0 | 横から見た標本。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| alexandra.webp | [Ornithoptera alexandrae nash.jpg](https://commons.wikimedia.org/wiki/File:Ornithoptera_alexandrae_nash.jpg) | Robert Nash（アルスター博物館） | CC BY 2.5 | 背景を切り抜き、512px WebPに変換。 |
