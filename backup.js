@@ -37,14 +37,16 @@ function apply(o){for(const x of KEYS){if(!(x in o.k))continue;const nv=JSON.par
   else if(x==='chizu'&&cur){v={...cur,...nv,rec:mergeMax(cur.rec||{},nv.rec||{}),mp:mergeMax(cur.mp||{},nv.mp||{}),mw:mergeMax(cur.mw||{},nv.mw||{})}}
   else if(x==='oboe'&&cur){v={...cur,...nv,walk:Math.max(cur.walk||0,nv.walk||0),log:{...(cur.log||{})}}; // 日ごとの けっかは どちらも のこす
    for(const d in nv.log||{})v.log[d]={...(v.log[d]||{}),...nv.log[d]};
-   if(cur.cur&&(!nv.cur||cur.cur.day>nv.cur.day))v.cur=cur.cur}
+   if(cur.cur&&(!nv.cur||cur.cur.day>nv.cur.day))v.cur=cur.cur;
+   v.c={...(cur.c||{})}; // おぼえかたごとに、あたらしい ほうを のこす
+   for(const m in nv.c||{}){const A=v.c[m]||{},B=nv.c[m];v.c[m]={...A,...B};if(A.cur&&(!B.cur||A.cur.day>B.cur.day))v.c[m].cur=A.cur}}
   LS.set(x,JSON.stringify(v))}
  LS.set('backup_restored_at',new Date().toISOString())}
 function summary(o){const lines=Object.keys(o.k).filter(x=>KEYS.includes(x)).map(x=>{let extra='';try{const d=JSON.parse(o.k[x]);
   if(x==='mushihen'){const n=Object.keys(d.col||{}).length,kk=d.kk||{};extra=`（ずかん ${n}しゅ・かんけん⭐${kk.stars||0}${kk.pet||(kk.pets&&kk.pets.length)?'・ペット あり':''}）`}
   if(x==='suken')extra=`（ごうかく ${Object.keys(d.cert||{}).map(g=>g+'級').join('・')||'まだ'}）`;
   if(x==='kakewari')extra=`（⭐${Object.values(d.rec||{}).reduce((a,r)=>a+(r.s||0),0)}）`;
-  if(x==='oboe')extra=`（${Object.keys(d.log||{}).length}日ぶん）`;
+  if(x==='oboe')extra=`（${Object.keys(d.log||{}).length}回ぶん）`;
   if(x==='chizu')extra=`（ぬった県 ${Object.values(d.mp||{}).filter(n=>n>=2).length}・国旗 ${Object.values(d.mw||{}).filter(n=>n>=2).length}）`;
  }catch(e){}return`・${NAMES[x]}${extra}`});return lines.join('<br>')}
 const fmt=iso=>{if(!iso)return'ふめい';const d=new Date(iso);return`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
