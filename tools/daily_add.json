@@ -533,6 +533,13 @@
    "id": "daruma",
    "name": "ダルマザメ",
    "source": "Hugues Evano（IFREMER）, CC BY 4.0, commons.wikimedia.org/wiki/File:Squalelet_féroce_(Isistius_brasiliensis)_(Ifremer_00764-87574).jpg"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "bug",
+   "id": "yonaguni",
+   "name": "ヨナグニサン",
+   "source": "Quartl, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Attacus_atlas_qtl1.jpg"
   }
  ],
  "skipped": [
