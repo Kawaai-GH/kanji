@@ -547,6 +547,13 @@
    "id": "orange",
    "name": "オレンジラフィー",
    "source": "Citron, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Hoplostethus_atlanticus_in_formol.jpg"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "bug",
+   "id": "konoha",
+   "name": "コノハムシ",
+   "source": "Doublebears, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:菲律賓葉䗛雌蟲.jpg"
   }
  ],
  "skipped": [
