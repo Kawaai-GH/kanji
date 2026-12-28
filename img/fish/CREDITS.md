@@ -37,3 +37,4 @@
 | furisode.webp | フリソデウオ Desmodema polystictum | https://commons.wikimedia.org/wiki/File:Dealfish.jpg | NOAA Ship DELAWARE II の のりくみいん（NOAA Photo Library） | パブリックドメイン |
 | daruma.webp | ダルマザメ Isistius brasiliensis | https://commons.wikimedia.org/wiki/File:Squalelet_féroce_(Isistius_brasiliensis)_(Ifremer_00764-87574).jpg | Hugues Evano（IFREMER） | CC BY 4.0 |
 | orange.webp | オレンジラフィー Hoplostethus atlanticus（ホルマリンづけの 標本） | https://commons.wikimedia.org/wiki/File:Hoplostethus_atlanticus_in_formol.jpg | Citron | CC BY-SA 3.0 |
+| azumagin.webp | アズマギンザメ Harriotta raleighana | https://commons.wikimedia.org/wiki/File:Hariotta_(Harriotta)_raleighana.jpg | NOAA Ocean Exploration | CC BY-SA 2.0 |

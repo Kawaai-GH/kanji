@@ -554,6 +554,13 @@
    "id": "konoha",
    "name": "コノハムシ",
    "source": "Doublebears, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:菲律賓葉䗛雌蟲.jpg"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "fish",
+   "id": "azumagin",
+   "name": "アズマギンザメ",
+   "source": "NOAA Ocean Exploration, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Hariotta_(Harriotta)_raleighana.jpg"
   }
  ],
  "skipped": [
@@ -664,6 +671,18 @@
    "kind": "fish",
    "name": "Trachipterus サケガシラ",
    "reason": "Commons の 写真は 人が 手に もった ものだけで、ほかは 絵"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "fish",
+   "name": "Sebastolobus macrochir キチジ（キンキ）",
+   "reason": "からだ全体の 写真は 水そうの 2まいだけ。1まいは おなかが 水そうの ふちで かくれ、もう 1まいは むなびれが すなと まざって 切りぬけない。ほかは 絵と 市場の 箱づめ"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "fish",
+   "name": "Aphanopus carbo クロタチモドキ",
+   "reason": "Commons の 写真は 市場で かさなった もの・あたまだけ・皮が はがれた 標本で、ほかは 絵"
   }
  ]
 }
