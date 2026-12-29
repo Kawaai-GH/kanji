@@ -568,6 +568,13 @@
    "id": "titan",
    "name": "タイタンオオウスバカミキリ",
    "source": "Didier Descouens, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Titanus_giganteus_MHNT.jpg"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "fish",
+   "id": "pelican",
+   "name": "ペリカンアンコウ",
+   "source": "D. Ross Robertson ほか, CC BY 3.0, commons.wikimedia.org/wiki/File:Melanocetus_johnsoni.png"
   }
  ],
  "skipped": [
@@ -696,6 +703,12 @@
    "kind": "bug",
    "name": "Phobaeticus ナナフシの なかま",
    "reason": "Commons の 写真は はっぱや 木の みきの 上の 生きた すがたばかりで、細い あしや しょっかくが 背景と まざって 切りぬけない（標本写真は ない）"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "fish",
+   "name": "Etmopterus カラスザメの なかま",
+   "reason": "Commons の 写真は 手で しっぽを にぎった もの・クリップや ひもが ついた 標本・ぼやけた もの・あたまだけ。手に のせた E. perryi の 写真は スミソニアンの もので、パブリックドメインか はっきり しない"
   }
  ]
 }
