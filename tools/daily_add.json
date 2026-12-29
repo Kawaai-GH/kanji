@@ -561,6 +561,13 @@
    "id": "azumagin",
    "name": "アズマギンザメ",
    "source": "NOAA Ocean Exploration, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Hariotta_(Harriotta)_raleighana.jpg"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "bug",
+   "id": "titan",
+   "name": "タイタンオオウスバカミキリ",
+   "source": "Didier Descouens, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Titanus_giganteus_MHNT.jpg"
   }
  ],
  "skipped": [
@@ -683,6 +690,12 @@
    "kind": "fish",
    "name": "Aphanopus carbo クロタチモドキ",
    "reason": "Commons の 写真は 市場で かさなった もの・あたまだけ・皮が はがれた 標本で、ほかは 絵"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "bug",
+   "name": "Phobaeticus ナナフシの なかま",
+   "reason": "Commons の 写真は はっぱや 木の みきの 上の 生きた すがたばかりで、細い あしや しょっかくが 背景と まざって 切りぬけない（標本写真は ない）"
   }
  ]
 }
