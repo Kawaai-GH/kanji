@@ -681,12 +681,12 @@ const BLK=[{id:'zombie',n:'ゾンビ',t:'s',blk:1,from:'ブロックの せか�
  {id:'fuwarin',n:'フワリン',t:'s',blk:1,from:'ブロックの もりの おく',size:'てのひらくらい',memo:'すきとおった みどりの 小さな ようせい。花を もって ふわふわ とび、おとしものを とどけて くれる。'},
  {id:'mokumoku',n:'モクモク',t:'s',blk:1,from:'ブロックの そらの うえ',size:'ウシより 大きい',memo:'くもの おばけ。いつも にこにこ ねむそうな かお。あしから あめつぶを ぽつぽつ おとす。'},
  {id:'maguman',n:'マグマン',t:'s',blk:1,from:'ブロックの ちかの せかい',size:'ネコくらい',memo:'ひびから マグマが ひかる しかくい いきもの。ぴょんぴょん はねて、あつい ところが だいすき。'},
- {id:'ioucube',n:'いおうキューブ',t:'s',blk:1,from:'ブロックの いおうの どうくつ',size:'ネコくらい',memo:'すきとおった きいろい キューブ。まんなかに ちいさな かおが ある。ぷるぷる はねる。'},
+ {id:'ioucube',n:'イオウキューブ',t:'s',blk:1,from:'ブロックの いおうの どうくつ',size:'ネコくらい',memo:'すきとおった きいろい キューブ。まんなかに ちいさな かおが ある。ぷるぷる はねる。'},
  {id:'tetsugolem',n:'てつゴーレム',t:'g',blk:1,from:'ブロックの むら',size:'ヒトより ずっと 大きい',memo:'むらを まもる てつの きょじん。あたまに ピンクの 花を さかせて いて、こどもに やさしい。'},
  {id:'yukidaruma',n:'ゆきだるま',t:'b',blk:1,from:'ブロックの ゆきの くに',size:'ヒトくらい',memo:'あかい ぼうしと あおい マフラーの ゆきだるま。えだの うでを ふって あいさつ する。'},
  {id:'dougolem',n:'どうゴーレム',t:'s',blk:1,from:'ブロックの むら',size:'ヒトより 小さい',memo:'どうで できた 小さな ロボット。あたまの でんきゅうを ぴかぴか させて、ボタンを おして まわる。'},
- {id:'kinbu',n:'キンブー',t:'s',blk:1,from:'ブロックの ちかの せかい',size:'ヒトくらい',memo:'きんいろが だいすきな ブタの ひと。きんの かんむりを かぶり、きんの たまを だいじに もっている。'},
- {id:'bukishi',n:'ブーきし',t:'g',blk:1,from:'ブロックの ちかの おしろ',size:'ヒトくらい',memo:'おしろを まもる ブタの きし。かぶとと あおい たてで みんなを まもる。'},
+ {id:'kinbu',n:'ピッグブー',t:'s',blk:1,from:'ブロックの ちかの せかい',size:'ヒトくらい',memo:'きんいろが だいすきな ブタの ひと。きんの かんむりを かぶり、きんの たまを だいじに もっている。'},
+ {id:'bukishi',n:'ピッグゼロ',t:'g',blk:1,from:'ブロックの ちかの おしろ',size:'ヒトくらい',memo:'おしろを まもる ブタの きし。かぶとと あおい たてで みんなを まもる。'},
  {id:'honoon',n:'ホノオン',t:'g',blk:1,from:'ブロックの ちかの とりで',size:'ヒトくらい',memo:'ほのおの せいれい。まわりを ひのたまが くるくる まわって、あたりを あかるく てらす。'},
  {id:'noppon',n:'ノッポン',t:'s',blk:1,from:'ブロックの よる',size:'ヒトより ずっと 大きい',memo:'せの たかい こん色の いきもの。ほしの 目を して、うえきばちを だいじに はこんでいる。'},
  {id:'acchicchi',n:'アッチッチ',t:'s',blk:1,from:'ブロックの マグマの うみ',size:'ヒトくらい',memo:'マグマの 上を へいきで あるく オレンジの いきもの。あたまから ゆげが ぽっぽ。'},
@@ -1880,7 +1880,7 @@ function renderParent(ok){const box=$('#pbox');if(!ok){const a=11+(Math.random()
  <div><label>ガチャのお試し用コイン</label><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${CT.map(t=>`<button data-add="${t}">${TIER[t]}+1</button>`).join('')}</div></div>
  <div><label>データの ひっこし（バックアップ）</label><p class="mute" style="margin:2px 0 8px">記録はこのアプリの中だけに保存されています。アイコンの削除・入れ直し・機種変更の前に、バックアップを取ってください。かんじ・かんけん（ペット）・さんすう タワー・ちず の記録をまとめて保存します。</p><button class="btn g sm" id="bkOpen">💾 バックアップ／もどす</button><p class="mute" id="bkLast" style="margin:6px 0 0"></p></div>
  <div><label>データ</label><button class="btn g sm" id="rst">はじめからやり直す</button><p class="mute" id="rmsg"></p></div>
- <p class="mute">バージョン 2026.12.30-1</p>
+ <p class="mute">バージョン 2026.12.30-2</p>
  <p class="mute">覚えた判定：復習で「読み」と「書き」を両方ノーミスで正解。コイン（むしへん・さかなへん）：毎回完走でブロンズ2枚（全問正解なら3枚）、覚えた数が5の倍数でブロンズ、10の倍数でシルバー、50の倍数でゴールド。かんけん：練習でブロンズ1枚、ステージ合格でブロンズ2枚（全問正解でシルバー1枚）、⭐5個でゴールド。プラチナ：称号の取得・かんけん もぎしけん合格。さんすう・ちず：クリアでブロンズ（1日5枚まで）など。書き順データ：KanjiVG（CC BY-SA 3.0）kanjivg.tagaini.net</p>
  <p class="mute">虫の写真（背景を切り抜き、立体に加工）：${SP.filter(x=>CR[x.id]).map(x=>`${x.n} ${CR[x.id].a}（${CR[x.id].l}）${CR[x.id].u}`).join('／')}</p>
  <p class="mute">深海魚の写真（背景を切り抜き、加工）：${DEEP.filter(x=>FCR[x.id]).map(x=>`${x.n} ${FCR[x.id].a}（${FCR[x.id].l}）${FCR[x.id].u}`).join('／')}</p></div>`;
