@@ -22,7 +22,7 @@ for(const t of ['pick','okuri']){const i=await p.evaluate(t=>T.Q.tasks.findIndex
  await p.evaluate(i=>{T.Q.pos=i;T.run()},i);await p.waitForTimeout(200);await p.screenshot({path:O+'_'+t+'.png'});
  R[t]=await p.evaluate(()=>document.querySelectorAll('#qbox button').length);
  // まちがえる → つぎへ が でる
- const wrong=await p.evaluate(()=>{const Q=T.Q.tasks[T.Q.pos];const bs=[...document.querySelectorAll('#qbox button')];const w=bs.find(b=>b.textContent.trim()!==Q.ans&&!b.textContent.includes(Q.ans));if(w){w.click();return true}return false});
+ R[t+'_wait']=await p.evaluate(()=>{const Q=T.Q.tasks[T.Q.pos];const bs=[...document.querySelectorAll('#qbox .ch')];const w=bs.find(b=>b.textContent.trim()!==Q.ans&&!b.textContent.includes(Q.ans));if(w){w.click();const ok=document.querySelector('#ok');const judged=!!document.querySelector('#nx')||!!T.Q.miss[Q.w.i];ok.click();return{before:judged}}return false});
  await p.waitForTimeout(250);R[t+'_miss']=await p.evaluate(()=>Object.keys(T.Q.miss).length);await p.screenshot({path:O+'_'+t+'_x.png'});}
 // もぎしけん：半分・2かいで ちがう
 await p.goto('http://localhost:8765/index.html?test');await p.waitForTimeout(400);await p.click('[data-go="kk"]');await p.waitForTimeout(300);await p.click('[data-kg="8"]');await p.waitForTimeout(200);
