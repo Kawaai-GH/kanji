@@ -14,6 +14,7 @@ GitHub `Kawaai-GH/kanji` の main を GitHub Pages で公開している：https
 | ガチャポン・しいく | `/`（index.html の `s-gacha`・`s-kroom`） | すべての ごほうびは ガチャポンから（下の「ごほうびの しくみ」） |
 | すうけん（さんすう） | `/sansu/` | 「さんすうけんてい」。かんけんと おなじ かたち：10級（小2）・9級（小3）・8級（小4）の ステージ8つ＋もぎしけん（20/20/30もん、7わりで ごうかく。数検の 級べつ内容に あわせる）。しょうごう🎖️→ごうかくしょう（`skCert`）・さんすうマスター帳📘。もんだいは `G10`/`G9`/`G8`（ステージごとの 作り方）。むかしの さんすう タワー（九九〜おはなし 7かい）は「けいさん タワー（れんしゅう）」`s-tower` に のこる |
 | ちず と こっき たんけん | `/chizu/` | 都道府県（地図タップ・かたち・県庁所在地・日本一）、世界の国旗・首都・人口 |
+| おぼえの おしろ（しさく） | `/oboe/` | 記憶術の 試作。おぼえかた `M` は 4つ：へや・こうえん・からだ（場所法。ばしょは 7つ、★は はじめの 5つ）と おはなし（ものと ものを お話で つなぐ）。むずかしさ `LV`：★5こ・★★7こ・★★★7こで 思い出すとき 絵を かくす。ものは 買いもの12・もちもの12（こうたいで 出る）。おいて 思い出す → つぎの日に もういちど。**トップに ボタンは まだ ない**（URL で ひらく）。コインも まだ 出さない。検討書：https://claude.ai/artifact/8fmMo9Zrh4xV9Z4j1sLKKf |
 
 名前は アプリの中が「あつめて ドラゴン」、ホーム画面が「あつドラ」（`manifest.webmanifest`・`apple-mobile-web-app-title`）。
 アイコンは ずかんの 上の きんの ドラゴン（`tools/icons/icon_samples.html` の 3ばん → `node tools/icons/make_icons.js` で `icons/` に 書き出す）。
@@ -35,8 +36,8 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 - ビルドなし。外部ライブラリは `vendor/` に置く（three.js）。フォントは Google Fonts（Zen Maru Gothic、Klee One）。
 - **ファイルを変えたら、そのアプリの `sw.js` の `VER` を必ず上げる**（例 `2026.12.14-1`）。上げないと iPhone のキャッシュが古いまま。
   漢字アプリは index.html の「おうちの人」画面の バージョン表示も同じ値にそろえる。
-- service worker のキャッシュ名はアプリごとに別（`mushihen-` / `kakewari-` / `chizu-`、フォントは `mushihen-fonts` / `fonts-kakewari` / `fonts-chizu`）。
-  ルートの sw.js は `sansu/` `chizu/` の通信を扱わない。新しいアプリのフォルダを足したら、この除外にも足す。
+- service worker のキャッシュ名はアプリごとに別（`mushihen-` / `kakewari-` / `chizu-` / `oboe-`、フォントは `mushihen-fonts` / `fonts-kakewari` / `fonts-chizu` / `fonts-oboe`）。
+  ルートの sw.js は `sansu/` `chizu/` `oboe/` の通信を扱わない。新しいアプリのフォルダを足したら、この除外にも足す。
 - 公開：main に push → GitHub Actions「pages build and deployment」→ 1〜2分（遅いときは数分）。
   確認：`gh api "repos/Kawaai-GH/kanji/actions/runs?per_page=1" --jq '.workflow_runs[0]|[.head_sha[:7],.status,.conclusion]'`
   （kawaai-gh.github.io は curl では届かない。WebFetch なら見られる）
@@ -50,6 +51,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 | `kakewari` | さんすう タワー | `rec`（⭐・タイム）、`miss`（にがて）、`day`（その日の ごほうび） |
 | `suken` | すうけん | `st`（級ごとの ステージ `{clear,best,day}`）、`cert`（級→ごうかく日）、`g`（えらんでいる 級）、`stars`、`day`（ブロンズ 1日5まい） |
 | `chizu` | ちず と こっき | `rec`、`mp`（県ごとの正解数）、`mw`（国ごと）、`furi` |
+| `oboe` | おぼえの おしろ | v2。`c[おぼえかた]`＝`{cur:{m,lv,day,items:[{id,a}],next,key},w5,w7}`（いま おぼえている もの、みちを 歩いたか）、`log['日:おぼえかた:ばんごう']`＝`{lv,k,ids,t,n,nd}`（`t` その日・`n` つぎに ひらいた日 `nd` の せいかい数）。v1（`cur`・`walk`・`log['日']`）は 読みこみで ひっこし |
 | `pet_inbox` | さんすう・ちず → トップ | ガチャポンの コイン（`b`/`s`/`g`）。トップを開くと `takeGift()` が受け取って消す。むかしの アイテムの おみやげも受け取れる |
 | `backup_at` / `backup_restored_at` | 共通 | バックアップの日時 |
 
@@ -107,7 +109,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 
 ## しんかいぎょ ずかん
 
-- index.html の `DEEP`（32しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
+- index.html の `DEEP`（35しゅ、`f:1`）。画像は `img/fish/<id>.webp`（`imgOf`）、出典は `FCR`。むしと あわせた さがし方は `ALL`／`spOf(id)`。あつめた 記録は むしと おなじ `S.col`・`S.recent`。
 - ずかんの タブ：トップから＝こんちゅう・しんかいぎょ・かんじ、むしへんから＝こんちゅう・かんじ、さかなへんから＝しんかいぎょ・かんじ。
 - さかなへんの まんなかの え：さいきんの しんかいぎょ（こん色の 海、`.hero.deep`）。まだ いなければ おぼえた さかなへんの かんじ。
 - 写真の 足し方：Commons の カテゴリから えらぶ → `tools/photo_cut.py 元.jpg tools/fish_src/<id>.webp --ai` → `python3 tools/stylize.py --fish <id>` → `DEEP`・`FCR`・`img/fish/CREDITS.md`・sw.js の SHELL に足す。
@@ -141,7 +143,7 @@ iPhone はホーム画面のアイコンごとに保存場所が分かれるた�
 - 臨時に 動かす：fire_trigger に「むし10・しんかいぎょ10」などの 追加の 指示を つける（2026-12-18 に 20しゅ 追加ずみ）。5しゅごとに テスト・公開させると、とちゅうで 止まっても のこる。
 - 終わった あとの たしかめ方：`gh api "repos/Kawaai-GH/kanji/commits?per_page=5"` に「ずかんに ○○を 追加」が あり、Pages の デプロイが success。
 - Commons は こむと 429。ネットは 環境「kanji」で upload／commons／thumb.wikimedia.org を 許可ずみ。
-- 2026-12-27 の 時点：むし 52しゅ、しんかいぎょ 32しゅ。
+- 2026-12-30 の 時点：むし 55しゅ、しんかいぎょ 35しゅ。
 
 ## これからの予定（優先順）
 

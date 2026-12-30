@@ -36,3 +36,6 @@
 | ankou.webp | アンコウ（写真は なかまの ニシアンコウ Lophius piscatorius。かげを 消して 明るくした） | https://commons.wikimedia.org/wiki/File:Lophius_piscatorius,_arrainak.eus.png | Eneko Bachiller（写真は なかまの ニシアンコウ） | CC BY-SA 4.0 |
 | furisode.webp | フリソデウオ Desmodema polystictum | https://commons.wikimedia.org/wiki/File:Dealfish.jpg | NOAA Ship DELAWARE II の のりくみいん（NOAA Photo Library） | パブリックドメイン |
 | daruma.webp | ダルマザメ Isistius brasiliensis | https://commons.wikimedia.org/wiki/File:Squalelet_féroce_(Isistius_brasiliensis)_(Ifremer_00764-87574).jpg | Hugues Evano（IFREMER） | CC BY 4.0 |
+| orange.webp | オレンジラフィー Hoplostethus atlanticus（ホルマリンづけの 標本） | https://commons.wikimedia.org/wiki/File:Hoplostethus_atlanticus_in_formol.jpg | Citron | CC BY-SA 3.0 |
+| azumagin.webp | アズマギンザメ Harriotta raleighana | https://commons.wikimedia.org/wiki/File:Hariotta_(Harriotta)_raleighana.jpg | NOAA Ocean Exploration | CC BY-SA 2.0 |
+| pelican.webp | ペリカンアンコウ Melanocetus johnsonii（2まい ならんだ 写真の 上の 1ぴき） | https://commons.wikimedia.org/wiki/File:Melanocetus_johnsoni.png | D. Ross Robertson, Arturo Angulo, Carole C. Baldwin, Diane Pitassy, Amy Driskell, Lee Weigt, Ignacio J.F. Navarro | CC BY 3.0 |
