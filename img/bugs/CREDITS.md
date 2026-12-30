@@ -59,3 +59,4 @@
 | yonaguni.webp | [Attacus atlas qtl1.jpg](https://commons.wikimedia.org/wiki/File:Attacus_atlas_qtl1.jpg) | Quartl | CC BY-SA 3.0 | 背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
 | konoha.webp | [菲律賓葉䗛雌蟲.jpg](https://commons.wikimedia.org/wiki/File:菲律賓葉䗛雌蟲.jpg) | Doublebears | CC BY-SA 4.0 | フィリピンの コノハムシ（Phyllium philippinicum）の めす。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | titan.webp | [Titanus_giganteus_MHNT.jpg](https://commons.wikimedia.org/wiki/File:Titanus_giganteus_MHNT.jpg) | Didier Descouens | CC BY-SA 4.0 | タイタンオオウスバカミキリ（Titanus giganteus、トゥールーズ博物館の 標本）。3びきの 写真から 下の 1ぴきを 切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
+| shirosuji.webp | [Batoceralineolata.JPG](https://commons.wikimedia.org/wiki/File:Batoceralineolata.JPG) | Notafly | CC BY-SA 3.0 | シロスジカミキリ（Batocera lineolata、ヴィースバーデン博物館の 標本）。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |

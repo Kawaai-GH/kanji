@@ -575,6 +575,13 @@
    "id": "pelican",
    "name": "ペリカンアンコウ",
    "source": "D. Ross Robertson ほか, CC BY 3.0, commons.wikimedia.org/wiki/File:Melanocetus_johnsoni.png"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "bug",
+   "id": "shirosuji",
+   "name": "シロスジカミキリ",
+   "source": "Notafly, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Batoceralineolata.JPG"
   }
  ],
  "skipped": [
