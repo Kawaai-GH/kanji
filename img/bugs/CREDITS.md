@@ -60,3 +60,4 @@
 | konoha.webp | [菲律賓葉䗛雌蟲.jpg](https://commons.wikimedia.org/wiki/File:菲律賓葉䗛雌蟲.jpg) | Doublebears | CC BY-SA 4.0 | フィリピンの コノハムシ（Phyllium philippinicum）の めす。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | titan.webp | [Titanus_giganteus_MHNT.jpg](https://commons.wikimedia.org/wiki/File:Titanus_giganteus_MHNT.jpg) | Didier Descouens | CC BY-SA 4.0 | タイタンオオウスバカミキリ（Titanus giganteus、トゥールーズ博物館の 標本）。3びきの 写真から 下の 1ぴきを 切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |
 | shirosuji.webp | [Batoceralineolata.JPG](https://commons.wikimedia.org/wiki/File:Batoceralineolata.JPG) | Notafly | CC BY-SA 3.0 | シロスジカミキリ（Batocera lineolata、ヴィースバーデン博物館の 標本）。背景を切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 3.0 で提供します。 |
+| maimai.webp | [Carabus_(Damaster)_blaptoides.JPG](https://commons.wikimedia.org/wiki/File:Carabus_(Damaster)_blaptoides.JPG) | Thomon | CC BY-SA 4.0 | マイマイカブリ（Carabus blaptoides、サンクトペテルブルク動物学博物館の 標本）。2ひきの 写真から 右の 1ぴきを 切り抜き、512px WebPに変換。加工後の画像も CC BY-SA 4.0 で提供します。 |

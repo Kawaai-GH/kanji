@@ -589,6 +589,13 @@
    "id": "yokozuna",
    "name": "ヨコヅナイワシ（セキトリイワシの なかま）",
    "source": "Eight heads serpent, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Narcetes_shonanmaruae.jpg"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "bug",
+   "id": "maimai",
+   "name": "マイマイカブリ",
+   "source": "Thomon, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Carabus_(Damaster)_blaptoides.JPG"
   }
  ],
  "skipped": [
