@@ -137,6 +137,46 @@
   [
    "Dynastes satanas",
    "サタンオオカブト（真上の 標本写真が 見つかったら）"
+  ],
+  [
+   "Macrodontia cervicornis",
+   "オオキバウスバカミキリ"
+  ],
+  [
+   "Acrocinus longimanus",
+   "テナガカミキリ"
+  ],
+  [
+   "Cheirotonus",
+   "テナガコガネの なかま"
+  ],
+  [
+   "Sagra",
+   "フェモラータオオモモブトハムシ（オオモモブトハムシの なかま）"
+  ],
+  [
+   "Trogonoptera brookiana",
+   "アカエリトリバネアゲハ"
+  ],
+  [
+   "Actias",
+   "オオミズアオの なかま"
+  ],
+  [
+   "Acherontia",
+   "メンガタスズメの なかま"
+  ],
+  [
+   "Papilio maackii",
+   "ミヤマカラスアゲハ"
+  ],
+  [
+   "Rosalia batesi",
+   "ルリボシカミキリ"
+  ],
+  [
+   "Megasoma mars",
+   "マルスゾウカブト"
   ]
  ],
  "fish_candidates": [
@@ -596,6 +636,13 @@
    "id": "maimai",
    "name": "マイマイカブリ",
    "source": "Thomon, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Carabus_(Damaster)_blaptoides.JPG"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "fish",
+   "id": "shigi",
+   "name": "シギウナギ",
+   "source": "D. Ross Robertson ほか, CC BY 3.0, commons.wikimedia.org/wiki/File:Nemichthys_scolopaceus.png"
   }
  ],
  "skipped": [
