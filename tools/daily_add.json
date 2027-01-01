@@ -319,6 +319,46 @@
   [
    "Bathysaurus ferox",
    "シンカイエソの なかま"
+  ],
+  [
+   "Cryptopsaras couesii",
+   "ミツクリエナガチョウチンアンコウ"
+  ],
+  [
+   "Beryx decadactylus",
+   "ナンヨウキンメ"
+  ],
+  [
+   "Echinorhinus cookei",
+   "コギクザメ"
+  ],
+  [
+   "Oxynotus centrina",
+   "オロシザメの なかま"
+  ],
+  [
+   "Ruvettus pretiosus",
+   "バラムツ"
+  ],
+  [
+   "Antigonia capros",
+   "ヒシダイ"
+  ],
+  [
+   "Himantolophus",
+   "チョウチンアンコウの なかま（いる しゅと かぶらないか たしかめる）"
+  ],
+  [
+   "Bathyraja",
+   "ソコガンギエイの なかま"
+  ],
+  [
+   "Centrophorus granulosus",
+   "アイザメの なかま"
+  ],
+  [
+   "Lampris guttatus",
+   "アカマンボウ"
   ]
  ],
  "log": [
@@ -650,6 +690,13 @@
    "id": "ookiba",
    "name": "オオキバウスバカミキリ",
    "source": "Anaxibia, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Macrodontia_cervicornis._Male_155_mm.JPG"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "fish",
+   "id": "shinkaieso",
+   "name": "シンカイエソ",
+   "source": "NOAA Okeanos Explorer Program, パブリックドメイン, commons.wikimedia.org/wiki/File:Bathysaurus.jpg"
   }
  ],
  "skipped": [
