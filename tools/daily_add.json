@@ -643,6 +643,13 @@
    "id": "shigi",
    "name": "シギウナギ",
    "source": "D. Ross Robertson ほか, CC BY 3.0, commons.wikimedia.org/wiki/File:Nemichthys_scolopaceus.png"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "bug",
+   "id": "ookiba",
+   "name": "オオキバウスバカミキリ",
+   "source": "Anaxibia, CC BY-SA 3.0, commons.wikimedia.org/wiki/File:Macrodontia_cervicornis._Male_155_mm.JPG"
   }
  ],
  "skipped": [
