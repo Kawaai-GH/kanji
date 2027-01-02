@@ -704,6 +704,13 @@
    "id": "tenaga",
    "name": "テナガカミキリ",
    "source": "Udo Schmidt, CC BY-SA 2.0, commons.wikimedia.org/wiki/File:Acrocinus_longimanus_Linné,_1758_male_(8541702148).png"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "fish",
+   "id": "mitsukurienaga",
+   "name": "ミツクリエナガチョウチンアンコウ",
+   "source": "Masaki Miya ほか（BMC Evolutionary Biology 2010）, CC BY 2.0, commons.wikimedia.org/wiki/File:BMC_-_Ceratiidae-Cryptopsaras.couesii.jpg"
   }
  ],
  "skipped": [

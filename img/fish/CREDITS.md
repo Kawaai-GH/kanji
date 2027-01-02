@@ -42,3 +42,4 @@
 | yokozuna.webp | ヨコヅナイワシ Narcetes shonanmaruae（展示の 標本） | https://commons.wikimedia.org/wiki/File:Narcetes_shonanmaruae.jpg | Eight heads serpent | CC BY-SA 4.0 |
 | shigi.webp | シギウナギ Nemichthys scolopaceus（左下の 頭の 写真を のぞいて 切りぬき） | https://commons.wikimedia.org/wiki/File:Nemichthys_scolopaceus.png | D. Ross Robertson, Arturo Angulo, Carole C. Baldwin, Diane Pitassy, Amy Driskell, Lee Weigt, Ignacio J.F. Navarro | CC BY 3.0 |
 | shinkaieso.webp | シンカイエソ Bathysaurus mollis（INDEX-SATAL 2010、インドネシア） | https://commons.wikimedia.org/wiki/File:Bathysaurus.jpg | NOAA Okeanos Explorer Program, INDEX-SATAL 2010, NOAA/OER | パブリックドメイン |
+| mitsukurienaga.webp | ミツクリエナガチョウチンアンコウ Cryptopsaras couesii（標本） | https://commons.wikimedia.org/wiki/File:BMC_-_Ceratiidae-Cryptopsaras.couesii.jpg | Masaki Miya ほか（BMC Evolutionary Biology 2010） | CC BY 2.0 |
